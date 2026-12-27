@@ -230,16 +230,21 @@
                     </DockPanel>
                 </Border>
 
-                <ItemsControl Margin="0,6,0,0" Focusable="False" ItemsSource="{Binding ThoiGian}">
+                <!-- Ba mốc thời gian, mỗi mốc một dòng -->
+                <ItemsControl Margin="0,6,0,0" Focusable="False" Grid.IsSharedSizeScope="True" ItemsSource="{Binding ThoiGian}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <DockPanel Margin="0,8,0,0" Background="Transparent" ToolTip="{Binding Field}">
-                                <StackPanel DockPanel.Dock="Right">
-                                    <TextBlock Text="{Binding Age}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                                    <TextBlock Text="{Binding Time}" HorizontalAlignment="Right" Style="{StaticResource DT.Text.Caption}" />
-                                </StackPanel>
-                                <TextBlock Text="{Binding Label}" Foreground="{StaticResource DT.Brush.TextSecondary}" />
-                            </DockPanel>
+                            <Grid Margin="0,8,0,0" Background="Transparent" ToolTip="{Binding Detail}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Time" />
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Age" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Label}" TextWrapping="Wrap" Foreground="{StaticResource DT.Brush.TextSecondary}" />
+                                <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding Time}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                <TextBlock Grid.Column="2" Margin="10,1,0,0" Text="{Binding Age}" HorizontalAlignment="Right"
+                                           Style="{StaticResource DT.Text.Caption}" />
+                            </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -288,41 +293,12 @@
         <!-- Tiêu đề -->
         <DockPanel DockPanel.Dock="Top">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
-                <TextBlock Text="Tự tải lại" Margin="12,0,8,0" VerticalAlignment="Center" Style="{StaticResource DT.Text.Caption}" />
-                <Border Height="36" CornerRadius="6" BorderThickness="1" Margin="0,0,12,0"
-                        Background="{StaticResource DT.Brush.Surface}">
-                    <Border.Style>
-                        <Style TargetType="Border">
-                            <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Border}" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsIntervalInvalid}" Value="True">
-                                    <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Danger}" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Border.Style>
-                    <StackPanel Orientation="Horizontal">
-                        <ComboBox Width="104" Margin="12,0,8,0" VerticalAlignment="Center"
-                                  ItemsSource="{Binding Intervals}" DisplayMemberPath="Label"
-                                  SelectedItem="{Binding Interval, Mode=TwoWay}"
-                                  AutomationProperties.Name="Tự tải lại sau"
-                                  materialDesign:TextFieldAssist.DecorationVisibility="Hidden"
-                                  BorderThickness="0" />
-                        <StackPanel Orientation="Horizontal" Margin="0,0,12,0"
-                                    Visibility="{Binding IsCustomInterval, Converter={StaticResource BoolToVisibility}}">
-                            <TextBox Width="44" MaxLength="4" VerticalAlignment="Center" TextAlignment="Right"
-                                     AutomationProperties.Name="Số phút"
-                                     Text="{Binding CustomMinutes, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Text="phút" Margin="6,0,0,0" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-                <Button VerticalAlignment="Center" Margin="0,0,12,0"
-                        Command="{Binding CauHinhNguong.ToggleCommand}" Style="{StaticResource DT.Button.Secondary}"
-                        ToolTip="Đặt ngưỡng dừng và ngưỡng nghẽn">
+                <Button VerticalAlignment="Center" Margin="12,0,12,0"
+                        Command="{Binding CauHinh.ToggleCommand}" Style="{StaticResource DT.Button.Secondary}"
+                        ToolTip="Ngưỡng dừng, ngưỡng nghẽn, thời gian tải lại">
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon Kind="CogOutline" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" />
-                        <TextBlock Text="Cấu hình ngưỡng" VerticalAlignment="Center" />
+                        <TextBlock Text="Cấu hình" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
                 <Button VerticalAlignment="Center"
@@ -351,54 +327,55 @@
             </StackPanel>
         </DockPanel>
 
-        <!-- Cấu hình ngưỡng -->
+        <!-- Cấu hình -->
         <Border DockPanel.Dock="Top" Margin="0,16,0,0" Padding="18,14" Style="{StaticResource DT.Card}"
-                DataContext="{Binding CauHinhNguong}"
+                DataContext="{Binding CauHinh}"
                 Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisibility}}">
-            <WrapPanel>
-                <StackPanel Margin="0,0,32,0">
-                    <TextBlock Text="Ngưỡng dừng" FontWeight="SemiBold" />
-                    <TextBlock Text="createdAt cũ hơn" Style="{StaticResource DT.Text.Caption}" />
-                    <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
-                        <TextBox Width="64" MaxLength="4" AutomationProperties.Name="Ngưỡng dừng, số phút"
-                                 Text="{Binding Dung, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Margin="8,0,0,0" Text="phút" VerticalAlignment="Center" />
+            <Border.InputBindings>
+                <KeyBinding Key="Enter" Command="{Binding SaveCommand}" />
+                <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+            </Border.InputBindings>
+            <StackPanel>
+                <WrapPanel>
+                    <StackPanel Margin="0,0,32,0">
+                        <TextBlock Text="Ngưỡng dừng" FontWeight="SemiBold" />
+                        <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                            <TextBox Width="64" AutomationProperties.Name="Ngưỡng dừng, số phút"
+                                     Text="{Binding Dung, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Margin="8,0,0,0" Text="phút" VerticalAlignment="Center" />
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
-                <StackPanel Margin="0,0,32,0">
-                    <TextBlock Text="Ngưỡng nghẽn" FontWeight="SemiBold" />
-                    <TextBlock Text="Còn mục chờ và thoiGianDongBoGanNhat cũ hơn" Style="{StaticResource DT.Text.Caption}" />
-                    <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
-                        <TextBox Width="64" MaxLength="4" AutomationProperties.Name="Ngưỡng nghẽn, số phút"
-                                 Text="{Binding Nghen, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Margin="8,0,0,0" Text="phút" VerticalAlignment="Center" />
+                    <StackPanel Margin="0,0,32,0">
+                        <TextBlock Text="Ngưỡng nghẽn" FontWeight="SemiBold" />
+                        <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                            <TextBox Width="64" AutomationProperties.Name="Ngưỡng nghẽn, số phút"
+                                     Text="{Binding Nghen, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Margin="8,0,0,0" Text="phút" VerticalAlignment="Center" />
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
-                <StackPanel VerticalAlignment="Bottom">
-                    <TextBlock Margin="0,0,0,6" Text="{Binding Error}" Foreground="{StaticResource DT.Brush.Danger}"
-                               Visibility="{Binding Error, Converter={StaticResource NullToVisibility}}" />
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,32,0">
+                        <TextBlock Text="Tự tải lại (0 là tắt)" FontWeight="SemiBold" />
+                        <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
+                            <TextBox Width="64" AutomationProperties.Name="Tự tải lại, số phút"
+                                     Text="{Binding TaiLai, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Margin="8,0,0,0" Text="phút" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
                         <Button Command="{Binding SaveCommand}" Style="{StaticResource DT.Button.Primary}" Content="Lưu" />
                         <Button Margin="8,0,0,0" Command="{Binding CloseCommand}" Style="{StaticResource DT.Button.Secondary}" Content="Huỷ" />
                         <Button Margin="8,0,0,0" Command="{Binding DefaultCommand}" Style="{StaticResource DT.Button.Text}" Content="Về mặc định" />
                     </StackPanel>
-                </StackPanel>
-            </WrapPanel>
+                </WrapPanel>
+                <TextBlock Margin="0,10,0,0" Text="{Binding Error}" Foreground="{StaticResource DT.Brush.Danger}"
+                           Visibility="{Binding Error, Converter={StaticResource NullToVisibility}}" />
+            </StackPanel>
         </Border>
 
         <!-- Lọc theo trạng thái -->
         <DockPanel DockPanel.Dock="Top" Margin="0,16,0,8">
-            <TextBlock DockPanel.Dock="Right" Margin="12,0,0,8" VerticalAlignment="Center" Text="{Binding ScheduleText, Mode=OneWay}">
-                <TextBlock.Style>
-                    <Style TargetType="TextBlock" BasedOn="{StaticResource DT.Text.Caption}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsIntervalInvalid}" Value="True">
-                                <Setter Property="Foreground" Value="{StaticResource DT.Brush.Danger}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+            <TextBlock DockPanel.Dock="Right" Margin="12,0,0,8" VerticalAlignment="Center"
+                       Text="{Binding ScheduleText, Mode=OneWay}" Style="{StaticResource DT.Text.Caption}" />
             <ItemsControl Focusable="False" ItemsSource="{Binding Filters}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>

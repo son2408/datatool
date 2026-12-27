@@ -20,12 +20,9 @@ namespace DataTool.App.ViewModels
         private const int DefaultInterval = 5;
 
         private readonly UserSettingsStore _settingsStore;
-        private readonly NguongGiamSat _nguong;
         private readonly DispatcherTimer _timer = new DispatcherTimer();
-        private ChuKyTaiLai _interval;
-        private string _customMinutes = "10";
+        private CauHinhGiamSat _config;
         private DateTime? _loadedAt;
-        private DateTime _nextAt;
         private readonly ObservableCollection<GiamSatServiceViewModel> _services = new ObservableCollection<GiamSatServiceViewModel>();
         private GiamSatServiceViewModel _selected;
         private TrangThaiService? _filter;
@@ -39,14 +36,19 @@ namespace DataTool.App.ViewModels
             Title = title;
 
             var settings = settingsStore.Load();
-            var defaults = (Dung: (int)GiamSatVnlisHangNgay.NguongDung.TotalMinutes, Nghen: (int)GiamSatVnlisHangNgay.NguongNghen.TotalMinutes);
-            _nguong = new NguongGiamSat
+            var defaults = new CauHinhGiamSat
             {
-                Dung = TimeSpan.FromMinutes(settings.GiamSatPhutDung ?? defaults.Dung),
-                Nghen = TimeSpan.FromMinutes(settings.GiamSatPhutNghen ?? defaults.Nghen)
+                PhutDung = (int)GiamSatVnlisHangNgay.NguongDung.TotalMinutes,
+                PhutNghen = (int)GiamSatVnlisHangNgay.NguongNghen.TotalMinutes,
+                PhutTaiLai = DefaultInterval
             };
-            CauHinhNguong = new CauHinhNguongViewModel(
-                () => ((int)_nguong.Dung.TotalMinutes, (int)_nguong.Nghen.TotalMinutes), defaults, SaveThresholds);
+            _config = new CauHinhGiamSat
+            {
+                PhutDung = settings.GiamSatPhutDung ?? defaults.PhutDung,
+                PhutNghen = settings.GiamSatPhutNghen ?? defaults.PhutNghen,
+                PhutTaiLai = settings.GiamSatPhutTaiLai ?? defaults.PhutTaiLai
+            };
+            CauHinh = new CauHinhGiamSatViewModel(() => _config, defaults, SaveConfig);
 
             Filters = new[]
             {
@@ -62,23 +64,6 @@ namespace DataTool.App.ViewModels
             Services.SortDescriptions.Add(new SortDescription(nameof(GiamSatServiceViewModel.TrangThai), ListSortDirection.Ascending));
             Services.SortDescriptions.Add(new SortDescription(nameof(GiamSatServiceViewModel.TongCho), ListSortDirection.Descending));
 
-            Intervals = new[]
-            {
-                new ChuKyTaiLai("Tắt", 0),
-                new ChuKyTaiLai("1 phút", 1),
-                new ChuKyTaiLai("2 phút", 2),
-                new ChuKyTaiLai("5 phút", 5),
-                new ChuKyTaiLai("15 phút", 15),
-                new ChuKyTaiLai("Tự nhập", null)
-            };
-            int saved = settings.GiamSatPhutTaiLai ?? DefaultInterval;
-            _interval = Intervals.FirstOrDefault(x => x.Minutes == saved);
-            if (_interval == null)
-            {
-                _interval = Intervals.First(x => x.Minutes == null);
-                _customMinutes = saved.ToString();
-            }
-
             ReloadAllCommand = new AsyncRelayCommand(ReloadAllAsync);
             _timer.Tick += (s, e) =>
             {
@@ -92,110 +77,56 @@ namespace DataTool.App.ViewModels
         public bool IsSample => GiamSatVnlisHangNgay.LaDuLieuGiaLap;
 
         public string RuleText =>
-            $"Đã dừng: không có tín hiệu quá {_nguong.Dung.TotalMinutes:0} phút. " +
-            $"Nghẽn: còn mục chờ nhưng quá {_nguong.Nghen.TotalMinutes:0} phút chưa đồng bộ được.";
+            $"Đã dừng: không có tín hiệu quá {_config.PhutDung} phút. " +
+            $"Nghẽn: còn mục chờ nhưng quá {_config.PhutNghen} phút chưa đồng bộ được.";
 
-        public CauHinhNguongViewModel CauHinhNguong { get; }
+        public CauHinhGiamSatViewModel CauHinh { get; }
 
-        private bool SaveThresholds(int dung, int nghen)
-        {
-            if (!SaveSettings(s =>
-            {
-                s.GiamSatPhutDung = dung;
-                s.GiamSatPhutNghen = nghen;
-            })) return false;
-
-            _nguong.Dung = TimeSpan.FromMinutes(dung);
-            _nguong.Nghen = TimeSpan.FromMinutes(nghen);
-            foreach (var s in _services) s.ApplyThresholds();
-            OnPropertyChanged(nameof(RuleText));
-            RefreshView();
-            return true;
-        }
-
-        private bool SaveSettings(Action<UserSettings> change)
-        {
-            try
-            {
-                _settingsStore.Update(change);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Error = "Không lưu được cấu hình giám sát: " + ex.Message;
-                return false;
-            }
-        }
-
-        /// <summary>Các lựa chọn tự tải lại.</summary>
-        public IReadOnlyList<ChuKyTaiLai> Intervals { get; }
-
-        public ChuKyTaiLai Interval
-        {
-            get => _interval;
-            set
-            {
-                if (value == null || !SetProperty(ref _interval, value)) return;
-                OnPropertyChanged(nameof(IsCustomInterval));
-                ChangeInterval();
-            }
-        }
-
-        public bool IsCustomInterval => Interval.Minutes == null;
-
-        /// <summary>Số phút người dùng tự nhập.</summary>
-        public string CustomMinutes
-        {
-            get => _customMinutes;
-            set
-            {
-                if (SetProperty(ref _customMinutes, value)) ChangeInterval();
-            }
-        }
-
-        /// <summary>Số phút đang áp dụng: 0 là tắt, null là số tự nhập không hợp lệ.</summary>
-        private int? ActiveMinutes
-        {
-            get
-            {
-                return IsCustomInterval ? CauHinhNguongViewModel.ParseMinutes(CustomMinutes) : Interval.Minutes;
-            }
-        }
-
-        /// <summary>Người dùng đổi chu kỳ: đếm lại và ghi nhớ cho lần mở sau.</summary>
-        private void ChangeInterval()
-        {
-            RestartTimer();
-            if (ActiveMinutes is int minutes) SaveSettings(s => s.GiamSatPhutTaiLai = minutes);
-        }
-
-        public bool IsIntervalInvalid => ActiveMinutes == null;
-
-        /// <summary>Lần tải gần nhất và lần tự tải tiếp theo.</summary>
+        /// <summary>Lần tải gần nhất và chu kỳ tự tải lại đang dùng.</summary>
         public string ScheduleText
         {
             get
             {
-                if (IsIntervalInvalid) return $"Nhập số phút từ 1 đến {CauHinhNguongViewModel.MaxMinutes}";
-                string loaded = _loadedAt == null ? string.Empty : $"Đã tải lúc {_loadedAt:HH:mm:ss}";
-                if (!_timer.IsEnabled) return loaded;
-                string next = $"tải lại lúc {_nextAt:HH:mm:ss}";
-                return loaded.Length == 0 ? "Tự " + next : $"{loaded}, tự {next}";
+                string loaded = _loadedAt == null ? string.Empty : $"Đã tải lúc {_loadedAt:HH:mm:ss}  ·  ";
+                return loaded + (_config.PhutTaiLai > 0 ? $"Tự tải lại mỗi {_config.PhutTaiLai} phút" : "Không tự tải lại");
             }
         }
 
-        /// <summary>Đếm lại từ đầu, gọi khi đổi chu kỳ và sau mỗi lần tải tất cả.</summary>
+        private bool SaveConfig(CauHinhGiamSat config)
+        {
+            try
+            {
+                _settingsStore.Update(s =>
+                {
+                    s.GiamSatPhutDung = config.PhutDung;
+                    s.GiamSatPhutNghen = config.PhutNghen;
+                    s.GiamSatPhutTaiLai = config.PhutTaiLai;
+                });
+            }
+            catch (Exception ex)
+            {
+                Error = "Không lưu được cấu hình: " + ex.Message;
+                return false;
+            }
+
+            Error = null;
+            _config = config;
+            foreach (var s in _services) s.ApplyConfig(config);
+            OnPropertyChanged(nameof(RuleText));
+            RefreshView();
+            RestartTimer();
+            return true;
+        }
+
+        /// <summary>Đếm lại từ đầu, gọi khi đổi cấu hình và sau mỗi lần tải tất cả.</summary>
         private void RestartTimer()
         {
             _timer.Stop();
-            int minutes = ActiveMinutes ?? 0;
-            if (minutes > 0)
+            if (_config.PhutTaiLai > 0)
             {
-                _timer.Interval = TimeSpan.FromMinutes(minutes);
-                _nextAt = DateTime.Now + _timer.Interval;
+                _timer.Interval = TimeSpan.FromMinutes(_config.PhutTaiLai);
                 _timer.Start();
             }
-            OnPropertyChanged(nameof(IsIntervalInvalid));
             OnPropertyChanged(nameof(ScheduleText));
         }
 
@@ -249,7 +180,7 @@ namespace DataTool.App.ViewModels
                 foreach (var item in items)
                 {
                     var existing = _services.FirstOrDefault(s => s.Key == item.Key);
-                    if (existing == null) _services.Add(new GiamSatServiceViewModel(item, _nguong, ReloadOne));
+                    if (existing == null) _services.Add(new GiamSatServiceViewModel(item, _config, ReloadOne));
                     else existing.Update(item);
                 }
                 _loadedAt = DateTime.Now;
@@ -308,19 +239,6 @@ namespace DataTool.App.ViewModels
             OnPropertyChanged(nameof(Selected));
             OnPropertyChanged(nameof(EmptyText));
         }
-    }
-
-    /// <summary>Một lựa chọn tự tải lại; Minutes: 0 là tắt, null là tự nhập.</summary>
-    public sealed class ChuKyTaiLai
-    {
-        public ChuKyTaiLai(string label, int? minutes)
-        {
-            Label = label;
-            Minutes = minutes;
-        }
-
-        public string Label { get; }
-        public int? Minutes { get; }
     }
 
     /// <summary>Một nút lọc theo trạng thái, kèm số lượng.</summary>

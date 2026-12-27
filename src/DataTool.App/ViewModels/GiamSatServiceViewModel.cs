@@ -13,14 +13,14 @@ namespace DataTool.App.ViewModels
     {
         private static readonly CultureInfo Vi = CultureInfo.GetCultureInfo("vi-VN");
 
-        private readonly NguongGiamSat _nguong;
+        private CauHinhGiamSat _config;
         private GiamSatService _data;
         private DateTime _loadedAt;
         private bool _isLoading;
 
-        public GiamSatServiceViewModel(GiamSatService data, NguongGiamSat nguong, Action<GiamSatServiceViewModel> reload)
+        public GiamSatServiceViewModel(GiamSatService data, CauHinhGiamSat config, Action<GiamSatServiceViewModel> reload)
         {
-            _nguong = nguong;
+            _config = config;
             Key = data.Key;
             ReloadCommand = new RelayCommand(() => reload(this), () => !IsLoading);
             Update(data);
@@ -70,9 +70,9 @@ namespace DataTool.App.ViewModels
 
             ThoiGian = new[]
             {
-                Moment("Tín hiệu service", "createdAt", data.CreatedAt),
-                Moment("Đồng bộ lên vnlis", "thoiGianDongBoGanNhat", data.ThoiGianDongBoGanNhat),
-                Moment("Thời gian hồ sơ", "thoiGianHoSoGanNhat", data.ThoiGianHoSoGanNhat)
+                Moment("Thời gian dịch vụ", "createdAt", data.CreatedAt),
+                Moment("Thời gian đồng bộ gần nhất", "thoiGianDongBoGanNhat", data.ThoiGianDongBoGanNhat),
+                Moment("Thời gian hồ sơ đồng bộ gần nhất", "thoiGianHoSoGanNhat", data.ThoiGianHoSoGanNhat)
             };
 
             // Mọi hàng chờ dùng chung một thang để so được với nhau; tối thiểu 100 để vài mục chờ không hiện thành thanh đầy
@@ -100,9 +100,10 @@ namespace DataTool.App.ViewModels
             OnPropertyChanged(string.Empty); // làm mới mọi thuộc tính
         }
 
-        /// <summary>Tính lại trạng thái theo ngưỡng mới, không tải lại số liệu.</summary>
-        public void ApplyThresholds()
+        /// <summary>Tính lại trạng thái theo cấu hình mới, không tải lại số liệu.</summary>
+        public void ApplyConfig(CauHinhGiamSat config)
         {
+            _config = config;
             Evaluate();
             OnPropertyChanged(string.Empty);
         }
@@ -113,12 +114,12 @@ namespace DataTool.App.ViewModels
             var signal = Elapsed(_data.CreatedAt);
             var sync = Elapsed(_data.ThoiGianDongBoGanNhat);
 
-            if (signal == null || signal > _nguong.Dung)
+            if (signal == null || signal > TimeSpan.FromMinutes(_config.PhutDung))
             {
                 TrangThai = TrangThaiService.DaDung;
                 LyDo = (signal == null ? "Chưa nhận được tín hiệu nào từ service. " : $"Mất tín hiệu {Duration(signal.Value)}. ") + waiting;
             }
-            else if (TongCho > 0 && (sync == null || sync > _nguong.Nghen))
+            else if (TongCho > 0 && (sync == null || sync > TimeSpan.FromMinutes(_config.PhutNghen)))
             {
                 TrangThai = TrangThaiService.Nghen;
                 LyDo = (sync == null
@@ -151,6 +152,16 @@ namespace DataTool.App.ViewModels
         private static string FullTime(DateTime? time) =>
             Local(time)?.ToString("HH:mm:ss dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "Chưa có dữ liệu";
 
+        /// <summary>Hôm nay thì chỉ hiện giờ, ngày khác thì kèm ngày.</summary>
+        private string ShortTime(DateTime? time)
+        {
+            var local = Local(time);
+            if (local == null) return "—";
+            string format = local.Value.Date == _loadedAt.Date ? "HH:mm:ss"
+                : local.Value.Year == _loadedAt.Year ? "HH:mm dd/MM" : "HH:mm dd/MM/yyyy";
+            return local.Value.ToString(format, CultureInfo.InvariantCulture);
+        }
+
         private static string Duration(TimeSpan t)
         {
             if (t.TotalMinutes < 1) return $"{(int)t.TotalSeconds} giây";
@@ -160,7 +171,7 @@ namespace DataTool.App.ViewModels
         }
 
         private MocThoiGian Moment(string label, string field, DateTime? time) =>
-            new MocThoiGian(label, field, Age(time, " trước"), FullTime(time));
+            new MocThoiGian(label, $"{field}: {FullTime(time)}", ShortTime(time), time == null ? "chưa có dữ liệu" : Age(time, " trước"));
 
         private static HangCho Queue(string label, string field, int? value, double max) =>
             new HangCho(label, field, value ?? 0, value == null ? "—" : Number(value.Value), max);
@@ -169,21 +180,24 @@ namespace DataTool.App.ViewModels
         private static string Percent(double value) => value.ToString("0.##", Vi) + "%";
     }
 
-    /// <summary>Một mốc thời gian của service: cách đây bao lâu và giờ cụ thể.</summary>
+    /// <summary>Một mốc thời gian của service: giờ và cách đây bao lâu.</summary>
     public sealed class MocThoiGian
     {
-        public MocThoiGian(string label, string field, string age, string time)
+        public MocThoiGian(string label, string detail, string time, string age)
         {
             Label = label;
-            Field = field;
-            Age = age;
+            Detail = detail;
             Time = time;
+            Age = age;
         }
 
         public string Label { get; }
-        public string Field { get; }
-        public string Age { get; }
+
+        /// <summary>Tên trường và giờ đầy đủ, hiện khi rê chuột.</summary>
+        public string Detail { get; }
+
         public string Time { get; }
+        public string Age { get; }
     }
 
     /// <summary>Một hàng chờ (một dòng có thanh độ dài).</summary>
