@@ -19,10 +19,13 @@ namespace DataTool.App.Vbdlis
         public static readonly TimeSpan NguongNghen = TimeSpan.FromMinutes(15);
 
         /// <summary>true: hiện nhãn "Dữ liệu giả lập" cạnh tiêu đề.</summary>
-        public static bool LaDuLieuGiaLap => true;
+        public static bool LaDuLieuGiaLap => false;
 
         /// <summary>Lấy tất cả service (khi mở màn hình và khi bấm "Tải lại tất cả").</summary>
-        public static IReadOnlyList<GiamSatService> LayTatCa() => GiamSatGiaLap.LayTatCa();
+        public static IReadOnlyList<GiamSatService> LayTatCa()
+        {
+
+        }
 
         /// <summary>Lấy lại một service theo key (nút tải lại của từng service); null nếu không có.</summary>
         public static GiamSatService LayTheoKey(string key) => GiamSatGiaLap.LayTheoKey(key);

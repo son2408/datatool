@@ -6,13 +6,14 @@ using DataTool.App.Services;
 using DataTool.App.ViewModels;
 using DataTool.Configuration;
 using DataTool.UI.Controls;
+using VDMSDataHelper;
 
 namespace DataTool.App
 {
     public partial class App : Application
     {
         private bool _screenshotMode;
-
+        public DataHandler DataHandler = new DataHandler();
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
