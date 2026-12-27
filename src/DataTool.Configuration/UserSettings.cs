@@ -6,7 +6,7 @@ using YamlDotNet.Serialization.NamingConventions;
 
 namespace DataTool.Configuration
 {
-    /// <summary>Thiết lập của người dùng: thư mục cấu hình và tỉnh đang dùng.</summary>
+    /// <summary>Thiết lập của người dùng: thư mục cấu hình, tỉnh đang dùng, màn hình giám sát.</summary>
     public class UserSettings
     {
         /// <summary>Thư mục chứa các file .yml của tỉnh.</summary>
@@ -14,6 +14,15 @@ namespace DataTool.Configuration
 
         /// <summary>Id (tên file không đuôi) của tỉnh đang dùng.</summary>
         public string ActiveProvince { get; set; }
+
+        /// <summary>Giám sát: ngưỡng coi là đã dừng (phút); null là mặc định.</summary>
+        public int? GiamSatPhutDung { get; set; }
+
+        /// <summary>Giám sát: ngưỡng coi là nghẽn (phút); null là mặc định.</summary>
+        public int? GiamSatPhutNghen { get; set; }
+
+        /// <summary>Giám sát: chu kỳ tự tải lại (phút), 0 là tắt; null là mặc định.</summary>
+        public int? GiamSatPhutTaiLai { get; set; }
     }
 
     public class UserSettingsStore
@@ -43,6 +52,14 @@ namespace DataTool.Configuration
                 // File thiết lập hỏng thì dùng mặc định, không làm hỏng việc mở app.
                 return new UserSettings();
             }
+        }
+
+        /// <summary>Đọc file, sửa rồi lưu lại, để nơi này lưu không ghi đè thiết lập của nơi khác.</summary>
+        public void Update(Action<UserSettings> change)
+        {
+            var settings = Load();
+            change(settings);
+            Save(settings);
         }
 
         public void Save(UserSettings settings)

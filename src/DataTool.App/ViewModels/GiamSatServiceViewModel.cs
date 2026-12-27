@@ -5,7 +5,6 @@ using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DataTool.App.Models;
-using DataTool.App.Vbdlis;
 
 namespace DataTool.App.ViewModels
 {
@@ -14,12 +13,14 @@ namespace DataTool.App.ViewModels
     {
         private static readonly CultureInfo Vi = CultureInfo.GetCultureInfo("vi-VN");
 
+        private readonly NguongGiamSat _nguong;
         private GiamSatService _data;
         private DateTime _loadedAt;
         private bool _isLoading;
 
-        public GiamSatServiceViewModel(GiamSatService data, Action<GiamSatServiceViewModel> reload)
+        public GiamSatServiceViewModel(GiamSatService data, NguongGiamSat nguong, Action<GiamSatServiceViewModel> reload)
         {
+            _nguong = nguong;
             Key = data.Key;
             ReloadCommand = new RelayCommand(() => reload(this), () => !IsLoading);
             Update(data);
@@ -99,18 +100,25 @@ namespace DataTool.App.ViewModels
             OnPropertyChanged(string.Empty); // làm mới mọi thuộc tính
         }
 
+        /// <summary>Tính lại trạng thái theo ngưỡng mới, không tải lại số liệu.</summary>
+        public void ApplyThresholds()
+        {
+            Evaluate();
+            OnPropertyChanged(string.Empty);
+        }
+
         private void Evaluate()
         {
             string waiting = $"Còn {Number(TongCho)} mục đang chờ.";
             var signal = Elapsed(_data.CreatedAt);
             var sync = Elapsed(_data.ThoiGianDongBoGanNhat);
 
-            if (signal == null || signal > GiamSatVnlisHangNgay.NguongDung)
+            if (signal == null || signal > _nguong.Dung)
             {
                 TrangThai = TrangThaiService.DaDung;
                 LyDo = (signal == null ? "Chưa nhận được tín hiệu nào từ service. " : $"Mất tín hiệu {Duration(signal.Value)}. ") + waiting;
             }
-            else if (TongCho > 0 && (sync == null || sync > GiamSatVnlisHangNgay.NguongNghen))
+            else if (TongCho > 0 && (sync == null || sync > _nguong.Nghen))
             {
                 TrangThai = TrangThaiService.Nghen;
                 LyDo = (sync == null

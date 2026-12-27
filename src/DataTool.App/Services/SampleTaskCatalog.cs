@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using DataTool.App.Models;
 using DataTool.App.ViewModels;
+using DataTool.Configuration;
 using DataTool.Core.Tasks;
 using MaterialDesignThemes.Wpf;
 
@@ -51,7 +52,7 @@ namespace DataTool.App.Services
             {
                 MenuPath = "VBDLIS/Giám sát đồng bộ vnlis hằng ngày",
                 Icon = PackIconKind.MonitorDashboard,
-                CreateScreen = task => new GiamSatViewModel(task.Group, task.Title)
+                CreateScreen = task => new GiamSatViewModel(task.Group, task.Title, new UserSettingsStore(AppPaths.SettingsFile))
             }
         };
 

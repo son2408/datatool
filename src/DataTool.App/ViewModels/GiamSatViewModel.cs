@@ -10,14 +10,17 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DataTool.App.Models;
 using DataTool.App.Vbdlis;
+using DataTool.Configuration;
 
 namespace DataTool.App.ViewModels
 {
     /// <summary>Màn hình giám sát các service vnlis-hangngay của từng tỉnh.</summary>
     public class GiamSatViewModel : ObservableObject
     {
-        private const int MaxMinutes = 1440;
+        private const int DefaultInterval = 5;
 
+        private readonly UserSettingsStore _settingsStore;
+        private readonly NguongGiamSat _nguong;
         private readonly DispatcherTimer _timer = new DispatcherTimer();
         private ChuKyTaiLai _interval;
         private string _customMinutes = "10";
@@ -29,10 +32,21 @@ namespace DataTool.App.ViewModels
         private bool _isLoading;
         private string _error;
 
-        public GiamSatViewModel(string group, string title)
+        public GiamSatViewModel(string group, string title, UserSettingsStore settingsStore)
         {
+            _settingsStore = settingsStore;
             Group = group;
             Title = title;
+
+            var settings = settingsStore.Load();
+            var defaults = (Dung: (int)GiamSatVnlisHangNgay.NguongDung.TotalMinutes, Nghen: (int)GiamSatVnlisHangNgay.NguongNghen.TotalMinutes);
+            _nguong = new NguongGiamSat
+            {
+                Dung = TimeSpan.FromMinutes(settings.GiamSatPhutDung ?? defaults.Dung),
+                Nghen = TimeSpan.FromMinutes(settings.GiamSatPhutNghen ?? defaults.Nghen)
+            };
+            CauHinhNguong = new CauHinhNguongViewModel(
+                () => ((int)_nguong.Dung.TotalMinutes, (int)_nguong.Nghen.TotalMinutes), defaults, SaveThresholds);
 
             Filters = new[]
             {
@@ -57,7 +71,13 @@ namespace DataTool.App.ViewModels
                 new ChuKyTaiLai("15 phút", 15),
                 new ChuKyTaiLai("Tự nhập", null)
             };
-            _interval = Intervals.First(x => x.Minutes == 5);
+            int saved = settings.GiamSatPhutTaiLai ?? DefaultInterval;
+            _interval = Intervals.FirstOrDefault(x => x.Minutes == saved);
+            if (_interval == null)
+            {
+                _interval = Intervals.First(x => x.Minutes == null);
+                _customMinutes = saved.ToString();
+            }
 
             ReloadAllCommand = new AsyncRelayCommand(ReloadAllAsync);
             _timer.Tick += (s, e) =>
@@ -72,8 +92,40 @@ namespace DataTool.App.ViewModels
         public bool IsSample => GiamSatVnlisHangNgay.LaDuLieuGiaLap;
 
         public string RuleText =>
-            $"Đã dừng: không có tín hiệu quá {GiamSatVnlisHangNgay.NguongDung.TotalMinutes:0} phút. " +
-            $"Nghẽn: còn mục chờ nhưng quá {GiamSatVnlisHangNgay.NguongNghen.TotalMinutes:0} phút chưa đồng bộ được.";
+            $"Đã dừng: không có tín hiệu quá {_nguong.Dung.TotalMinutes:0} phút. " +
+            $"Nghẽn: còn mục chờ nhưng quá {_nguong.Nghen.TotalMinutes:0} phút chưa đồng bộ được.";
+
+        public CauHinhNguongViewModel CauHinhNguong { get; }
+
+        private bool SaveThresholds(int dung, int nghen)
+        {
+            if (!SaveSettings(s =>
+            {
+                s.GiamSatPhutDung = dung;
+                s.GiamSatPhutNghen = nghen;
+            })) return false;
+
+            _nguong.Dung = TimeSpan.FromMinutes(dung);
+            _nguong.Nghen = TimeSpan.FromMinutes(nghen);
+            foreach (var s in _services) s.ApplyThresholds();
+            OnPropertyChanged(nameof(RuleText));
+            RefreshView();
+            return true;
+        }
+
+        private bool SaveSettings(Action<UserSettings> change)
+        {
+            try
+            {
+                _settingsStore.Update(change);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Error = "Không lưu được cấu hình giám sát: " + ex.Message;
+                return false;
+            }
+        }
 
         /// <summary>Các lựa chọn tự tải lại.</summary>
         public IReadOnlyList<ChuKyTaiLai> Intervals { get; }
@@ -85,7 +137,7 @@ namespace DataTool.App.ViewModels
             {
                 if (value == null || !SetProperty(ref _interval, value)) return;
                 OnPropertyChanged(nameof(IsCustomInterval));
-                RestartTimer();
+                ChangeInterval();
             }
         }
 
@@ -97,7 +149,7 @@ namespace DataTool.App.ViewModels
             get => _customMinutes;
             set
             {
-                if (SetProperty(ref _customMinutes, value)) RestartTimer();
+                if (SetProperty(ref _customMinutes, value)) ChangeInterval();
             }
         }
 
@@ -106,9 +158,15 @@ namespace DataTool.App.ViewModels
         {
             get
             {
-                if (!IsCustomInterval) return Interval.Minutes;
-                return int.TryParse(CustomMinutes?.Trim(), out int n) && n >= 1 && n <= MaxMinutes ? n : (int?)null;
+                return IsCustomInterval ? CauHinhNguongViewModel.ParseMinutes(CustomMinutes) : Interval.Minutes;
             }
+        }
+
+        /// <summary>Người dùng đổi chu kỳ: đếm lại và ghi nhớ cho lần mở sau.</summary>
+        private void ChangeInterval()
+        {
+            RestartTimer();
+            if (ActiveMinutes is int minutes) SaveSettings(s => s.GiamSatPhutTaiLai = minutes);
         }
 
         public bool IsIntervalInvalid => ActiveMinutes == null;
@@ -118,7 +176,7 @@ namespace DataTool.App.ViewModels
         {
             get
             {
-                if (IsIntervalInvalid) return $"Nhập số phút từ 1 đến {MaxMinutes}";
+                if (IsIntervalInvalid) return $"Nhập số phút từ 1 đến {CauHinhNguongViewModel.MaxMinutes}";
                 string loaded = _loadedAt == null ? string.Empty : $"Đã tải lúc {_loadedAt:HH:mm:ss}";
                 if (!_timer.IsEnabled) return loaded;
                 string next = $"tải lại lúc {_nextAt:HH:mm:ss}";
@@ -191,7 +249,7 @@ namespace DataTool.App.ViewModels
                 foreach (var item in items)
                 {
                     var existing = _services.FirstOrDefault(s => s.Key == item.Key);
-                    if (existing == null) _services.Add(new GiamSatServiceViewModel(item, ReloadOne));
+                    if (existing == null) _services.Add(new GiamSatServiceViewModel(item, _nguong, ReloadOne));
                     else existing.Update(item);
                 }
                 _loadedAt = DateTime.Now;

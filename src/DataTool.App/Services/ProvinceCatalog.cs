@@ -41,14 +41,14 @@ namespace DataTool.App.Services
         public void ChangeFolder(string folder)
         {
             _settings.ConfigFolder = folder;
-            _settingsStore.Save(_settings);
+            _settingsStore.Update(s => s.ConfigFolder = folder);
         }
 
         public void SetActive(string id)
         {
             if (_settings.ActiveProvince == id) return;
             _settings.ActiveProvince = id;
-            _settingsStore.Save(_settings);
+            _settingsStore.Update(s => s.ActiveProvince = id);
         }
 
         /// <summary>Tỉnh đang dùng trong danh sách; nếu chưa chọn hoặc không còn thì null.</summary>

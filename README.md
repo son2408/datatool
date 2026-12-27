@@ -33,8 +33,8 @@ Xoá một tỉnh trong app sẽ chuyển file vào thư mục con `_deleted`, k
 ## Trạng thái
 
 - Cấu hình tỉnh: đọc/ghi file `.yml` thật.
-- Giám sát đồng bộ vnlis hằng ngày: đọc `monitor_vnlis_hangngay` qua `DataTool.App/Vbdlis/GiamSatVnlisHangNgay.cs`
-  (ngưỡng dừng/nghẽn cũng ở file này).
+- Giám sát đồng bộ vnlis hằng ngày: đọc `monitor_vnlis_hangngay` qua `DataTool.App/Vbdlis/GiamSatVnlisHangNgay.cs`.
+  Ngưỡng dừng/nghẽn đặt bằng nút "Cấu hình ngưỡng", lưu trong `settings.yml`; mặc định ở file trên.
 - Tác vụ: 2 tác vụ VBDLIS **giả lập** (`DataTool.App/Services/SampleTaskCatalog.cs`), sẽ chuyển sang
   project `DataTool.VBDLIS` (class implement `ITask`) ở bước sau.
 
