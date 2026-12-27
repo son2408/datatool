@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Data;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DataTool.App.Helpers;
 using DataTool.App.Models;
 using DataTool.App.Vbdlis;
 using DataTool.Configuration;
@@ -21,9 +20,9 @@ namespace DataTool.App.ViewModels
 
         private readonly UserSettingsStore _settingsStore;
         private readonly DispatcherTimer _timer = new DispatcherTimer();
+        private readonly List<GiamSatServiceViewModel> _all = new List<GiamSatServiceViewModel>();
         private CauHinhGiamSat _config;
         private DateTime? _loadedAt;
-        private readonly ObservableCollection<GiamSatServiceViewModel> _services = new ObservableCollection<GiamSatServiceViewModel>();
         private GiamSatServiceViewModel _selected;
         private TrangThaiService? _filter;
         private bool _isLoading;
@@ -58,17 +57,8 @@ namespace DataTool.App.ViewModels
                 new BoLocTrangThai("Bình thường", TrangThaiService.BinhThuong, ApplyFilter)
             };
 
-            // Service có vấn đề lên đầu, trong cùng trạng thái thì nhiều mục chờ hơn lên trước
-            Services = CollectionViewSource.GetDefaultView(_services);
-            Services.Filter = x => _filter == null || ((GiamSatServiceViewModel)x).TrangThai == _filter;
-            Services.SortDescriptions.Add(new SortDescription(nameof(GiamSatServiceViewModel.TrangThai), ListSortDirection.Ascending));
-            Services.SortDescriptions.Add(new SortDescription(nameof(GiamSatServiceViewModel.TongCho), ListSortDirection.Descending));
-
-            ReloadAllCommand = new AsyncRelayCommand(ReloadAllAsync);
-            _timer.Tick += (s, e) =>
-            {
-                if (!ReloadAllCommand.IsRunning) ReloadAllCommand.Execute(null);
-            };
+            ReloadAllCommand = new AsyncRelayCommand(ReloadAllAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+            _timer.Tick += (s, e) => ReloadAllCommand.Execute(null);
             ReloadAllCommand.Execute(null);
         }
 
@@ -78,7 +68,7 @@ namespace DataTool.App.ViewModels
 
         public string RuleText =>
             $"Đã dừng: không có tín hiệu quá {_config.PhutDung} phút. " +
-            $"Nghẽn: tổng chờ đồng bộ hoặc tổng chờ xoá vượt {GiamSatServiceViewModel.Number(_config.HoSoNghen)} hồ sơ.";
+            $"Nghẽn: tổng chờ đồng bộ hoặc tổng chờ xoá vượt {DinhDang.So(_config.HoSoNghen)} hồ sơ.";
 
         public CauHinhGiamSatViewModel CauHinh { get; }
 
@@ -111,7 +101,7 @@ namespace DataTool.App.ViewModels
 
             Error = null;
             _config = config;
-            foreach (var s in _services) s.ApplyConfig(config);
+            foreach (var s in _all) s.ApplyConfig(config);
             OnPropertyChanged(nameof(RuleText));
             RefreshView();
             RestartTimer();
@@ -131,7 +121,11 @@ namespace DataTool.App.ViewModels
         }
 
         public IReadOnlyList<BoLocTrangThai> Filters { get; }
-        public ICollectionView Services { get; }
+
+        /// <summary>Các service đang hiện, đã lọc và sắp xếp.</summary>
+        public ObservableCollection<GiamSatServiceViewModel> Services { get; } = new ObservableCollection<GiamSatServiceViewModel>();
+
+        /// <summary>Luôn bấm được (để nút không nháy mờ khi tự tải lại); đang tải thì bỏ qua lần bấm.</summary>
         public AsyncRelayCommand ReloadAllCommand { get; }
 
         /// <summary>Service đang xem chi tiết. Danh sách trả về null khi bộ lọc ẩn dòng đang chọn: khi đó giữ nguyên.</summary>
@@ -160,30 +154,19 @@ namespace DataTool.App.ViewModels
         }
 
         /// <summary>Chữ hiện khi danh sách trống, null nếu có dữ liệu.</summary>
-        public string EmptyText => !Services.IsEmpty ? null
-            : _services.Count > 0 ? "Không có service nào ở trạng thái này."
+        public string EmptyText => Services.Count > 0 ? null
+            : _all.Count > 0 ? "Không có service nào ở trạng thái này."
             : IsLoading ? "Đang tải..." : "Chưa có dữ liệu.";
 
         private async Task ReloadAllAsync()
         {
+            if (IsLoading) return;
             IsLoading = true;
-            Error = null;
-            foreach (var s in _services) s.IsLoading = true;
             try
             {
-                var data = await Task.Run(() => GiamSatVnlisHangNgay.LayTatCa());
-                // Nếu một tỉnh có nhiều bản ghi thì lấy bản ghi mới nhất
-                var items = data.GroupBy(x => x.Key).Select(g => g.OrderByDescending(x => x.CreatedAt).First()).ToList();
-
-                foreach (var gone in _services.Where(s => items.All(x => x.Key != s.Key)).ToList())
-                    _services.Remove(gone);
-                foreach (var item in items)
-                {
-                    var existing = _services.FirstOrDefault(s => s.Key == item.Key);
-                    if (existing == null) _services.Add(new GiamSatServiceViewModel(item, _config, ReloadOne));
-                    else existing.Update(item);
-                }
+                Merge(await Task.Run(() => GiamSatVnlisHangNgay.LayTatCa()));
                 _loadedAt = DateTime.Now;
+                Error = null;
             }
             catch (Exception ex)
             {
@@ -191,22 +174,35 @@ namespace DataTool.App.ViewModels
             }
             finally
             {
-                foreach (var s in _services) s.IsLoading = false;
                 IsLoading = false;
                 RefreshView();
                 RestartTimer();
             }
         }
 
+        /// <summary>Cập nhật các service đang có, thêm service mới, bỏ service không còn.</summary>
+        private void Merge(IReadOnlyList<GiamSatService> data)
+        {
+            // Nếu một tỉnh có nhiều bản ghi thì lấy bản ghi mới nhất
+            var latest = data.GroupBy(x => x.Key).Select(g => g.OrderByDescending(x => x.CreatedAt).First()).ToList();
+
+            _all.RemoveAll(s => latest.All(x => x.Key != s.Key));
+            foreach (var item in latest)
+            {
+                var existing = _all.Find(s => s.Key == item.Key);
+                if (existing != null) existing.Update(item);
+                else _all.Add(new GiamSatServiceViewModel(item, _config, ReloadOne));
+            }
+        }
+
         private async void ReloadOne(GiamSatServiceViewModel service)
         {
             service.IsLoading = true;
-            Error = null;
             try
             {
                 var item = await Task.Run(() => GiamSatVnlisHangNgay.LayTheoKey(service.Key));
-                if (item == null) Error = $"Không tìm thấy dữ liệu của {service.Key}.";
-                else service.Update(item);
+                if (item != null) service.Update(item);
+                Error = item == null ? $"Không tìm thấy dữ liệu của {service.Key}." : null;
             }
             catch (Exception ex)
             {
@@ -227,53 +223,24 @@ namespace DataTool.App.ViewModels
             RefreshView();
         }
 
-        /// <summary>Lọc, sắp xếp lại và đếm lại sau khi số liệu đổi.</summary>
+        /// <summary>Lọc, sắp xếp lại và đếm lại sau khi số liệu đổi; dòng không đổi chỗ thì giữ nguyên.</summary>
         private void RefreshView()
         {
             foreach (var f in Filters)
-                f.Count = _services.Count(s => f.TrangThai == null || s.TrangThai == f.TrangThai);
-            Services.Refresh();
+                f.Count = _all.Count(f.Matches);
 
-            if (_selected == null || !_services.Contains(_selected))
-                _selected = Services.Cast<GiamSatServiceViewModel>().FirstOrDefault() ?? _services.FirstOrDefault();
+            // Service có vấn đề lên đầu, trong cùng trạng thái thì nhiều hồ sơ chờ hơn lên trước
+            Services.SyncTo(_all
+                .Where(Filters.First(f => f.TrangThai == _filter).Matches)
+                .OrderBy(s => s.TrangThai)
+                .ThenByDescending(s => s.TongCho)
+                .ThenBy(s => s.Key, StringComparer.Ordinal)
+                .ToList());
+
+            if (_selected == null || !_all.Contains(_selected))
+                _selected = Services.FirstOrDefault() ?? _all.FirstOrDefault();
             OnPropertyChanged(nameof(Selected));
             OnPropertyChanged(nameof(EmptyText));
-        }
-    }
-
-    /// <summary>Một nút lọc theo trạng thái, kèm số lượng.</summary>
-    public class BoLocTrangThai : ObservableObject
-    {
-        private readonly Action<TrangThaiService?> _apply;
-        private bool _isSelected;
-        private int _count;
-
-        public BoLocTrangThai(string label, TrangThaiService? trangThai, Action<TrangThaiService?> apply, bool isSelected = false)
-        {
-            Label = label;
-            TrangThai = trangThai;
-            _apply = apply;
-            _isSelected = isSelected;
-        }
-
-        public string Label { get; }
-
-        /// <summary>null: tất cả.</summary>
-        public TrangThaiService? TrangThai { get; }
-
-        public int Count
-        {
-            get => _count;
-            set => SetProperty(ref _count, value);
-        }
-
-        public bool IsSelected
-        {
-            get => _isSelected;
-            set
-            {
-                if (SetProperty(ref _isSelected, value) && value) _apply(TrangThai);
-            }
         }
     }
 }
