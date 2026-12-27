@@ -11,6 +11,18 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="MongoDB.Bson">
+      <HintPath>D:\Work\Vietbando\Solutions\vbdlis\DLL\MongoDB.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="MongoDB.Driver.Core">
+      <HintPath>D:\Work\Vietbando\Solutions\vbdlis\DLL\MongoDB.Driver.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MongoDB.Driver.Legacy">
+      <HintPath>D:\Work\Vietbando\Solutions\vbdlis\DLL\MongoDB.Driver.Legacy.dll</HintPath>
+    </Reference>
+    <Reference Include="MongoDB.Libmongocrypt">
+      <HintPath>D:\Work\Vietbando\Solutions\vbdlis\DLL\MongoDB.Libmongocrypt.dll</HintPath>
+    </Reference>
     <Reference Include="System.Configuration" />
   </ItemGroup>
   <ItemGroup>
