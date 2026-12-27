@@ -5,10 +5,11 @@ using DataTool.App.Models;
 
 namespace DataTool.App.ViewModels
 {
-    /// <summary>Khung cấu hình của màn hình giám sát: ngưỡng dừng, ngưỡng nghẽn, thời gian tự tải lại (phút).</summary>
+    /// <summary>Khung cấu hình của màn hình giám sát: ngưỡng dừng (phút), ngưỡng nghẽn (số hồ sơ), thời gian tự tải lại (phút).</summary>
     public class CauHinhGiamSatViewModel : ObservableObject
     {
         private const int MaxMinutes = 1440;
+        private const int MaxRecords = 10000000;
 
         private bool _isOpen;
         private string _dung;
@@ -69,24 +70,25 @@ namespace DataTool.App.ViewModels
         }
 
         public string Error =>
-            Parse(Dung, 1) == null || Parse(Nghen, 1) == null ? $"Ngưỡng phải là số phút từ 1 đến {MaxMinutes}."
-            : Parse(TaiLai, 0) == null ? $"Thời gian tải lại phải là số phút từ 0 đến {MaxMinutes}."
+            Parse(Dung, 1, MaxMinutes) == null ? $"Ngưỡng dừng phải là số phút từ 1 đến {MaxMinutes}."
+            : Parse(Nghen, 1, MaxRecords) == null ? $"Ngưỡng nghẽn phải là số hồ sơ từ 1 đến {MaxRecords}."
+            : Parse(TaiLai, 0, MaxMinutes) == null ? $"Thời gian tải lại phải là số phút từ 0 đến {MaxMinutes}."
             : null;
 
-        private static int? Parse(string text, int min) =>
-            int.TryParse(text?.Trim(), out int n) && n >= min && n <= MaxMinutes ? n : (int?)null;
+        private static int? Parse(string text, int min, int max) =>
+            int.TryParse(text?.Trim(), out int n) && n >= min && n <= max ? n : (int?)null;
 
         private CauHinhGiamSat Read() => new CauHinhGiamSat
         {
-            PhutDung = Parse(Dung, 1).Value,
-            PhutNghen = Parse(Nghen, 1).Value,
-            PhutTaiLai = Parse(TaiLai, 0).Value
+            PhutDung = Parse(Dung, 1, MaxMinutes).Value,
+            HoSoNghen = Parse(Nghen, 1, MaxRecords).Value,
+            PhutTaiLai = Parse(TaiLai, 0, MaxMinutes).Value
         };
 
         private void Fill(CauHinhGiamSat values)
         {
             Dung = values.PhutDung.ToString();
-            Nghen = values.PhutNghen.ToString();
+            Nghen = values.HoSoNghen.ToString();
             TaiLai = values.PhutTaiLai.ToString();
         }
 

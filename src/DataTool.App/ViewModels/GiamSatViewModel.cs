@@ -39,13 +39,13 @@ namespace DataTool.App.ViewModels
             var defaults = new CauHinhGiamSat
             {
                 PhutDung = (int)GiamSatVnlisHangNgay.NguongDung.TotalMinutes,
-                PhutNghen = (int)GiamSatVnlisHangNgay.NguongNghen.TotalMinutes,
+                HoSoNghen = GiamSatVnlisHangNgay.NguongNghen,
                 PhutTaiLai = DefaultInterval
             };
             _config = new CauHinhGiamSat
             {
                 PhutDung = settings.GiamSatPhutDung ?? defaults.PhutDung,
-                PhutNghen = settings.GiamSatPhutNghen ?? defaults.PhutNghen,
+                HoSoNghen = settings.GiamSatHoSoNghen ?? defaults.HoSoNghen,
                 PhutTaiLai = settings.GiamSatPhutTaiLai ?? defaults.PhutTaiLai
             };
             CauHinh = new CauHinhGiamSatViewModel(() => _config, defaults, SaveConfig);
@@ -78,7 +78,7 @@ namespace DataTool.App.ViewModels
 
         public string RuleText =>
             $"Đã dừng: không có tín hiệu quá {_config.PhutDung} phút. " +
-            $"Nghẽn: còn mục chờ nhưng quá {_config.PhutNghen} phút chưa đồng bộ được.";
+            $"Nghẽn: tổng chờ đồng bộ hoặc tổng chờ xoá vượt {GiamSatServiceViewModel.Number(_config.HoSoNghen)} hồ sơ.";
 
         public CauHinhGiamSatViewModel CauHinh { get; }
 
@@ -99,7 +99,7 @@ namespace DataTool.App.ViewModels
                 _settingsStore.Update(s =>
                 {
                     s.GiamSatPhutDung = config.PhutDung;
-                    s.GiamSatPhutNghen = config.PhutNghen;
+                    s.GiamSatHoSoNghen = config.HoSoNghen;
                     s.GiamSatPhutTaiLai = config.PhutTaiLai;
                 });
             }

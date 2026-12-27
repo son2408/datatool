@@ -230,21 +230,18 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Ba mốc thời gian, mỗi mốc một dòng -->
-                <ItemsControl Margin="0,6,0,0" Focusable="False" Grid.IsSharedSizeScope="True" ItemsSource="{Binding ThoiGian}">
+                <!-- Ba mốc thời gian -->
+                <ItemsControl Margin="0,6,0,0" Focusable="False" ItemsSource="{Binding ThoiGian}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid Margin="0,8,0,0" Background="Transparent" ToolTip="{Binding Detail}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Time" />
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Age" />
-                                </Grid.ColumnDefinitions>
+                            <DockPanel Margin="0,8,0,0" Background="Transparent" ToolTip="{Binding Field}">
+                                <StackPanel DockPanel.Dock="Right" Margin="10,0,0,0">
+                                    <TextBlock Text="{Binding Time}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding Age}" HorizontalAlignment="Right" Style="{StaticResource DT.Text.Caption}"
+                                               Visibility="{Binding Age, Converter={StaticResource NullToVisibility}}" />
+                                </StackPanel>
                                 <TextBlock Text="{Binding Label}" TextWrapping="Wrap" Foreground="{StaticResource DT.Brush.TextSecondary}" />
-                                <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding Time}" FontWeight="SemiBold" HorizontalAlignment="Right" />
-                                <TextBlock Grid.Column="2" Margin="10,1,0,0" Text="{Binding Age}" HorizontalAlignment="Right"
-                                           Style="{StaticResource DT.Text.Caption}" />
-                            </Grid>
+                            </DockPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -348,9 +345,9 @@
                     <StackPanel Margin="0,0,32,0">
                         <TextBlock Text="Ngưỡng nghẽn" FontWeight="SemiBold" />
                         <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
-                            <TextBox Width="64" AutomationProperties.Name="Ngưỡng nghẽn, số phút"
+                            <TextBox Width="64" AutomationProperties.Name="Ngưỡng nghẽn, số hồ sơ"
                                      Text="{Binding Nghen, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Margin="8,0,0,0" Text="phút" VerticalAlignment="Center" />
+                            <TextBlock Margin="8,0,0,0" Text="hồ sơ" VerticalAlignment="Center" />
                         </StackPanel>
                     </StackPanel>
                     <StackPanel Margin="0,0,32,0">

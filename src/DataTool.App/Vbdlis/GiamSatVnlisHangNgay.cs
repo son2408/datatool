@@ -21,8 +21,8 @@ namespace DataTool.App.Vbdlis
         /// <summary>Quá thời gian này không có tín hiệu (createdAt) thì coi là đã dừng.</summary>
         public static readonly TimeSpan NguongDung = TimeSpan.FromMinutes(5);
 
-        /// <summary>Còn mục chờ mà quá thời gian này chưa đồng bộ được (thoiGianDongBoGanNhat) thì coi là nghẽn.</summary>
-        public static readonly TimeSpan NguongNghen = TimeSpan.FromMinutes(15);
+        /// <summary>Tổng chờ đồng bộ hoặc tổng chờ xoá vượt số hồ sơ này thì coi là nghẽn.</summary>
+        public const int NguongNghen = 500;
 
         /// <summary>true: hiện nhãn "Dữ liệu giả lập" cạnh tiêu đề.</summary>
         public static bool LaDuLieuGiaLap => false;

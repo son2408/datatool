@@ -110,26 +110,26 @@ namespace DataTool.App.ViewModels
 
         private void Evaluate()
         {
-            string waiting = $"Còn {Number(TongCho)} mục đang chờ.";
+            string waiting = $"Còn {Number(TongCho)} hồ sơ đang chờ.";
             var signal = Elapsed(_data.CreatedAt);
-            var sync = Elapsed(_data.ThoiGianDongBoGanNhat);
 
             if (signal == null || signal > TimeSpan.FromMinutes(_config.PhutDung))
             {
                 TrangThai = TrangThaiService.DaDung;
                 LyDo = (signal == null ? "Chưa nhận được tín hiệu nào từ service. " : $"Mất tín hiệu {Duration(signal.Value)}. ") + waiting;
             }
-            else if (TongCho > 0 && (sync == null || sync > TimeSpan.FromMinutes(_config.PhutNghen)))
+            else if (TongChoDongBo > _config.HoSoNghen || TongChoXoa > _config.HoSoNghen)
             {
                 TrangThai = TrangThaiService.Nghen;
-                LyDo = (sync == null
-                    ? "Service vẫn chạy nhưng chưa đồng bộ được hồ sơ nào. "
-                    : $"Service vẫn chạy nhưng {Duration(sync.Value)} chưa đồng bộ được hồ sơ nào. ") + waiting;
+                var over = new List<string>();
+                if (TongChoDongBo > _config.HoSoNghen) over.Add($"{Number(TongChoDongBo)} hồ sơ chờ đồng bộ");
+                if (TongChoXoa > _config.HoSoNghen) over.Add($"{Number(TongChoXoa)} hồ sơ chờ xoá");
+                LyDo = $"Có {string.Join(" và ", over)}, vượt ngưỡng {Number(_config.HoSoNghen)}.";
             }
             else
             {
                 TrangThai = TrangThaiService.BinhThuong;
-                LyDo = TongCho == 0 ? "Service đang chạy, không còn mục nào chờ." : "Service đang chạy và đồng bộ đều. " + waiting;
+                LyDo = TongCho == 0 ? "Service đang chạy, không còn hồ sơ nào chờ." : "Service đang chạy. " + waiting;
             }
         }
 
@@ -150,17 +150,7 @@ namespace DataTool.App.ViewModels
         }
 
         private static string FullTime(DateTime? time) =>
-            Local(time)?.ToString("HH:mm:ss dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "Chưa có dữ liệu";
-
-        /// <summary>Hôm nay thì chỉ hiện giờ, ngày khác thì kèm ngày.</summary>
-        private string ShortTime(DateTime? time)
-        {
-            var local = Local(time);
-            if (local == null) return "—";
-            string format = local.Value.Date == _loadedAt.Date ? "HH:mm:ss"
-                : local.Value.Year == _loadedAt.Year ? "HH:mm dd/MM" : "HH:mm dd/MM/yyyy";
-            return local.Value.ToString(format, CultureInfo.InvariantCulture);
-        }
+            Local(time)?.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture) ?? "Chưa có dữ liệu";
 
         private static string Duration(TimeSpan t)
         {
@@ -171,30 +161,30 @@ namespace DataTool.App.ViewModels
         }
 
         private MocThoiGian Moment(string label, string field, DateTime? time) =>
-            new MocThoiGian(label, $"{field}: {FullTime(time)}", ShortTime(time), time == null ? "chưa có dữ liệu" : Age(time, " trước"));
+            new MocThoiGian(label, field, FullTime(time), time == null ? null : Age(time, " trước"));
 
         private static HangCho Queue(string label, string field, int? value, double max) =>
             new HangCho(label, field, value ?? 0, value == null ? "—" : Number(value.Value), max);
 
-        private static string Number(int value) => value.ToString("N0", Vi);
+        internal static string Number(int value) => value.ToString("N0", Vi);
         private static string Percent(double value) => value.ToString("0.##", Vi) + "%";
     }
 
-    /// <summary>Một mốc thời gian của service: giờ và cách đây bao lâu.</summary>
+    /// <summary>Một mốc thời gian của service: ngày giờ và cách đây bao lâu.</summary>
     public sealed class MocThoiGian
     {
-        public MocThoiGian(string label, string detail, string time, string age)
+        public MocThoiGian(string label, string field, string time, string age)
         {
             Label = label;
-            Detail = detail;
+            Field = field;
             Time = time;
             Age = age;
         }
 
         public string Label { get; }
 
-        /// <summary>Tên trường và giờ đầy đủ, hiện khi rê chuột.</summary>
-        public string Detail { get; }
+        /// <summary>Tên trường trong MongoDB, hiện khi rê chuột.</summary>
+        public string Field { get; }
 
         public string Time { get; }
         public string Age { get; }
