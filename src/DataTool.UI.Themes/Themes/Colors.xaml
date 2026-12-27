@@ -30,6 +30,16 @@
     <Color x:Key="DT.Color.LogError">#EF5350</Color>
     <Color x:Key="DT.Color.LogSelection">#33384A</Color>
 
+    <!-- Thanh menu bên trái (nền xanh đêm, cùng tông với màu chính) -->
+    <Color x:Key="DT.Color.NavBackground">#1B2138</Color>
+    <Color x:Key="DT.Color.NavField">#262D49</Color>
+    <Color x:Key="DT.Color.NavHover">#272F4D</Color>
+    <Color x:Key="DT.Color.NavBorder">#39426A</Color>
+    <Color x:Key="DT.Color.NavText">#D9DEEE</Color>
+    <Color x:Key="DT.Color.NavMuted">#98A2C3</Color>
+    <Color x:Key="DT.Color.NavDanger">#FF9A93</Color>
+    <Color x:Key="DT.Color.NavSelected">#4356C4</Color>
+
     <SolidColorBrush x:Key="DT.Brush.Primary" Color="{StaticResource DT.Color.Primary}" />
     <SolidColorBrush x:Key="DT.Brush.PrimaryDark" Color="{StaticResource DT.Color.PrimaryDark}" />
     <SolidColorBrush x:Key="DT.Brush.PrimaryLight" Color="{StaticResource DT.Color.PrimaryLight}" />
@@ -54,6 +64,15 @@
     <SolidColorBrush x:Key="DT.Brush.LogWarning" Color="{StaticResource DT.Color.LogWarning}" />
     <SolidColorBrush x:Key="DT.Brush.LogError" Color="{StaticResource DT.Color.LogError}" />
     <SolidColorBrush x:Key="DT.Brush.LogSelection" Color="{StaticResource DT.Color.LogSelection}" />
+
+    <SolidColorBrush x:Key="DT.Brush.NavBackground" Color="{StaticResource DT.Color.NavBackground}" />
+    <SolidColorBrush x:Key="DT.Brush.NavField" Color="{StaticResource DT.Color.NavField}" />
+    <SolidColorBrush x:Key="DT.Brush.NavHover" Color="{StaticResource DT.Color.NavHover}" />
+    <SolidColorBrush x:Key="DT.Brush.NavBorder" Color="{StaticResource DT.Color.NavBorder}" />
+    <SolidColorBrush x:Key="DT.Brush.NavText" Color="{StaticResource DT.Color.NavText}" />
+    <SolidColorBrush x:Key="DT.Brush.NavMuted" Color="{StaticResource DT.Color.NavMuted}" />
+    <SolidColorBrush x:Key="DT.Brush.NavDanger" Color="{StaticResource DT.Color.NavDanger}" />
+    <SolidColorBrush x:Key="DT.Brush.NavSelected" Color="{StaticResource DT.Color.NavSelected}" />
 
     <!-- Màu theo môi trường: Default màu chính, Dev xanh lá, Test cam, Production đỏ, khác xám -->
     <SolidColorBrush x:Key="DT.Brush.Env.Default" Color="#3F51B5" />

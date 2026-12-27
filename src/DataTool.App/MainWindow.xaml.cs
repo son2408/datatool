@@ -16,5 +16,11 @@ namespace DataTool.App
             if (DataContext is MainViewModel vm)
                 vm.SelectedNode = e.NewValue as MenuNodeViewModel;
         }
+
+        private void OnClearMenuFilterClick(object sender, RoutedEventArgs e)
+        {
+            MenuSearch.Clear();
+            MenuSearch.Focus();
+        }
     }
 }

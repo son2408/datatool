@@ -19,55 +19,6 @@
 
     <Border>
         <DockPanel>
-            <!-- ===== Thanh trên cùng ===== -->
-            <Border DockPanel.Dock="Top"
-                    Background="{StaticResource DT.Brush.Surface}"
-                    BorderBrush="{StaticResource DT.Brush.Border}"
-                    BorderThickness="0,0,0,1"
-                    Padding="20,10">
-                <DockPanel>
-                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                        <Border Width="36" Height="36" CornerRadius="8" Background="{StaticResource DT.Brush.Primary}">
-                            <materialDesign:PackIcon Kind="DatabaseCogOutline" Width="22" Height="22"
-                                                     Foreground="White"
-                                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="DataTool" FontSize="16" FontWeight="SemiBold" />
-                            <TextBlock Text="Công cụ xử lý dữ liệu" Style="{StaticResource DT.Text.Caption}" />
-                        </StackPanel>
-                    </StackPanel>
-
-                    <StackPanel DockPanel.Dock="Right"
-                                Orientation="Horizontal"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Center">
-                        <controls:SearchPicker x:Name="ProvincePicker"
-                                               Label="TỈNH ĐANG DÙNG"
-                                               Icon="MapMarkerOutline"
-                                               Placeholder="Chọn tỉnh"
-                                               SearchHint="Tìm tỉnh..."
-                                               EmptyText="Không có tỉnh nào khớp"
-                                               ItemsSource="{Binding Provinces}"
-                                               SelectedItem="{Binding SelectedProvince}"
-                                               DisplayMemberPath="DisplayName"
-                                               IsEnabled="{Binding CanChangeProvince}"
-                                               ToolTip="Tỉnh sẽ dùng khi chạy tác vụ" />
-                        <Button Margin="12,0,0,0"
-                                Command="{Binding OpenConfigurationCommand}"
-                                Style="{StaticResource DT.Button.Secondary}"
-                                ToolTip="Xem, sửa cấu hình các tỉnh">
-                            <StackPanel Orientation="Horizontal">
-                                <materialDesign:PackIcon Kind="CogOutline" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                <TextBlock Text="Cấu hình" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
-
-                    <Grid />
-                </DockPanel>
-            </Border>
-
             <!-- ===== Thanh trạng thái ===== -->
             <Border DockPanel.Dock="Bottom"
                     Background="{StaticResource DT.Brush.Surface}"
@@ -105,15 +56,60 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Menu tác vụ -->
-                <Border Grid.Column="0" Background="{StaticResource DT.Brush.Surface}">
-                    <DockPanel Margin="12,14,12,12">
-                        <TextBox DockPanel.Dock="Top"
-                                 Margin="4,0,4,8"
-                                 Text="{Binding MenuFilter, UpdateSourceTrigger=PropertyChanged}"
-                                 materialDesign:HintAssist.Hint="Tìm tác vụ"
-                                 materialDesign:TextFieldAssist.HasClearButton="True"
-                                 materialDesign:TextFieldAssist.HasLeadingIcon="True"
-                                 materialDesign:TextFieldAssist.LeadingIcon="Magnify" />
+                <Border Grid.Column="0" Background="{StaticResource DT.Brush.NavBackground}">
+                    <DockPanel Margin="12,12,12,12">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,16">
+                            <Border Width="36" Height="36" CornerRadius="8" Background="{StaticResource DT.Brush.NavSelected}">
+                                <materialDesign:PackIcon Kind="DatabaseCogOutline" Width="22" Height="22"
+                                                         Foreground="White"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="DataTool" FontSize="16" FontWeight="SemiBold" Foreground="White" />
+                                <TextBlock Text="Công cụ xử lý dữ liệu" Style="{StaticResource DT.Text.Caption}"
+                                           Foreground="{StaticResource DT.Brush.NavMuted}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Border DockPanel.Dock="Top"
+                                Height="36"
+                                Margin="0,0,0,10"
+                                Padding="10,0,4,0"
+                                CornerRadius="6"
+                                BorderThickness="1"
+                                Background="{StaticResource DT.Brush.NavField}">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.NavBorder}" />
+                                    <Style.Triggers>
+                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.NavMuted}" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <DockPanel>
+                                <materialDesign:PackIcon DockPanel.Dock="Left"
+                                                         Kind="Magnify"
+                                                         Width="18" Height="18"
+                                                         Margin="0,0,8,0"
+                                                         VerticalAlignment="Center"
+                                                         Foreground="{StaticResource DT.Brush.NavMuted}" />
+                                <Button DockPanel.Dock="Right"
+                                        Width="26" Height="26"
+                                        Padding="0"
+                                        Click="OnClearMenuFilterClick"
+                                        ToolTip="Xoá từ khoá"
+                                        Foreground="{StaticResource DT.Brush.NavMuted}"
+                                        Visibility="{Binding Text, ElementName=MenuSearch, Converter={StaticResource NullToVisibility}}"
+                                        Style="{StaticResource DT.Button.Icon}">
+                                    <materialDesign:PackIcon Kind="Close" Width="14" Height="14" />
+                                </Button>
+                                <TextBox x:Name="MenuSearch"
+                                         Style="{StaticResource DT.NavSearchBox}"
+                                         Tag="Tìm tác vụ"
+                                         Text="{Binding MenuFilter, UpdateSourceTrigger=PropertyChanged}" />
+                            </DockPanel>
+                        </Border>
                         <TreeView x:Name="MenuTree"
                                   Style="{StaticResource DT.NavTree}"
                                   ItemsSource="{Binding Menu}"
@@ -134,11 +130,11 @@
                                                                  Width="18" Height="18"
                                                                  Margin="0,0,12,0"
                                                                  VerticalAlignment="Center"
-                                                                 Foreground="{StaticResource DT.Brush.TextSecondary}" />
+                                                                 Foreground="{StaticResource DT.Brush.NavMuted}" />
                                         <TextBlock x:Name="NodeText"
                                                    VerticalAlignment="Center"
                                                    FontSize="13.5"
-                                                   TextTrimming="CharacterEllipsis"
+                                                   TextWrapping="Wrap"
                                                    ToolTip="{Binding Title}"
                                                    Text="{Binding Title}" />
                                     </DockPanel>
@@ -148,14 +144,14 @@
                                             <Setter TargetName="NodeIcon" Property="Visibility" Value="Collapsed" />
                                             <Setter TargetName="NodeText" Property="FontSize" Value="11" />
                                             <Setter TargetName="NodeText" Property="FontWeight" Value="Bold" />
-                                            <Setter TargetName="NodeText" Property="Foreground" Value="{StaticResource DT.Brush.TextSecondary}" />
+                                            <Setter TargetName="NodeText" Property="Foreground" Value="{StaticResource DT.Brush.NavMuted}" />
                                             <Setter TargetName="NodeText" Property="ToolTip" Value="{x:Null}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Task.IsDangerous}" Value="True">
-                                            <Setter TargetName="NodeIcon" Property="Foreground" Value="{StaticResource DT.Brush.Danger}" />
+                                            <Setter TargetName="NodeIcon" Property="Foreground" Value="{StaticResource DT.Brush.NavDanger}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                            <Setter TargetName="NodeText" Property="FontWeight" Value="SemiBold" />
+                                            <Setter TargetName="NodeIcon" Property="Foreground" Value="White" />
                                         </DataTrigger>
                                     </HierarchicalDataTemplate.Triggers>
                                 </HierarchicalDataTemplate>
@@ -167,29 +163,68 @@
                 <GridSplitter Grid.Column="1"
                               Width="1"
                               HorizontalAlignment="Stretch"
-                              Background="{StaticResource DT.Brush.Border}"
+                              Background="{StaticResource DT.Brush.NavBackground}"
                               ResizeBehavior="PreviousAndNext" />
 
-                <!-- Khung bên phải: tác vụ đang chọn -->
-                <Grid Grid.Column="2">
-                    <ContentControl Content="{Binding CurrentTask}" Focusable="False" />
+                <DockPanel Grid.Column="2">
+                    <!-- ===== Thanh trên cùng ===== -->
+                    <Border DockPanel.Dock="Top"
+                            Background="{StaticResource DT.Brush.Surface}"
+                            BorderBrush="{StaticResource DT.Brush.Border}"
+                            BorderThickness="0,0,0,1"
+                            Padding="20,10">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                <controls:SearchPicker x:Name="ProvincePicker"
+                                                       Label="TỈNH ĐANG DÙNG"
+                                                       Icon="MapMarkerOutline"
+                                                       Placeholder="Chọn tỉnh"
+                                                       SearchHint="Tìm tỉnh..."
+                                                       EmptyText="Không có tỉnh nào khớp"
+                                                       ItemsSource="{Binding Provinces}"
+                                                       SelectedItem="{Binding SelectedProvince}"
+                                                       DisplayMemberPath="DisplayName"
+                                                       IsEnabled="{Binding CanChangeProvince}"
+                                                       ToolTip="Tỉnh sẽ dùng khi chạy tác vụ" />
+                                <Button Margin="12,0,0,0"
+                                        Command="{Binding OpenConfigurationCommand}"
+                                        Style="{StaticResource DT.Button.Secondary}"
+                                        ToolTip="Xem, sửa cấu hình các tỉnh">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="CogOutline" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="Cấu hình" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
 
-                    <StackPanel HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Visibility="{Binding CurrentTask, Converter={StaticResource InverseNullToVisibility}}">
-                        <materialDesign:PackIcon Kind="GestureTapButton" Width="56" Height="56"
-                                                 HorizontalAlignment="Center"
-                                                 Foreground="{StaticResource DT.Brush.Border}" />
-                        <TextBlock Margin="0,12,0,0"
-                                   HorizontalAlignment="Center"
-                                   Style="{StaticResource DT.Text.SectionTitle}"
-                                   Text="Chọn một tác vụ để bắt đầu" />
-                        <TextBlock Margin="0,6,0,0"
-                                   HorizontalAlignment="Center"
-                                   Style="{StaticResource DT.Text.Caption}"
-                                   Text="Danh sách tác vụ nằm ở menu bên trái." />
-                    </StackPanel>
-                </Grid>
+                            <Grid />
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Khung bên phải: tác vụ đang chọn -->
+                    <Grid>
+                        <ContentControl Content="{Binding CurrentTask}" Focusable="False" />
+
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding CurrentTask, Converter={StaticResource InverseNullToVisibility}}">
+                            <materialDesign:PackIcon Kind="GestureTapButton" Width="56" Height="56"
+                                                     HorizontalAlignment="Center"
+                                                     Foreground="{StaticResource DT.Brush.Border}" />
+                            <TextBlock Margin="0,12,0,0"
+                                       HorizontalAlignment="Center"
+                                       Style="{StaticResource DT.Text.SectionTitle}"
+                                       Text="Chọn một tác vụ để bắt đầu" />
+                            <TextBlock Margin="0,6,0,0"
+                                       HorizontalAlignment="Center"
+                                       Style="{StaticResource DT.Text.Caption}"
+                                       Text="Danh sách tác vụ nằm ở menu bên trái." />
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
             </Grid>
         </DockPanel>
     </Border>
