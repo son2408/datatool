@@ -52,7 +52,10 @@ namespace DataTool.App.ViewModels
         public string TongChoDongBoText => Number(TongChoDongBo);
         public string TongChoXoaText => Number(TongChoXoa);
 
-        public string CapNhatText => "Cập nhật lúc " + _loadedAt.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+        /// <summary>Thời gian dịch vụ (createdAt), hiện dưới tên service.</summary>
+        public string CapNhatText => _data.CreatedAt == null
+            ? "Chưa có thời gian dịch vụ"
+            : $"Cập nhật lúc {FullTime(_data.CreatedAt)} ({Age(_data.CreatedAt, " trước")})";
         public string DongBoCuoiText => Age(_data.ThoiGianDongBoGanNhat, string.Empty);
         public string DongBoCuoiLuc => FullTime(_data.ThoiGianDongBoGanNhat);
 
@@ -70,7 +73,6 @@ namespace DataTool.App.ViewModels
 
             ThoiGian = new[]
             {
-                Moment("Thời gian dịch vụ", "createdAt", data.CreatedAt),
                 Moment("Thời gian đồng bộ gần nhất", "thoiGianDongBoGanNhat", data.ThoiGianDongBoGanNhat),
                 Moment("Thời gian hồ sơ đồng bộ gần nhất", "thoiGianHoSoGanNhat", data.ThoiGianHoSoGanNhat)
             };
@@ -124,7 +126,7 @@ namespace DataTool.App.ViewModels
                 var over = new List<string>();
                 if (TongChoDongBo > _config.HoSoNghen) over.Add($"{Number(TongChoDongBo)} hồ sơ chờ đồng bộ");
                 if (TongChoXoa > _config.HoSoNghen) over.Add($"{Number(TongChoXoa)} hồ sơ chờ xoá");
-                LyDo = $"Có {string.Join(" và ", over)}, vượt ngưỡng {Number(_config.HoSoNghen)}.";
+                LyDo = $"Có {string.Join(" và ", over)}.";
             }
             else
             {

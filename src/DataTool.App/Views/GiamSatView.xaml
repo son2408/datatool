@@ -215,7 +215,8 @@
                     </Button>
                     <StackPanel>
                         <TextBlock Text="{Binding Key}" FontSize="20" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding CapNhatText}" Style="{StaticResource DT.Text.Caption}" />
+                        <TextBlock Margin="0,0,10,0" Text="{Binding CapNhatText}" TextWrapping="Wrap" ToolTip="createdAt"
+                                   Style="{StaticResource DT.Text.Caption}" />
                     </StackPanel>
                 </DockPanel>
 
@@ -230,7 +231,7 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Ba mốc thời gian -->
+                <!-- Các mốc thời gian -->
                 <ItemsControl Margin="0,6,0,0" Focusable="False" ItemsSource="{Binding ThoiGian}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
