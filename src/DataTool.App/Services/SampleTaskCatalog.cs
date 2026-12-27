@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using DataTool.App.Models;
+using DataTool.App.ViewModels;
 using DataTool.Core.Tasks;
 using MaterialDesignThemes.Wpf;
 
@@ -45,6 +46,12 @@ namespace DataTool.App.Services
                 Description = "Đóng gói và triển khai phiên bản mã nguồn mới lên môi trường đã chọn.",
                 Icon = PackIconKind.RocketLaunchOutline,
                 Execute = SimulatePublishAsync
+            },
+            new TaskDescriptor
+            {
+                MenuPath = "VBDLIS/Giám sát đồng bộ vnlis hằng ngày",
+                Icon = PackIconKind.MonitorDashboard,
+                CreateScreen = task => new GiamSatViewModel(task.Group, task.Title)
             }
         };
 

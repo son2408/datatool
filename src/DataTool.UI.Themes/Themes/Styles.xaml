@@ -121,15 +121,16 @@
     <Style x:Key="DT.NavScrollBar" TargetType="ScrollBar">
         <Setter Property="Width" Value="6" />
         <Setter Property="MinWidth" Value="6" />
+        <Setter Property="Foreground" Value="{StaticResource DT.Brush.NavBorder}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollBar">
                     <Track x:Name="PART_Track" IsDirectionReversed="True">
                         <Track.Thumb>
-                            <Thumb>
+                            <Thumb Background="{TemplateBinding Foreground}">
                                 <Thumb.Template>
                                     <ControlTemplate TargetType="Thumb">
-                                        <Border CornerRadius="3" Background="{StaticResource DT.Brush.NavBorder}" />
+                                        <Border CornerRadius="3" Background="{TemplateBinding Background}" />
                                     </ControlTemplate>
                                 </Thumb.Template>
                             </Thumb>
@@ -138,6 +139,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- Thanh cuộn mảnh cho nền sáng -->
+    <Style x:Key="DT.SlimScrollBar" TargetType="ScrollBar" BasedOn="{StaticResource DT.NavScrollBar}">
+        <Setter Property="Foreground" Value="#C3CAD6" />
     </Style>
 
     <!-- Ô tìm kiếm trên nền tối: chỉ phần chữ, khung và icon do nơi dùng bọc ngoài -->

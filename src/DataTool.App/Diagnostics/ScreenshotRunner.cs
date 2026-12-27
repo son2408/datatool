@@ -68,6 +68,11 @@ namespace DataTool.App.Diagnostics
                 for (int i = 0; i < 40 && run.IsRunning; i++)
                     await Task.Delay(250);
 
+                // Màn hình giám sát (dữ liệu giả lập)
+                group.Children.First(n => n.Task?.CreateScreen != null).IsSelected = true;
+                await Settle(2000);
+                Save(main, outputFolder, "07-giam-sat.png");
+
                 // Tác vụ xoá + hộp thoại xác nhận gõ mã tỉnh
                 var delete = group.Children.First(n => n.Task != null && n.Task.IsDangerous);
                 delete.IsSelected = true;

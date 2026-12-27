@@ -58,12 +58,15 @@ namespace DataTool.App.ViewModels
             set
             {
                 if (SetProperty(ref _selectedNode, value))
-                    OnPropertyChanged(nameof(CurrentTask));
+                    OnPropertyChanged(nameof(CurrentScreen));
             }
         }
 
-        /// <summary>Tác vụ đang hiển thị ở khung bên phải, null nếu chưa chọn.</summary>
-        public TaskRunViewModel CurrentTask => SelectedNode?.RunViewModel;
+        /// <summary>Màn hình đang hiển thị ở khung bên phải, null nếu chưa chọn.</summary>
+        public object CurrentScreen => SelectedNode?.Screen;
+
+        /// <summary>Tác vụ đang hiển thị, null nếu chưa chọn hoặc đang ở màn hình riêng.</summary>
+        public TaskRunViewModel CurrentTask => CurrentScreen as TaskRunViewModel;
 
         public string MenuFilter
         {

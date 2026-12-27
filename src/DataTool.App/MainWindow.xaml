@@ -15,6 +15,9 @@
         <DataTemplate DataType="{x:Type vm:TaskRunViewModel}">
             <views:TaskRunView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GiamSatViewModel}">
+            <views:GiamSatView />
+        </DataTemplate>
     </Window.Resources>
 
     <Border>
@@ -206,11 +209,11 @@
 
                     <!-- Khung bên phải: tác vụ đang chọn -->
                     <Grid>
-                        <ContentControl Content="{Binding CurrentTask}" Focusable="False" />
+                        <ContentControl Content="{Binding CurrentScreen}" Focusable="False" />
 
                         <StackPanel HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    Visibility="{Binding CurrentTask, Converter={StaticResource InverseNullToVisibility}}">
+                                    Visibility="{Binding CurrentScreen, Converter={StaticResource InverseNullToVisibility}}">
                             <materialDesign:PackIcon Kind="GestureTapButton" Width="56" Height="56"
                                                      HorizontalAlignment="Center"
                                                      Foreground="{StaticResource DT.Brush.Border}" />

@@ -27,6 +27,12 @@ namespace DataTool.App.Models
         /// <summary>Phần xử lý (đang giả lập).</summary>
         public Func<FakeTaskContext, Task> Execute { get; set; }
 
+        /// <summary>
+        /// Màn hình riêng thay cho màn hình chạy tác vụ (ví dụ màn hình giám sát): hàm tạo ViewModel,
+        /// giao diện khai báo bằng DataTemplate trong MainWindow. Null: dùng màn hình chạy tác vụ.
+        /// </summary>
+        public Func<TaskDescriptor, object> CreateScreen { get; set; }
+
         public string Title
         {
             get

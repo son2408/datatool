@@ -15,6 +15,7 @@
     <Color x:Key="DT.Color.Success">#2E7D32</Color>
     <Color x:Key="DT.Color.SuccessLight">#E8F5E9</Color>
     <Color x:Key="DT.Color.Warning">#EF6C00</Color>
+    <Color x:Key="DT.Color.WarningDark">#9A4300</Color>
     <Color x:Key="DT.Color.WarningLight">#FFF3E0</Color>
     <Color x:Key="DT.Color.Danger">#C62828</Color>
     <Color x:Key="DT.Color.DangerLight">#FDECEA</Color>
@@ -51,6 +52,7 @@
     <SolidColorBrush x:Key="DT.Brush.Success" Color="{StaticResource DT.Color.Success}" />
     <SolidColorBrush x:Key="DT.Brush.SuccessLight" Color="{StaticResource DT.Color.SuccessLight}" />
     <SolidColorBrush x:Key="DT.Brush.Warning" Color="{StaticResource DT.Color.Warning}" />
+    <SolidColorBrush x:Key="DT.Brush.WarningDark" Color="{StaticResource DT.Color.WarningDark}" />
     <SolidColorBrush x:Key="DT.Brush.WarningLight" Color="{StaticResource DT.Color.WarningLight}" />
     <SolidColorBrush x:Key="DT.Brush.Danger" Color="{StaticResource DT.Color.Danger}" />
     <SolidColorBrush x:Key="DT.Brush.DangerLight" Color="{StaticResource DT.Color.DangerLight}" />

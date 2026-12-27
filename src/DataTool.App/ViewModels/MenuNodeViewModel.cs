@@ -13,7 +13,7 @@ namespace DataTool.App.ViewModels
     {
         private bool _isExpanded = true;
         private bool _isVisible = true;
-        private TaskRunViewModel _runViewModel;
+        private object _screen;
         private readonly Func<TaskDescriptor, TaskRunViewModel> _runFactory;
 
         public MenuNodeViewModel(string title, TaskDescriptor task, Func<TaskDescriptor, TaskRunViewModel> runFactory)
@@ -50,8 +50,10 @@ namespace DataTool.App.ViewModels
             private set => SetProperty(ref _isVisible, value);
         }
 
-        /// <summary>ViewModel chạy tác vụ, tạo một lần để giữ log và trạng thái khi chuyển qua lại.</summary>
-        public TaskRunViewModel RunViewModel => Task == null ? null : _runViewModel ?? (_runViewModel = _runFactory(Task));
+        /// <summary>
+        /// ViewModel của màn hình bên phải (chạy tác vụ hoặc màn hình riêng), tạo một lần để giữ trạng thái khi chuyển qua lại.
+        /// </summary>
+        public object Screen => Task == null ? null : _screen ?? (_screen = Task.CreateScreen?.Invoke(Task) ?? _runFactory(Task));
 
         /// <summary>Lọc theo từ khoá; trả về true nếu nút này hoặc con của nó khớp.</summary>
         public bool ApplyFilter(string keyword)
