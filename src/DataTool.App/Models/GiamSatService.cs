@@ -1,4 +1,5 @@
 using System;
+using MongoDB.Bson.Serialization.Attributes;
 
 namespace DataTool.App.Models
 {
@@ -11,29 +12,57 @@ namespace DataTool.App.Models
     }
 
     /// <summary>Một bản ghi trong collection monitor_vnlis_hangngay (mỗi tỉnh một bản ghi).</summary>
+    [BsonIgnoreExtraElements]
     public class GiamSatService
     {
-        /// <summary>key: mã tỉnh, ví dụ "HCM".</summary>
+        /// <summary>Mã tỉnh, ví dụ "HCM".</summary>
+        [BsonElement("key")]
         public string Key { get; set; }
 
-        /// <summary>thoiGianService: lần cuối service báo còn chạy; null nếu chưa có.</summary>
+        /// <summary>Lần cuối service báo còn chạy; null nếu chưa có.</summary>
+        [BsonElement("thoiGianService")]
+        [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
         public DateTime? ThoiGianService { get; set; }
 
-        /// <summary>thoiGianDongBoHoSoGanNhat: lần cuối đồng bộ hồ sơ thành công; null nếu chưa có.</summary>
+        /// <summary>Lần cuối đồng bộ hồ sơ thành công; null nếu chưa có.</summary>
+        [BsonElement("thoiGianDongBoHoSoGanNhat")]
+        [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
         public DateTime? ThoiGianDongBoHoSoGanNhat { get; set; }
 
+        [BsonElement("choDongBoChangelogs")]
         public int? ChoDongBoChangelogs { get; set; }
+
+        [BsonElement("choDongBoThdk")]
         public int? ChoDongBoThdk { get; set; }
+
+        [BsonElement("choDongBoTheoYeuCau")]
         public int? ChoDongBoTheoYeuCau { get; set; }
+
+        [BsonElement("choXoaThdk")]
         public int? ChoXoaThdk { get; set; }
+
+        [BsonElement("choXoaTheoYeuCau")]
         public int? ChoXoaTheoYeuCau { get; set; }
 
+        [BsonElement("cpuCore")]
         public int CpuCore { get; set; }
+
+        [BsonElement("cpuUsagePercent")]
         public double CpuUsagePercent { get; set; }
+
+        [BsonElement("cpuProcessPercent")]
         public double CpuProcessPercent { get; set; }
+
+        [BsonElement("totalRam")]
         public double TotalRam { get; set; }
+
+        [BsonElement("ramUsagePercent")]
         public double RamUsagePercent { get; set; }
+
+        [BsonElement("ramProcessGB")]
         public double RamProcessGB { get; set; }
+
+        [BsonElement("ramProcessPercent")]
         public double RamProcessPercent { get; set; }
     }
 }

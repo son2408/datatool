@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DataTool.App.Models;
 using DataTool.App.Services;
+using DataTool.App.Vbdlis.Helper;
+using MongoDB.Bson;
+using MongoDB.Driver;
 
 namespace DataTool.App.Vbdlis
 {
@@ -12,6 +16,8 @@ namespace DataTool.App.Vbdlis
     /// </summary>
     public static class GiamSatVnlisHangNgay
     {
+        static MongoCollection<BsonDocument> __coll = App.DataHandler.MongoHandler._dbLog
+            .GetCollection("monitor_vnlis_hangngay");
         /// <summary>Quá thời gian này không có tín hiệu (thoiGianService) thì coi là đã dừng.</summary>
         public static readonly TimeSpan NguongDung = TimeSpan.FromMinutes(5);
 
@@ -24,7 +30,8 @@ namespace DataTool.App.Vbdlis
         /// <summary>Lấy tất cả service (khi mở màn hình và khi bấm "Tải lại tất cả").</summary>
         public static IReadOnlyList<GiamSatService> LayTatCa()
         {
-
+            var data = __coll.FindAll();
+            return data.Select(d => d.To<GiamSatService>()).ToList();
         }
 
         /// <summary>Lấy lại một service theo key (nút tải lại của từng service); null nếu không có.</summary>

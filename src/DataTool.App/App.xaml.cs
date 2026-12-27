@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Threading;
 using DataTool.App.Diagnostics;
 using DataTool.App.Services;
+using DataTool.App.Vbdlis.Helper;
 using DataTool.App.ViewModels;
 using DataTool.Configuration;
 using DataTool.UI.Controls;
@@ -13,11 +14,12 @@ namespace DataTool.App
     public partial class App : Application
     {
         private bool _screenshotMode;
-        public DataHandler DataHandler = new DataHandler();
+        public static DataHandler DataHandler = new DataHandler();
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
             DispatcherUnhandledException += OnUnhandledException;
+            MongoMapping.Register();
 
             var dialogs = new DialogService();
 
