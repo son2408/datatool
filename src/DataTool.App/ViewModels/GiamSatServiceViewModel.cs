@@ -52,12 +52,10 @@ namespace DataTool.App.ViewModels
         public string TongChoXoaText => Number(TongChoXoa);
 
         public string CapNhatText => "Cập nhật lúc " + _loadedAt.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
-        public string DongBoCuoiText => Age(_data.ThoiGianDongBoHoSoGanNhat, string.Empty);
-        public string TinHieuText => Age(_data.ThoiGianService, " trước");
-        public string TinHieuLuc => FullTime(_data.ThoiGianService);
-        public string DongBoText => Age(_data.ThoiGianDongBoHoSoGanNhat, " trước");
-        public string DongBoLuc => FullTime(_data.ThoiGianDongBoHoSoGanNhat);
+        public string DongBoCuoiText => Age(_data.ThoiGianDongBoGanNhat, string.Empty);
+        public string DongBoCuoiLuc => FullTime(_data.ThoiGianDongBoGanNhat);
 
+        public IReadOnlyList<MocThoiGian> ThoiGian { get; private set; }
         public IReadOnlyList<HangCho> ChoDongBo { get; private set; }
         public IReadOnlyList<HangCho> ChoXoa { get; private set; }
         public IReadOnlyList<TaiNguyen> TaiNguyen { get; private set; }
@@ -69,19 +67,26 @@ namespace DataTool.App.ViewModels
             _loadedAt = DateTime.Now;
             Evaluate();
 
+            ThoiGian = new[]
+            {
+                Moment("Tín hiệu service", "createdAt", data.CreatedAt),
+                Moment("Đồng bộ lên vnlis", "thoiGianDongBoGanNhat", data.ThoiGianDongBoGanNhat),
+                Moment("Thời gian hồ sơ", "thoiGianHoSoGanNhat", data.ThoiGianHoSoGanNhat)
+            };
+
             // Mọi hàng chờ dùng chung một thang để so được với nhau; tối thiểu 100 để vài mục chờ không hiện thành thanh đầy
             double max = new[] { 100, data.ChoDongBoChangelogs, data.ChoDongBoThdk, data.ChoDongBoTheoYeuCau, data.ChoXoaThdk, data.ChoXoaTheoYeuCau }
                 .Max(v => v ?? 0);
             ChoDongBo = new[]
             {
-                Queue("Changelogs", "choDongBo_changelogs", data.ChoDongBoChangelogs, max),
-                Queue("THDK", "choDongBo_thdk", data.ChoDongBoThdk, max),
-                Queue("Theo yêu cầu", "choDongBo_theoyeucau", data.ChoDongBoTheoYeuCau, max)
+                Queue("Changelogs", "choDongBoChangelogs", data.ChoDongBoChangelogs, max),
+                Queue("THDK", "choDongBoThdk", data.ChoDongBoThdk, max),
+                Queue("Theo yêu cầu", "choDongBoTheoYeuCau", data.ChoDongBoTheoYeuCau, max)
             };
             ChoXoa = new[]
             {
-                Queue("THDK", "choXoa_thdk", data.ChoXoaThdk, max),
-                Queue("Theo yêu cầu", "choXoa_theoyeucau", data.ChoXoaTheoYeuCau, max)
+                Queue("THDK", "choXoaThdk", data.ChoXoaThdk, max),
+                Queue("Theo yêu cầu", "choXoaTheoYeuCau", data.ChoXoaTheoYeuCau, max)
             };
             TaiNguyen = new[]
             {
@@ -97,8 +102,8 @@ namespace DataTool.App.ViewModels
         private void Evaluate()
         {
             string waiting = $"Còn {Number(TongCho)} mục đang chờ.";
-            var signal = Elapsed(_data.ThoiGianService);
-            var sync = Elapsed(_data.ThoiGianDongBoHoSoGanNhat);
+            var signal = Elapsed(_data.CreatedAt);
+            var sync = Elapsed(_data.ThoiGianDongBoGanNhat);
 
             if (signal == null || signal > GiamSatVnlisHangNgay.NguongDung)
             {
@@ -146,11 +151,31 @@ namespace DataTool.App.ViewModels
             return $"{(int)t.TotalDays} ngày";
         }
 
+        private MocThoiGian Moment(string label, string field, DateTime? time) =>
+            new MocThoiGian(label, field, Age(time, " trước"), FullTime(time));
+
         private static HangCho Queue(string label, string field, int? value, double max) =>
             new HangCho(label, field, value ?? 0, value == null ? "—" : Number(value.Value), max);
 
         private static string Number(int value) => value.ToString("N0", Vi);
         private static string Percent(double value) => value.ToString("0.##", Vi) + "%";
+    }
+
+    /// <summary>Một mốc thời gian của service: cách đây bao lâu và giờ cụ thể.</summary>
+    public sealed class MocThoiGian
+    {
+        public MocThoiGian(string label, string field, string age, string time)
+        {
+            Label = label;
+            Field = field;
+            Age = age;
+            Time = time;
+        }
+
+        public string Label { get; }
+        public string Field { get; }
+        public string Age { get; }
+        public string Time { get; }
     }
 
     /// <summary>Một hàng chờ (một dòng có thanh độ dài).</summary>

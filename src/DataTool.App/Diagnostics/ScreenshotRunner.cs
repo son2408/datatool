@@ -35,6 +35,7 @@ namespace DataTool.App.Diagnostics
                 var main = new MainWindow
                 {
                     DataContext = vm,
+                    WindowState = WindowState.Normal,
                     Width = 1280,
                     Height = 800,
                     WindowStartupLocation = WindowStartupLocation.Manual,
@@ -68,7 +69,7 @@ namespace DataTool.App.Diagnostics
                 for (int i = 0; i < 40 && run.IsRunning; i++)
                     await Task.Delay(250);
 
-                // Màn hình giám sát (dữ liệu giả lập)
+                // Màn hình giám sát
                 group.Children.First(n => n.Task?.CreateScreen != null).IsSelected = true;
                 await Settle(2000);
                 Save(main, outputFolder, "07-giam-sat.png");

@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Data;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DataTool.App.Models;
@@ -15,6 +16,13 @@ namespace DataTool.App.ViewModels
     /// <summary>Màn hình giám sát các service vnlis-hangngay của từng tỉnh.</summary>
     public class GiamSatViewModel : ObservableObject
     {
+        private const int MaxMinutes = 1440;
+
+        private readonly DispatcherTimer _timer = new DispatcherTimer();
+        private ChuKyTaiLai _interval;
+        private string _customMinutes = "10";
+        private DateTime? _loadedAt;
+        private DateTime _nextAt;
         private readonly ObservableCollection<GiamSatServiceViewModel> _services = new ObservableCollection<GiamSatServiceViewModel>();
         private GiamSatServiceViewModel _selected;
         private TrangThaiService? _filter;
@@ -40,7 +48,22 @@ namespace DataTool.App.ViewModels
             Services.SortDescriptions.Add(new SortDescription(nameof(GiamSatServiceViewModel.TrangThai), ListSortDirection.Ascending));
             Services.SortDescriptions.Add(new SortDescription(nameof(GiamSatServiceViewModel.TongCho), ListSortDirection.Descending));
 
+            Intervals = new[]
+            {
+                new ChuKyTaiLai("Tắt", 0),
+                new ChuKyTaiLai("1 phút", 1),
+                new ChuKyTaiLai("2 phút", 2),
+                new ChuKyTaiLai("5 phút", 5),
+                new ChuKyTaiLai("15 phút", 15),
+                new ChuKyTaiLai("Tự nhập", null)
+            };
+            _interval = Intervals.First(x => x.Minutes == 5);
+
             ReloadAllCommand = new AsyncRelayCommand(ReloadAllAsync);
+            _timer.Tick += (s, e) =>
+            {
+                if (!ReloadAllCommand.IsRunning) ReloadAllCommand.Execute(null);
+            };
             ReloadAllCommand.Execute(null);
         }
 
@@ -51,6 +74,72 @@ namespace DataTool.App.ViewModels
         public string RuleText =>
             $"Đã dừng: không có tín hiệu quá {GiamSatVnlisHangNgay.NguongDung.TotalMinutes:0} phút. " +
             $"Nghẽn: còn mục chờ nhưng quá {GiamSatVnlisHangNgay.NguongNghen.TotalMinutes:0} phút chưa đồng bộ được.";
+
+        /// <summary>Các lựa chọn tự tải lại.</summary>
+        public IReadOnlyList<ChuKyTaiLai> Intervals { get; }
+
+        public ChuKyTaiLai Interval
+        {
+            get => _interval;
+            set
+            {
+                if (value == null || !SetProperty(ref _interval, value)) return;
+                OnPropertyChanged(nameof(IsCustomInterval));
+                RestartTimer();
+            }
+        }
+
+        public bool IsCustomInterval => Interval.Minutes == null;
+
+        /// <summary>Số phút người dùng tự nhập.</summary>
+        public string CustomMinutes
+        {
+            get => _customMinutes;
+            set
+            {
+                if (SetProperty(ref _customMinutes, value)) RestartTimer();
+            }
+        }
+
+        /// <summary>Số phút đang áp dụng: 0 là tắt, null là số tự nhập không hợp lệ.</summary>
+        private int? ActiveMinutes
+        {
+            get
+            {
+                if (!IsCustomInterval) return Interval.Minutes;
+                return int.TryParse(CustomMinutes?.Trim(), out int n) && n >= 1 && n <= MaxMinutes ? n : (int?)null;
+            }
+        }
+
+        public bool IsIntervalInvalid => ActiveMinutes == null;
+
+        /// <summary>Lần tải gần nhất và lần tự tải tiếp theo.</summary>
+        public string ScheduleText
+        {
+            get
+            {
+                if (IsIntervalInvalid) return $"Nhập số phút từ 1 đến {MaxMinutes}";
+                string loaded = _loadedAt == null ? string.Empty : $"Đã tải lúc {_loadedAt:HH:mm:ss}";
+                if (!_timer.IsEnabled) return loaded;
+                string next = $"tải lại lúc {_nextAt:HH:mm:ss}";
+                return loaded.Length == 0 ? "Tự " + next : $"{loaded}, tự {next}";
+            }
+        }
+
+        /// <summary>Đếm lại từ đầu, gọi khi đổi chu kỳ và sau mỗi lần tải tất cả.</summary>
+        private void RestartTimer()
+        {
+            _timer.Stop();
+            int minutes = ActiveMinutes ?? 0;
+            if (minutes > 0)
+            {
+                _timer.Interval = TimeSpan.FromMinutes(minutes);
+                _nextAt = DateTime.Now + _timer.Interval;
+                _timer.Start();
+            }
+            OnPropertyChanged(nameof(IsIntervalInvalid));
+            OnPropertyChanged(nameof(ScheduleText));
+        }
 
         public IReadOnlyList<BoLocTrangThai> Filters { get; }
         public ICollectionView Services { get; }
@@ -93,7 +182,9 @@ namespace DataTool.App.ViewModels
             foreach (var s in _services) s.IsLoading = true;
             try
             {
-                var items = await Task.Run(() => GiamSatVnlisHangNgay.LayTatCa());
+                var data = await Task.Run(() => GiamSatVnlisHangNgay.LayTatCa());
+                // Nếu một tỉnh có nhiều bản ghi thì lấy bản ghi mới nhất
+                var items = data.GroupBy(x => x.Key).Select(g => g.OrderByDescending(x => x.CreatedAt).First()).ToList();
 
                 foreach (var gone in _services.Where(s => items.All(x => x.Key != s.Key)).ToList())
                     _services.Remove(gone);
@@ -103,6 +194,7 @@ namespace DataTool.App.ViewModels
                     if (existing == null) _services.Add(new GiamSatServiceViewModel(item, ReloadOne));
                     else existing.Update(item);
                 }
+                _loadedAt = DateTime.Now;
             }
             catch (Exception ex)
             {
@@ -113,6 +205,7 @@ namespace DataTool.App.ViewModels
                 foreach (var s in _services) s.IsLoading = false;
                 IsLoading = false;
                 RefreshView();
+                RestartTimer();
             }
         }
 
@@ -157,6 +250,19 @@ namespace DataTool.App.ViewModels
             OnPropertyChanged(nameof(Selected));
             OnPropertyChanged(nameof(EmptyText));
         }
+    }
+
+    /// <summary>Một lựa chọn tự tải lại; Minutes: 0 là tắt, null là tự nhập.</summary>
+    public sealed class ChuKyTaiLai
+    {
+        public ChuKyTaiLai(string label, int? minutes)
+        {
+            Label = label;
+            Minutes = minutes;
+        }
+
+        public string Label { get; }
+        public int? Minutes { get; }
     }
 
     /// <summary>Một nút lọc theo trạng thái, kèm số lượng.</summary>

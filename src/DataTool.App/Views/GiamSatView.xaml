@@ -230,18 +230,19 @@
                     </DockPanel>
                 </Border>
 
-                <UniformGrid Margin="0,14,0,0" Columns="2">
-                    <StackPanel Margin="0,0,8,0" ToolTip="thoiGianService">
-                        <TextBlock Text="Tín hiệu service" Style="{StaticResource DT.Text.Caption}" />
-                        <TextBlock Text="{Binding TinHieuText}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding TinHieuLuc}" Style="{StaticResource DT.Text.Caption}" />
-                    </StackPanel>
-                    <StackPanel ToolTip="thoiGianDongBoHoSoGanNhat">
-                        <TextBlock Text="Đồng bộ hồ sơ gần nhất" Style="{StaticResource DT.Text.Caption}" />
-                        <TextBlock Text="{Binding DongBoText}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding DongBoLuc}" Style="{StaticResource DT.Text.Caption}" />
-                    </StackPanel>
-                </UniformGrid>
+                <ItemsControl Margin="0,6,0,0" Focusable="False" ItemsSource="{Binding ThoiGian}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="0,8,0,0" Background="Transparent" ToolTip="{Binding Field}">
+                                <StackPanel DockPanel.Dock="Right">
+                                    <TextBlock Text="{Binding Age}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding Time}" HorizontalAlignment="Right" Style="{StaticResource DT.Text.Caption}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding Label}" Foreground="{StaticResource DT.Brush.TextSecondary}" />
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
                 <Border Style="{StaticResource Divider}" />
                 <DockPanel>
@@ -286,17 +287,48 @@
     <DockPanel Margin="24,22,24,14">
         <!-- Tiêu đề -->
         <DockPanel DockPanel.Dock="Top">
-            <Button DockPanel.Dock="Right" VerticalAlignment="Bottom"
-                    Command="{Binding ReloadAllCommand}" Style="{StaticResource DT.Button.Primary}">
-                <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Margin="0,0,8,0" Style="{StaticResource ReloadIcon}">
-                        <materialDesign:PackIcon.RenderTransform>
-                            <RotateTransform />
-                        </materialDesign:PackIcon.RenderTransform>
-                    </materialDesign:PackIcon>
-                    <TextBlock Text="Tải lại tất cả" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                <TextBlock Text="Tự tải lại" Margin="12,0,8,0" VerticalAlignment="Center" Style="{StaticResource DT.Text.Caption}" />
+                <Border Height="36" CornerRadius="6" BorderThickness="1" Margin="0,0,12,0"
+                        Background="{StaticResource DT.Brush.Surface}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Border}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsIntervalInvalid}" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Danger}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Width="104" Margin="12,0,8,0" VerticalAlignment="Center"
+                                  ItemsSource="{Binding Intervals}" DisplayMemberPath="Label"
+                                  SelectedItem="{Binding Interval, Mode=TwoWay}"
+                                  AutomationProperties.Name="Tự tải lại sau"
+                                  materialDesign:TextFieldAssist.DecorationVisibility="Hidden"
+                                  BorderThickness="0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,12,0"
+                                    Visibility="{Binding IsCustomInterval, Converter={StaticResource BoolToVisibility}}">
+                            <TextBox Width="44" MaxLength="4" VerticalAlignment="Center" TextAlignment="Right"
+                                     AutomationProperties.Name="Số phút"
+                                     Text="{Binding CustomMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="phút" Margin="6,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Button VerticalAlignment="Center"
+                        Command="{Binding ReloadAllCommand}" Style="{StaticResource DT.Button.Primary}">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Margin="0,0,8,0" Style="{StaticResource ReloadIcon}">
+                            <materialDesign:PackIcon.RenderTransform>
+                                <RotateTransform />
+                            </materialDesign:PackIcon.RenderTransform>
+                        </materialDesign:PackIcon>
+                        <TextBlock Text="Tải lại tất cả" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
             <StackPanel>
                 <TextBlock Text="{Binding Group}" Style="{StaticResource DT.Text.Overline}" />
                 <WrapPanel Margin="0,4,0,0">
@@ -312,19 +344,32 @@
         </DockPanel>
 
         <!-- Lọc theo trạng thái -->
-        <ItemsControl DockPanel.Dock="Top" Margin="0,16,0,8" Focusable="False" ItemsSource="{Binding Filters}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <WrapPanel />
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <RadioButton IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                 Style="{StaticResource FilterButton}" />
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+        <DockPanel DockPanel.Dock="Top" Margin="0,16,0,8">
+            <TextBlock DockPanel.Dock="Right" Margin="12,0,0,8" VerticalAlignment="Center" Text="{Binding ScheduleText, Mode=OneWay}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource DT.Text.Caption}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsIntervalInvalid}" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource DT.Brush.Danger}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <ItemsControl Focusable="False" ItemsSource="{Binding Filters}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <RadioButton IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                     Style="{StaticResource FilterButton}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
 
         <Border DockPanel.Dock="Top" Margin="0,0,0,12" Padding="12,9" CornerRadius="6"
                 Background="{StaticResource DT.Brush.DangerLight}"
@@ -395,7 +440,7 @@
                                             </StackPanel>
                                         </Border>
                                         <TextBlock Grid.Column="2" Text="{Binding DongBoCuoiText}" VerticalAlignment="Center"
-                                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding DongBoLuc}"
+                                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding DongBoCuoiLuc}"
                                                    Foreground="{StaticResource DT.Brush.TextSecondary}" />
                                         <TextBlock Grid.Column="3" Text="{Binding TongChoDongBoText}" FontWeight="SemiBold"
                                                    HorizontalAlignment="Right" VerticalAlignment="Center" />

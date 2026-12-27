@@ -1,4 +1,5 @@
 using System;
+using DataTool.App.Vbdlis.Helper;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace DataTool.App.Models
@@ -20,14 +21,17 @@ namespace DataTool.App.Models
         [BsonElement("key")]
         public string Key { get; set; }
 
-        public string CreatedAt { get; set; }
+        /// <summary>Lần cuối service ghi bản ghi, cho biết service vẫn chạy; null nếu chưa có.</summary>
+        [BsonElement("createdAt")]
+        [BsonSerializer(typeof(ThoiGianSerializer))]
+        public DateTime? CreatedAt { get; set; }
 
-        /// <summary>Lần cuối service báo còn chạy; null nếu chưa có.</summary>
+        /// <summary>Lần cuối đồng bộ lên vnlis; null nếu chưa có.</summary>
         [BsonElement("thoiGianDongBoGanNhat")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
         public DateTime? ThoiGianDongBoGanNhat { get; set; }
 
-        /// <summary>Lần cuối đồng bộ hồ sơ thành công; null nếu chưa có.</summary>
+        /// <summary>Thời gian của hồ sơ được đồng bộ gần nhất; null nếu chưa có.</summary>
         [BsonElement("thoiGianHoSoGanNhat")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
         public DateTime? ThoiGianHoSoGanNhat { get; set; }
