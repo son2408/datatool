@@ -15,19 +15,22 @@ namespace DataTool.App.Models
     [BsonIgnoreExtraElements]
     public class GiamSatService
     {
+
         /// <summary>Mã tỉnh, ví dụ "HCM".</summary>
         [BsonElement("key")]
         public string Key { get; set; }
 
+        public string CreatedAt { get; set; }
+
         /// <summary>Lần cuối service báo còn chạy; null nếu chưa có.</summary>
         [BsonElement("thoiGianService")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
-        public DateTime? ThoiGianService { get; set; }
+        public DateTime? ThoiGianDongBoGanNhat { get; set; }
 
         /// <summary>Lần cuối đồng bộ hồ sơ thành công; null nếu chưa có.</summary>
         [BsonElement("thoiGianDongBoHoSoGanNhat")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
-        public DateTime? ThoiGianDongBoHoSoGanNhat { get; set; }
+        public DateTime? ThoiGianHoSoGanNhat { get; set; }
 
         [BsonElement("choDongBoChangelogs")]
         public int? ChoDongBoChangelogs { get; set; }
