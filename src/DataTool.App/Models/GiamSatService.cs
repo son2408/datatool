@@ -23,12 +23,12 @@ namespace DataTool.App.Models
         public string CreatedAt { get; set; }
 
         /// <summary>Lần cuối service báo còn chạy; null nếu chưa có.</summary>
-        [BsonElement("thoiGianService")]
+        [BsonElement("thoiGianDongBoGanNhat")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
         public DateTime? ThoiGianDongBoGanNhat { get; set; }
 
         /// <summary>Lần cuối đồng bộ hồ sơ thành công; null nếu chưa có.</summary>
-        [BsonElement("thoiGianDongBoHoSoGanNhat")]
+        [BsonElement("thoiGianHoSoGanNhat")]
         [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
         public DateTime? ThoiGianHoSoGanNhat { get; set; }
 
