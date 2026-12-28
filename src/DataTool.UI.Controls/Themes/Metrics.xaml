@@ -11,7 +11,7 @@
                     <!-- Một dòng: nhãn, thanh, số -->
                     <Grid Background="Transparent">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="92" />
+                            <ColumnDefinition Width="100" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="60" />
                         </Grid.ColumnDefinitions>
@@ -58,9 +58,9 @@
                     </DockPanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHeading" Value="True">
-                            <Setter TargetName="ValueText" Property="FontSize" Value="16" />
+                            <Setter TargetName="ValueText" Property="FontSize" Value="{DynamicResource DT.FontSize.Large}" />
                             <Setter TargetName="ValueText" Property="FontWeight" Value="Bold" />
-                            <Setter TargetName="LabelText" Property="FontSize" Value="14" />
+                            <Setter TargetName="LabelText" Property="FontSize" Value="{DynamicResource DT.FontSize.Medium}" />
                             <Setter TargetName="LabelText" Property="FontWeight" Value="SemiBold" />
                             <Setter TargetName="LabelText" Property="Foreground" Value="{DynamicResource DT.Brush.TextPrimary}" />
                         </Trigger>

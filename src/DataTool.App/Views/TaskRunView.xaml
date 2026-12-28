@@ -110,7 +110,7 @@
                 <controls:LogViewer.HeaderContent>
                     <controls:ActionButton Kind="Text" Icon="FolderOpenOutline" IconSize="16" Content="Thư mục log"
                                            Command="{Binding OpenLogFolderCommand}" ToolTip="Mở thư mục chứa file log"
-                                           FontSize="12" Height="28" Padding="8,0" Margin="0,0,4,0"
+                                           FontSize="{StaticResource DT.FontSize.Small}" Height="28" Padding="8,0" Margin="0,0,4,0"
                                            Foreground="{StaticResource DT.Brush.LogMuted}" />
                 </controls:LogViewer.HeaderContent>
             </controls:LogViewer>

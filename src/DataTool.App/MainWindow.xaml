@@ -53,7 +53,7 @@
             <!-- ===== Nội dung chính ===== -->
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="290" MinWidth="200" MaxWidth="480" />
+                    <ColumnDefinition Width="320" MinWidth="200" MaxWidth="480" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
@@ -68,7 +68,7 @@
                                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                <controls:TextLabel Text="DataTool" Kind="SectionTitle" FontSize="16" Foreground="White" />
+                                <controls:TextLabel Text="DataTool" Kind="SectionTitle" FontSize="{StaticResource DT.FontSize.Large}" Foreground="White" />
                                 <controls:TextLabel Text="Công cụ xử lý dữ liệu" Kind="Caption"
                                                     Foreground="{StaticResource DT.Brush.NavMuted}" />
                             </StackPanel>
@@ -131,7 +131,7 @@
                                                                  Foreground="{StaticResource DT.Brush.NavMuted}" />
                                         <TextBlock x:Name="NodeText"
                                                    VerticalAlignment="Center"
-                                                   FontSize="13.5"
+                                                   FontSize="{StaticResource DT.FontSize.Medium}"
                                                    TextWrapping="Wrap"
                                                    ToolTip="{Binding Title}"
                                                    Text="{Binding Title}" />
@@ -140,7 +140,7 @@
                                         <!-- Nhóm: tiêu đề nhỏ, in đậm, màu phụ (kiểu mục lục) -->
                                         <DataTrigger Binding="{Binding IsTask}" Value="False">
                                             <Setter TargetName="NodeIcon" Property="Visibility" Value="Collapsed" />
-                                            <Setter TargetName="NodeText" Property="FontSize" Value="11" />
+                                            <Setter TargetName="NodeText" Property="FontSize" Value="{StaticResource DT.FontSize.XSmall}" />
                                             <Setter TargetName="NodeText" Property="FontWeight" Value="Bold" />
                                             <Setter TargetName="NodeText" Property="Foreground" Value="{StaticResource DT.Brush.NavMuted}" />
                                             <Setter TargetName="NodeText" Property="ToolTip" Value="{x:Null}" />
@@ -203,7 +203,7 @@
                                                       Status="Danger" Icon="AlertOutline" Text="Thay đổi dữ liệu"
                                                       Visibility="{Binding SelectedNode.Task.IsDangerous, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}" />
                                 <controls:TextLabel Text="{Binding SelectedNode.Title}" ToolTip="{Binding SelectedNode.Title}"
-                                                    Kind="SectionTitle" FontSize="18"
+                                                    Kind="SectionTitle" FontSize="{StaticResource DT.FontSize.Title}"
                                                     VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             </DockPanel>
                         </DockPanel>

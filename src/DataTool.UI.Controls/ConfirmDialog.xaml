@@ -26,10 +26,10 @@
                                      VerticalAlignment="Center"
                                      Foreground="{DynamicResource DT.Brush.Primary}" />
             <local:TextLabel x:Name="TitleText" Margin="12,0,0,0" VerticalAlignment="Center"
-                             Kind="SectionTitle" FontSize="18" TextWrapping="Wrap" />
+                             Kind="SectionTitle" FontSize="{DynamicResource DT.FontSize.Title}" TextWrapping="Wrap" />
         </StackPanel>
 
-        <local:TextLabel x:Name="MessageText" Grid.Row="1" Margin="0,14,0,0" LineHeight="20" />
+        <local:TextLabel x:Name="MessageText" Grid.Row="1" Margin="0,14,0,0" LineHeight="22" />
 
         <Border x:Name="RequiredPanel"
                 Grid.Row="2"

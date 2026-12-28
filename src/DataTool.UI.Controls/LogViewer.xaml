@@ -33,7 +33,7 @@
                                    VerticalAlignment="Center" />
                         <TextBlock Text="{Binding Items.Count, ElementName=LogList, StringFormat='  ·  {0} dòng'}"
                                    Foreground="{DynamicResource DT.Brush.LogMuted}"
-                                   FontSize="12"
+                                   FontSize="{DynamicResource DT.FontSize.Small}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </DockPanel>
@@ -47,7 +47,7 @@
                          Padding="0,6"
                          SelectionMode="Extended"
                          FontFamily="{DynamicResource DT.Font.Mono}"
-                         FontSize="12"
+                         FontSize="{DynamicResource DT.FontSize.Small}"
                          Foreground="{DynamicResource DT.Brush.LogText}"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          VirtualizingPanel.IsVirtualizing="True"

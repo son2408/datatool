@@ -7,9 +7,9 @@
     <conv:AttachedValueConverter x:Key="DT.Internal.ColumnValue" />
 
     <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:DataTable}, ResourceId=Header}" TargetType="DataGridColumnHeader">
-        <Setter Property="Height" Value="38" />
+        <Setter Property="Height" Value="44" />
         <Setter Property="Padding" Value="8,0" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{DynamicResource DT.FontSize.Medium}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{Binding HeaderForeground, RelativeSource={RelativeSource AncestorType=local:DataTable}}" />
         <Setter Property="Template">
@@ -26,6 +26,8 @@
 
     <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:DataTable}, ResourceId=Cell}" TargetType="DataGridCell">
         <Setter Property="Padding" Value="8,0" />
+        <!-- Phải đặt màu chữ ở đây: mặc định của Windows đổi chữ dòng đang chọn thành trắng -->
+        <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=local:DataTable}}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -50,7 +52,7 @@
     </Style>
 
     <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:DataTable}, ResourceId=Row}" TargetType="DataGridRow">
-        <Setter Property="Height" Value="45" />
+        <Setter Property="Height" Value="48" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -132,7 +134,7 @@
                                 </ScrollViewer.Template>
                                 <ItemsPresenter />
                             </ScrollViewer>
-                            <TextBlock x:Name="EmptyMessage" Margin="16,66,16,16" HorizontalAlignment="Center" VerticalAlignment="Top"
+                            <TextBlock x:Name="EmptyMessage" Margin="16,72,16,16" HorizontalAlignment="Center" VerticalAlignment="Top"
                                        Visibility="Collapsed" Text="{TemplateBinding EmptyText}"
                                        Style="{DynamicResource DT.Text.Caption}" />
                         </Grid>

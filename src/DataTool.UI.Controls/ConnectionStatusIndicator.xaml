@@ -19,6 +19,6 @@
                    VerticalAlignment="Center"
                    TextWrapping="Wrap"
                    MaxWidth="420"
-                   FontSize="12" />
+                   FontSize="{DynamicResource DT.FontSize.Small}" />
     </StackPanel>
 </UserControl>

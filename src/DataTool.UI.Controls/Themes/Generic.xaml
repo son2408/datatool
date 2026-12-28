@@ -30,14 +30,14 @@
                                  Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  IsReadOnly="{TemplateBinding IsReadOnly}"
                                  FontFamily="{DynamicResource DT.Font.Mono}"
-                                 FontSize="13"
+                                 FontSize="{DynamicResource DT.FontSize.Base}"
                                  Padding="10,7"
                                  VerticalContentAlignment="Center"
                                  materialDesign:HintAssist.Hint="{TemplateBinding Placeholder}"
                                  materialDesign:HintAssist.IsFloating="False"
                                  Style="{DynamicResource MaterialDesignOutlinedTextBox}" />
                         <TextBlock x:Name="FooterText"
-                                   Margin="2,4,0,0" FontSize="12"
+                                   Margin="2,4,0,0" FontSize="{DynamicResource DT.FontSize.Small}"
                                    Text="{TemplateBinding Footer}"
                                    Foreground="{DynamicResource DT.Brush.TextSecondary}" />
                     </StackPanel>
@@ -97,7 +97,7 @@
                                                              Foreground="{DynamicResource DT.Brush.Primary}" />
                                     <ContentPresenter ContentSource="Header"
                                                       VerticalAlignment="Center"
-                                                      TextBlock.FontSize="15"
+                                                      TextBlock.FontSize="{DynamicResource DT.FontSize.Large}"
                                                       TextBlock.FontWeight="SemiBold" />
                                 </StackPanel>
                             </DockPanel>
@@ -148,12 +148,12 @@
                                 <TextBlock Text="{TemplateBinding Path}"
                                            ToolTip="{TemplateBinding Path}"
                                            FontFamily="{DynamicResource DT.Font.Mono}"
-                                           FontSize="12"
+                                           FontSize="{DynamicResource DT.FontSize.Small}"
                                            TextTrimming="CharacterEllipsis"
                                            Foreground="{DynamicResource DT.Brush.TextPrimary}" />
                                 <TextBlock x:Name="PlaceholderText"
                                            Text="{TemplateBinding Placeholder}"
-                                           FontSize="12"
+                                           FontSize="{DynamicResource DT.FontSize.Small}"
                                            Visibility="Collapsed"
                                            Foreground="{DynamicResource DT.Brush.TextSecondary}" />
                             </Grid>
@@ -194,7 +194,7 @@
                         </ToggleButton>
                         <TextBlock x:Name="ValueText"
                                    Margin="6,0,0,0" VerticalAlignment="Center"
-                                   FontSize="12"
+                                   FontSize="{DynamicResource DT.FontSize.Small}"
                                    FontFamily="{DynamicResource DT.Font.Mono}"
                                    Text="{TemplateBinding OffText}"
                                    Foreground="{DynamicResource DT.Brush.TextSecondary}" />
@@ -210,7 +210,7 @@
     </Style>
 
     <Style TargetType="{x:Type local:SearchPicker}">
-        <Setter Property="Width" Value="240" />
+        <Setter Property="Width" Value="256" />
         <Setter Property="Height" Value="36" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Focusable" Value="False" />
@@ -262,16 +262,16 @@
                                 <DockPanel Margin="8,0,6,0" VerticalAlignment="Center">
                                     <TextBlock DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"
                                                Text="{Binding Label, RelativeSource={RelativeSource TemplatedParent}}"
-                                               FontSize="12"
+                                               FontSize="{DynamicResource DT.FontSize.Small}"
                                                Foreground="{DynamicResource DT.Brush.TextSecondary}" />
                                     <Grid>
                                         <TextBlock Text="{Binding SelectedText, RelativeSource={RelativeSource TemplatedParent}}"
-                                                   FontSize="14" FontWeight="SemiBold"
+                                                   FontSize="{DynamicResource DT.FontSize.Medium}" FontWeight="SemiBold"
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{DynamicResource DT.Brush.TextPrimary}" />
                                         <TextBlock x:Name="PlaceholderText"
                                                    Text="{Binding Placeholder, RelativeSource={RelativeSource TemplatedParent}}"
-                                                   FontSize="13" Visibility="Collapsed"
+                                                   FontSize="{DynamicResource DT.FontSize.Base}" Visibility="Collapsed"
                                                    Foreground="{DynamicResource DT.Brush.TextSecondary}" />
                                     </Grid>
                                 </DockPanel>

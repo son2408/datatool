@@ -41,7 +41,7 @@ Xoá một tỉnh trong app sẽ chuyển file vào thư mục con `_deleted`, k
 ## Component giao diện
 
 Màn hình chỉ ghép component và truyền thuộc tính, không tự viết style. Sửa giao diện thì sửa một chỗ:
-màu ở `DataTool.UI.Themes/Themes/Colors.xaml`, cỡ chữ và nút ở `Styles.xaml`, từng component ở `DataTool.UI.Controls/Themes`.
+màu ở `DataTool.UI.Themes/Themes/Colors.xaml`, cỡ chữ ở `FontSizes.xaml`, nút ở `Styles.xaml`, từng component ở `DataTool.UI.Controls/Themes`.
 
 | Component | Dùng cho | Thuộc tính chính |
 | --- | --- | --- |

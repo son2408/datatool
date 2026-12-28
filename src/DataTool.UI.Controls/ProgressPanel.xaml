@@ -29,7 +29,7 @@
 
         <TextBlock Grid.Row="2"
                    Margin="0,6,0,0"
-                   FontSize="12"
+                   FontSize="{DynamicResource DT.FontSize.Small}"
                    Foreground="{DynamicResource DT.Brush.TextSecondary}"
                    Text="{Binding ElapsedText}" />
     </Grid>

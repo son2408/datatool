@@ -6,6 +6,7 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
         <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Themes;component/Themes/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Themes;component/Themes/FontSizes.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <!-- Cửa sổ -->
@@ -13,7 +14,7 @@
         <Setter Property="Background" Value="{StaticResource DT.Brush.Background}" />
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextPrimary}" />
         <Setter Property="FontFamily" Value="{StaticResource DT.Font.Ui}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Base}" />
         <Setter Property="TextOptions.TextFormattingMode" Value="Ideal" />
         <Setter Property="TextOptions.TextRenderingMode" Value="ClearType" />
         <Setter Property="UseLayoutRounding" Value="True" />
@@ -22,26 +23,26 @@
 
     <!-- Chữ (TextLabel, Kind) -->
     <Style x:Key="DT.Text.PageTitle" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.PageTitle}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextPrimary}" />
     </Style>
     <Style x:Key="DT.Text.SectionTitle" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Large}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextPrimary}" />
     </Style>
     <Style x:Key="DT.Text.Body" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Base}" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextPrimary}" />
     </Style>
     <Style x:Key="DT.Text.Caption" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Small}" />
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextSecondary}" />
     </Style>
     <Style x:Key="DT.Text.Overline" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.XSmall}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextSecondary}" />
     </Style>
@@ -50,6 +51,7 @@
     <Style x:Key="DT.Button.Primary" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
         <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Medium}" />
         <Setter Property="Height" Value="36" />
         <Setter Property="Padding" Value="18,0" />
         <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="6" />
@@ -69,12 +71,14 @@
         <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.ButtonBorder}" />
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextPrimary}" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Medium}" />
         <Setter Property="Height" Value="36" />
         <Setter Property="Padding" Value="18,0" />
         <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="6" />
     </Style>
     <Style x:Key="DT.Button.Text" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Medium}" />
         <Setter Property="Height" Value="32" />
         <Setter Property="Padding" Value="10,0" />
     </Style>
@@ -182,7 +186,7 @@
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.NavText}" />
         <Setter Property="CaretBrush" Value="{StaticResource DT.Brush.NavText}" />
         <Setter Property="SelectionBrush" Value="{StaticResource DT.Brush.NavSelected}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="{StaticResource DT.FontSize.Base}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
