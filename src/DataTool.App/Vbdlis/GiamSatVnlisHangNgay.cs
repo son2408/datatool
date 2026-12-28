@@ -12,7 +12,7 @@ namespace DataTool.App.Vbdlis
 {
     /// <summary>
     /// Nguồn dữ liệu cho màn hình "Giám sát đồng bộ vnlis hằng ngày".
-    /// Đọc từ collection monitor_vnlis_hangngay. Hai hàm LayTatCa, LayTheoKey được gọi ở luồng nền nên viết đồng bộ; có lỗi thì ném exception, màn hình sẽ hiện thông báo.
+    /// Đọc từ collection monitor_vnlis_hangngay. Các hàm Lay... được gọi ở luồng nền nên viết đồng bộ; có lỗi thì ném exception, màn hình sẽ hiện thông báo.
     /// </summary>
     public static class GiamSatVnlisHangNgay
     {
@@ -39,6 +39,17 @@ namespace DataTool.App.Vbdlis
         {
             var data = __coll.Find(Query.EQ("key", key));
             return data.Select(d => d.To<GiamSatService>()).OrderByDescending(x => x.CreatedAt).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Lịch sử của một service cho biểu đồ "Chờ đồng bộ", gọi khi chọn service và mỗi lần tải lại.
+        /// Trả về các bản ghi có createdAt từ <paramref name="tu"/> (giờ máy, cách đây 24 giờ) trở đi, thứ tự nào cũng được.
+        /// Mỗi bản ghi chỉ cần createdAt và 3 field choDongBo...; chưa có dữ liệu thì trả về danh sách rỗng.
+        /// </summary>
+        public static IReadOnlyList<GiamSatService> LayLichSu(string key, DateTime tu)
+        {
+            // TODO: backend đọc từ collection lịch sử
+            return new List<GiamSatService>();
         }
     }
 }

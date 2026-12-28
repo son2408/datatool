@@ -118,7 +118,7 @@ namespace DataTool.App.ViewModels
             get => _selected;
             set
             {
-                if (value != null) SetProperty(ref _selected, value);
+                if (value != null && SetProperty(ref _selected, value)) LoadHistory();
             }
         }
 
@@ -159,8 +159,15 @@ namespace DataTool.App.ViewModels
             {
                 IsLoading = false;
                 RefreshView();
+                LoadHistory();
                 RestartTimer();
             }
+        }
+
+        /// <summary>Chỉ tải lịch sử của service đang xem; các service khác tải khi được chọn.</summary>
+        private async void LoadHistory()
+        {
+            if (_selected != null) await _selected.LichSu.LoadAsync();
         }
 
         /// <summary>Cập nhật các service đang có, thêm service mới, bỏ service không còn.</summary>
@@ -195,6 +202,7 @@ namespace DataTool.App.ViewModels
             {
                 service.IsLoading = false;
                 RefreshView();
+                if (service == _selected) LoadHistory();
             }
         }
 

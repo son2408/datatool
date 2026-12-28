@@ -36,6 +36,9 @@
 
                 <controls:Divider />
                 <controls:ValueRow IsHeading="True" Label="Chờ đồng bộ" Value="{Binding TongChoDongBoText}" />
+                <controls:TextLabel Kind="Caption" Margin="0,2,0,8" Text="24 giờ qua" />
+                <controls:TimeLineChart DataContext="{Binding LichSu}" Points="{Binding Points}" From="{Binding From}" To="{Binding To}"
+                                        MaxGap="{Binding MaxGap}" GapText="Mất tín hiệu" Unit="hồ sơ" EmptyText="{Binding EmptyText}" />
                 <ItemsControl Focusable="False" ItemsSource="{Binding ChoDongBo}" ItemTemplate="{StaticResource QueueRow}" />
 
                 <controls:Divider />

@@ -9,6 +9,7 @@
         <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Buttons.xaml" />
         <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Status.xaml" />
         <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Metrics.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Chart.xaml" />
         <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Fields.xaml" />
         <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Layout.xaml" />
         <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Table.xaml" />

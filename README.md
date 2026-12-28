@@ -35,6 +35,7 @@ Xoá một tỉnh trong app sẽ chuyển file vào thư mục con `_deleted`, k
 - Cấu hình tỉnh: đọc/ghi file `.yml` thật.
 - Giám sát đồng bộ vnlis hằng ngày: đọc `monitor_vnlis_hangngay` qua `DataTool.App/Vbdlis/GiamSatVnlisHangNgay.cs`.
   Ngưỡng dừng, ngưỡng cảnh báo và thời gian tự tải lại đặt bằng nút "Cấu hình" trên màn hình này, lưu trong `settings.yml`; mặc định ở file trên.
+  Biểu đồ chờ đồng bộ 24 giờ lấy số liệu từ hàm `LayLichSu` trong cùng file; hàm trả về rỗng thì biểu đồ để trống.
 - Tác vụ: 2 tác vụ VBDLIS **giả lập** (`DataTool.App/Services/SampleTaskCatalog.cs`), sẽ chuyển sang
   project `DataTool.VBDLIS` (class implement `ITask`) ở bước sau.
 
@@ -55,6 +56,7 @@ màu ở `DataTool.UI.Themes/Themes/Colors.xaml`, cỡ chữ ở `FontSizes.xaml
 | `StatusBadge`, `StatusBanner` | Nhãn, khung thông báo | `Status` (Info, Success, Warning, Danger), `Icon` |
 | `FilterChip` | Nút lọc có số đếm | `Status`, `Count`, `IsChecked` |
 | `MetricBar`, `ValueRow` | Thanh số liệu, dòng nhãn và giá trị | `Label`, `Value` |
+| `TimeLineChart` | Biểu đồ đường theo thời gian | `Points`, `From`, `To`, `MaxGap`, `Unit`, `EmptyText` |
 | `FormField`, `SelectField`, `SwitchField`, `UnitField`, `PathBox`, `SearchBox`, `SearchPicker` | Ô nhập | `Label`, `Hint`, `Text` |
 | `LogViewer`, `ProgressPanel`, `ConfirmDialog`, `InputDialog` | Log, tiến trình, hộp thoại | |
 

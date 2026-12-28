@@ -40,6 +40,8 @@ namespace DataTool.App.ViewModels
             ChoDongBo = new[] { _dongBoChangelogs, _dongBoThdk, _dongBoTheoYeuCau };
             ChoXoa = new[] { _xoaThdk, _xoaTheoYeuCau };
             TaiNguyen = new[] { _cpu, _ram };
+            LichSu = new LichSuChoDongBo(Key);
+            LichSu.ApplyConfig(config);
 
             Update(data);
         }
@@ -51,6 +53,9 @@ namespace DataTool.App.ViewModels
         public IReadOnlyList<HangCho> ChoDongBo { get; }
         public IReadOnlyList<HangCho> ChoXoa { get; }
         public IReadOnlyList<TaiNguyen> TaiNguyen { get; }
+
+        /// <summary>Biểu đồ chờ đồng bộ, chỉ tải khi service được chọn.</summary>
+        public LichSuChoDongBo LichSu { get; }
 
         /// <summary>Đang tải lại riêng service này.</summary>
         public bool IsLoading
@@ -69,22 +74,22 @@ namespace DataTool.App.ViewModels
         public string TrangThaiText => TrangThai.ToText();
         public StatusKind Status => TrangThai.ToStatus();
 
-        public int TongChoDongBo => (_data.ChoDongBoChangelogs ?? 0) + (_data.ChoDongBoThdk ?? 0) + (_data.ChoDongBoTheoYeuCau ?? 0);
-        public int TongChoXoa => (_data.ChoXoaThdk ?? 0) + (_data.ChoXoaTheoYeuCau ?? 0);
+        public int TongChoDongBo => _data.TongChoDongBo();
+        public int TongChoXoa => _data.TongChoXoa();
         public int TongCho => TongChoDongBo + TongChoXoa;
         public string TongChoDongBoText => DinhDang.So(TongChoDongBo);
         public string TongChoXoaText => DinhDang.So(TongChoXoa);
 
         /// <summary>Thời gian của hồ sơ chờ đồng bộ lâu nhất (cột "Chờ từ").</summary>
-        public string ChoTuText => DinhDang.NgayGioNgan(Local(_data.ThoiGianChoDongBoDauTien));
+        public string ChoTuText => DinhDang.NgayGioNgan(_data.ThoiGianChoDongBoDauTien.ToGioMay());
 
         /// <summary>Thời gian dịch vụ (createdAt), hiện dưới tên service.</summary>
         public string CapNhatText => _data.CreatedAt == null
             ? "Chưa có thời gian dịch vụ"
-            : $"Cập nhật lúc {DinhDang.NgayGio(Local(_data.CreatedAt))}";
+            : $"Cập nhật lúc {DinhDang.NgayGio(_data.CreatedAt.ToGioMay())}";
 
         public string DongBoCuoiText => DinhDang.KhoangThoiGian(Elapsed(_data.ThoiGianDongBoGanNhat));
-        public string DongBoCuoiLuc => DinhDang.NgayGio(Local(_data.ThoiGianDongBoGanNhat));
+        public string DongBoCuoiLuc => DinhDang.NgayGio(_data.ThoiGianDongBoGanNhat.ToGioMay());
 
         /// <summary>Nhận số liệu mới; trạng thái tính theo thời điểm tải.</summary>
         public void Update(GiamSatService data)
@@ -102,13 +107,14 @@ namespace DataTool.App.ViewModels
         public void ApplyConfig(CauHinhGiamSat config)
         {
             _config = config;
+            LichSu.ApplyConfig(config);
             Evaluate();
         }
 
         private void UpdateTimes()
         {
-            _dongBo.Update(Local(_data.ThoiGianDongBoGanNhat));
-            _hoSo.Update(Local(_data.ThoiGianHoSoGanNhat));
+            _dongBo.Update(_data.ThoiGianDongBoGanNhat.ToGioMay());
+            _hoSo.Update(_data.ThoiGianHoSoGanNhat.ToGioMay());
         }
 
         private void UpdateQueues()
@@ -162,13 +168,9 @@ namespace DataTool.App.ViewModels
             OnPropertyChanged(string.Empty);
         }
 
-        // MongoDB trả về giờ UTC, còn màn hình hiện giờ máy
-        private static DateTime? Local(DateTime? time) =>
-            time?.Kind == DateTimeKind.Utc ? time.Value.ToLocalTime() : time;
-
         private TimeSpan? Elapsed(DateTime? time)
         {
-            var elapsed = _loadedAt - Local(time);
+            var elapsed = _loadedAt - time.ToGioMay();
             return elapsed < TimeSpan.Zero ? TimeSpan.Zero : elapsed; // đồng hồ hai máy lệch nhau
         }
     }
