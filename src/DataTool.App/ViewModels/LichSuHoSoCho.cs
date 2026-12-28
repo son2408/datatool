@@ -10,8 +10,8 @@ using DataTool.UI.Controls;
 
 namespace DataTool.App.ViewModels
 {
-    /// <summary>Số liệu biểu đồ chờ đồng bộ của một service trong 24 giờ qua.</summary>
-    public class LichSuChoDongBo : ObservableObject
+    /// <summary>Số liệu biểu đồ tổng hồ sơ chờ (chờ đồng bộ và chờ xoá) của một service trong 24 giờ qua.</summary>
+    public class LichSuHoSoCho : ObservableObject
     {
         private static readonly TimeSpan Khoang = TimeSpan.FromHours(24);
 
@@ -21,7 +21,7 @@ namespace DataTool.App.ViewModels
         private readonly string _key;
         private bool _isLoading;
 
-        public LichSuChoDongBo(string key)
+        public LichSuHoSoCho(string key)
         {
             _key = key;
         }
@@ -71,7 +71,7 @@ namespace DataTool.App.ViewModels
              let time = item.CreatedAt.ToGioMay()
              where time >= @from
              orderby time
-             select new ChartPoint(time.Value, item.TongChoDongBo())).ToList();
+             select new ChartPoint(time.Value, item.TongCho())).ToList();
 
         private void Show(IReadOnlyList<ChartPoint> points, DateTime from, DateTime to, string emptyText)
         {

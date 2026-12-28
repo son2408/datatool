@@ -42,9 +42,9 @@ namespace DataTool.App.Vbdlis
         }
 
         /// <summary>
-        /// Lịch sử của một service cho biểu đồ "Chờ đồng bộ", gọi khi chọn service và mỗi lần tải lại.
+        /// Lịch sử của một service cho biểu đồ "Tổng hồ sơ chờ", gọi khi chọn service và mỗi lần tải lại.
         /// Trả về các bản ghi có createdAt từ <paramref name="tu"/> (giờ máy, cách đây 24 giờ) trở đi, thứ tự nào cũng được.
-        /// Mỗi bản ghi chỉ cần createdAt và 3 field choDongBo...; chưa có dữ liệu thì trả về danh sách rỗng.
+        /// Mỗi bản ghi cần createdAt, 3 field choDongBo... và 2 field choXoa...; chưa có dữ liệu thì trả về danh sách rỗng.
         /// </summary>
         public static IReadOnlyList<GiamSatService> LayLichSu(string key, DateTime tu)
         {

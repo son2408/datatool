@@ -40,7 +40,7 @@ namespace DataTool.App.ViewModels
             ChoDongBo = new[] { _dongBoChangelogs, _dongBoThdk, _dongBoTheoYeuCau };
             ChoXoa = new[] { _xoaThdk, _xoaTheoYeuCau };
             TaiNguyen = new[] { _cpu, _ram };
-            LichSu = new LichSuChoDongBo(Key);
+            LichSu = new LichSuHoSoCho(Key);
             LichSu.ApplyConfig(config);
 
             Update(data);
@@ -54,8 +54,8 @@ namespace DataTool.App.ViewModels
         public IReadOnlyList<HangCho> ChoXoa { get; }
         public IReadOnlyList<TaiNguyen> TaiNguyen { get; }
 
-        /// <summary>Biểu đồ chờ đồng bộ, chỉ tải khi service được chọn.</summary>
-        public LichSuChoDongBo LichSu { get; }
+        /// <summary>Biểu đồ tổng hồ sơ chờ, chỉ tải khi service được chọn.</summary>
+        public LichSuHoSoCho LichSu { get; }
 
         /// <summary>Đang tải lại riêng service này.</summary>
         public bool IsLoading
@@ -76,7 +76,8 @@ namespace DataTool.App.ViewModels
 
         public int TongChoDongBo => _data.TongChoDongBo();
         public int TongChoXoa => _data.TongChoXoa();
-        public int TongCho => TongChoDongBo + TongChoXoa;
+        public int TongCho => _data.TongCho();
+        public string TongChoText => DinhDang.So(TongCho);
         public string TongChoDongBoText => DinhDang.So(TongChoDongBo);
         public string TongChoXoaText => DinhDang.So(TongChoXoa);
 

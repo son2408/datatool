@@ -10,5 +10,8 @@ namespace DataTool.App.ViewModels
 
         public static int TongChoXoa(this GiamSatService data) =>
             (data.ChoXoaThdk ?? 0) + (data.ChoXoaTheoYeuCau ?? 0);
+
+        /// <summary>Phải xoá xong mới đồng bộ, nên khối lượng còn lại là tổng của cả hai.</summary>
+        public static int TongCho(this GiamSatService data) => data.TongChoDongBo() + data.TongChoXoa();
     }
 }
