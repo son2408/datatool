@@ -18,7 +18,7 @@ namespace DataTool.Configuration
         /// <summary>Giám sát: ngưỡng coi là đã dừng (phút); null là mặc định.</summary>
         public int? GiamSatPhutDung { get; set; }
 
-        /// <summary>Giám sát: tổng chờ đồng bộ hoặc tổng chờ xoá vượt số hồ sơ này thì coi là nghẽn; null là mặc định.</summary>
+        /// <summary>Giám sát: tổng chờ đồng bộ hoặc tổng chờ xoá vượt số hồ sơ này thì coi là cảnh báo; null là mặc định.</summary>
         public int? GiamSatHoSoNghen { get; set; }
 
         /// <summary>Giám sát: chu kỳ tự tải lại (phút), 0 là tắt; null là mặc định.</summary>

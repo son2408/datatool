@@ -5,7 +5,7 @@ using DataTool.App.Models;
 
 namespace DataTool.App.ViewModels
 {
-    /// <summary>Khung cấu hình của màn hình giám sát: ngưỡng dừng (phút), ngưỡng nghẽn (số hồ sơ), thời gian tự tải lại (phút).</summary>
+    /// <summary>Khung cấu hình của màn hình giám sát: ngưỡng dừng (phút), ngưỡng cảnh báo (số hồ sơ), thời gian tự tải lại (phút).</summary>
     public class CauHinhGiamSatViewModel : ObservableObject
     {
         private const int MaxMinutes = 1440;
@@ -71,7 +71,7 @@ namespace DataTool.App.ViewModels
 
         public string Error =>
             Parse(Dung, 1, MaxMinutes) == null ? $"Ngưỡng dừng phải là số phút từ 1 đến {MaxMinutes}."
-            : Parse(Nghen, 1, MaxRecords) == null ? $"Ngưỡng nghẽn phải là số hồ sơ từ 1 đến {MaxRecords}."
+            : Parse(Nghen, 1, MaxRecords) == null ? $"Ngưỡng cảnh báo phải là số hồ sơ từ 1 đến {MaxRecords}."
             : Parse(TaiLai, 0, MaxMinutes) == null ? $"Thời gian tải lại phải là số phút từ 0 đến {MaxMinutes}."
             : null;
 

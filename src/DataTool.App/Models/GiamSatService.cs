@@ -8,6 +8,7 @@ namespace DataTool.App.Models
     public enum TrangThaiService
     {
         DaDung,
+        /// <summary>Hiện trên màn hình là "Cảnh báo".</summary>
         Nghen,
         BinhThuong
     }

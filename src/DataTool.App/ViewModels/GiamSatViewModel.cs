@@ -22,16 +22,14 @@ namespace DataTool.App.ViewModels
         private readonly DispatcherTimer _timer = new DispatcherTimer();
         private readonly List<GiamSatServiceViewModel> _all = new List<GiamSatServiceViewModel>();
         private CauHinhGiamSat _config;
-        private DateTime? _loadedAt;
         private GiamSatServiceViewModel _selected;
         private TrangThaiService? _filter;
         private bool _isLoading;
         private string _error;
 
-        public GiamSatViewModel(string group, string title, UserSettingsStore settingsStore)
+        public GiamSatViewModel(string title, UserSettingsStore settingsStore)
         {
             _settingsStore = settingsStore;
-            Group = group;
             Title = title;
 
             var settings = settingsStore.Load();
@@ -53,7 +51,7 @@ namespace DataTool.App.ViewModels
             {
                 new BoLocTrangThai("Tất cả", null, ApplyFilter, isSelected: true),
                 new BoLocTrangThai("Đã dừng", TrangThaiService.DaDung, ApplyFilter),
-                new BoLocTrangThai("Nghẽn", TrangThaiService.Nghen, ApplyFilter),
+                new BoLocTrangThai("Cảnh báo", TrangThaiService.Nghen, ApplyFilter),
                 new BoLocTrangThai("Bình thường", TrangThaiService.BinhThuong, ApplyFilter)
             };
 
@@ -62,25 +60,14 @@ namespace DataTool.App.ViewModels
             ReloadAllCommand.Execute(null);
         }
 
-        public string Group { get; }
         public string Title { get; }
         public bool IsSample => GiamSatVnlisHangNgay.LaDuLieuGiaLap;
 
         public string RuleText =>
             $"Đã dừng: không có tín hiệu quá {_config.PhutDung} phút. " +
-            $"Nghẽn: tổng chờ đồng bộ hoặc tổng chờ xoá vượt {DinhDang.So(_config.HoSoNghen)} hồ sơ.";
+            $"Cảnh báo: tổng chờ đồng bộ hoặc tổng chờ xoá vượt {DinhDang.So(_config.HoSoNghen)} hồ sơ.";
 
         public CauHinhGiamSatViewModel CauHinh { get; }
-
-        /// <summary>Lần tải gần nhất và chu kỳ tự tải lại đang dùng.</summary>
-        public string ScheduleText
-        {
-            get
-            {
-                string loaded = _loadedAt == null ? string.Empty : $"Đã tải lúc {_loadedAt:HH:mm:ss}  ·  ";
-                return loaded + (_config.PhutTaiLai > 0 ? $"Tự tải lại mỗi {_config.PhutTaiLai} phút" : "Không tự tải lại");
-            }
-        }
 
         private bool SaveConfig(CauHinhGiamSat config)
         {
@@ -117,7 +104,6 @@ namespace DataTool.App.ViewModels
                 _timer.Interval = TimeSpan.FromMinutes(_config.PhutTaiLai);
                 _timer.Start();
             }
-            OnPropertyChanged(nameof(ScheduleText));
         }
 
         public IReadOnlyList<BoLocTrangThai> Filters { get; }
@@ -165,7 +151,6 @@ namespace DataTool.App.ViewModels
             try
             {
                 Merge(await Task.Run(() => GiamSatVnlisHangNgay.LayTatCa()));
-                _loadedAt = DateTime.Now;
                 Error = null;
             }
             catch (Exception ex)

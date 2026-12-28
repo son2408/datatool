@@ -66,7 +66,7 @@ namespace DataTool.App.ViewModels
         public string LyDo { get; private set; }
 
         public string TrangThaiText => TrangThai == TrangThaiService.DaDung ? "Đã dừng"
-            : TrangThai == TrangThaiService.Nghen ? "Nghẽn" : "Bình thường";
+            : TrangThai == TrangThaiService.Nghen ? "Cảnh báo" : "Bình thường";
 
         public int TongChoDongBo => (_data.ChoDongBoChangelogs ?? 0) + (_data.ChoDongBoThdk ?? 0) + (_data.ChoDongBoTheoYeuCau ?? 0);
         public int TongChoXoa => (_data.ChoXoaThdk ?? 0) + (_data.ChoXoaTheoYeuCau ?? 0);
@@ -77,7 +77,7 @@ namespace DataTool.App.ViewModels
         /// <summary>Thời gian dịch vụ (createdAt), hiện dưới tên service.</summary>
         public string CapNhatText => _data.CreatedAt == null
             ? "Chưa có thời gian dịch vụ"
-            : $"Cập nhật lúc {DinhDang.NgayGio(Local(_data.CreatedAt))} ({DinhDang.KhoangThoiGian(Elapsed(_data.CreatedAt))} trước)";
+            : $"Cập nhật lúc {DinhDang.NgayGio(Local(_data.CreatedAt))}";
 
         public string DongBoCuoiText => DinhDang.KhoangThoiGian(Elapsed(_data.ThoiGianDongBoGanNhat));
         public string DongBoCuoiLuc => DinhDang.NgayGio(Local(_data.ThoiGianDongBoGanNhat));
@@ -103,8 +103,8 @@ namespace DataTool.App.ViewModels
 
         private void UpdateTimes()
         {
-            _dongBo.Update(Local(_data.ThoiGianDongBoGanNhat), Elapsed(_data.ThoiGianDongBoGanNhat));
-            _hoSo.Update(Local(_data.ThoiGianHoSoGanNhat), Elapsed(_data.ThoiGianHoSoGanNhat));
+            _dongBo.Update(Local(_data.ThoiGianDongBoGanNhat));
+            _hoSo.Update(Local(_data.ThoiGianHoSoGanNhat));
         }
 
         private void UpdateQueues()

@@ -7,7 +7,7 @@ namespace DataTool.App.ViewModels
     // Các dòng trong phần chi tiết của một service. Mỗi dòng tạo một lần rồi chỉ cập nhật giá trị,
     // để khi tải lại giao diện chỉ đổi con số chứ không vẽ lại dòng.
 
-    /// <summary>Một mốc thời gian: ngày giờ và cách đây bao lâu.</summary>
+    /// <summary>Một mốc thời gian.</summary>
     public sealed class MocThoiGian : ObservableObject
     {
         public MocThoiGian(string label, string field)
@@ -22,12 +22,10 @@ namespace DataTool.App.ViewModels
         public string Field { get; }
 
         public string Time { get; private set; }
-        public string Age { get; private set; }
 
-        public void Update(DateTime? time, TimeSpan? age)
+        public void Update(DateTime? time)
         {
             Time = DinhDang.NgayGio(time);
-            Age = age == null ? null : DinhDang.KhoangThoiGian(age) + " trước";
             OnPropertyChanged(string.Empty);
         }
     }
