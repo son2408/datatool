@@ -55,7 +55,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
                             Visibility="{Binding Selected.IsDirty, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}">
                     <Ellipse Width="8" Height="8" Fill="{StaticResource DT.Brush.Warning}" VerticalAlignment="Center" />
-                    <TextBlock Margin="8,0,0,0" Text="Có thay đổi chưa lưu" Foreground="{StaticResource DT.Brush.Warning}" VerticalAlignment="Center" />
+                    <TextBlock Margin="8,0,0,0" Text="Có thay đổi chưa lưu" Foreground="{StaticResource DT.Brush.WarningDark}" VerticalAlignment="Center" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -100,6 +100,7 @@
                         <ListBox ItemsSource="{Binding ProvincesView}"
                                  Cursor="Hand"
                                  SelectedItem="{Binding Selected}"
+                                 ItemContainerStyle="{StaticResource DT.ListItem}"
                                  HorizontalContentAlignment="Stretch"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                             <ListBox.ItemTemplate>
@@ -122,9 +123,9 @@
                                                        ToolTip="Có thay đổi chưa lưu" />
                                         </StackPanel>
                                         <Border x:Name="ActiveChip" Grid.Column="2" CornerRadius="9" Padding="7,1"
-                                                Background="{StaticResource DT.Brush.Success}" VerticalAlignment="Center"
+                                                Background="{StaticResource DT.Brush.SuccessLight}" VerticalAlignment="Center"
                                                 Visibility="Collapsed">
-                                            <TextBlock Text="ĐANG DÙNG" FontSize="10" FontWeight="Bold" Foreground="White" />
+                                            <TextBlock Text="ĐANG DÙNG" FontSize="10" FontWeight="Bold" Foreground="{StaticResource DT.Brush.Success}" />
                                         </Border>
                                     </Grid>
                                     <DataTemplate.Triggers>
@@ -169,8 +170,8 @@
                             <Button Command="{Binding DataContext.UseCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                     Height="32">
                                 <Button.Style>
-                                    <Style TargetType="Button" BasedOn="{StaticResource DT.Button.Primary}">
-                                        <Setter Property="Background" Value="{StaticResource DT.Brush.Success}" />
+                                    <Style TargetType="Button" BasedOn="{StaticResource DT.Button.Secondary}">
+                                        <Setter Property="Foreground" Value="{StaticResource DT.Brush.Success}" />
                                         <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Success}" />
                                     </Style>
                                 </Button.Style>
@@ -209,7 +210,7 @@
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Text="repository_backend" Margin="0,0,0,4" FontSize="12"
                                                FontFamily="{StaticResource DT.Font.Mono}"
-                                               Foreground="{StaticResource DT.Brush.Primary}" />
+                                               Foreground="{StaticResource DT.Brush.TextPrimary}" />
                                     <ComboBox IsEditable="True"
                                               ItemsSource="{Binding RepositoryBackendOptions}"
                                               Text="{Binding RepositoryBackend, UpdateSourceTrigger=PropertyChanged}"

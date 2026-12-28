@@ -49,7 +49,6 @@ namespace DataTool.App.ViewModels
         public event EventHandler RunningChanged;
 
         public string Title => _task.Title;
-        public string Group => _task.Group;
         public string Description => _task.Description;
         public bool IsDangerous => _task.IsDangerous;
 

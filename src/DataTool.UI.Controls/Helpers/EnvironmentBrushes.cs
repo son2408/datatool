@@ -17,11 +17,11 @@ namespace DataTool.UI.Controls.Helpers
 
             switch (level)
             {
-                case EnvironmentLevel.Development: return Frozen(Color.FromRgb(0x2E, 0x7D, 0x32));
-                case EnvironmentLevel.Test: return Frozen(Color.FromRgb(0xEF, 0x6C, 0x00));
-                case EnvironmentLevel.Production: return Frozen(Color.FromRgb(0xC6, 0x28, 0x28));
-                case EnvironmentLevel.Default: return Frozen(Color.FromRgb(0x3F, 0x51, 0xB5));
-                default: return Frozen(Color.FromRgb(0x54, 0x6E, 0x7A));
+                case EnvironmentLevel.Development: return Frozen(Color.FromRgb(0x1E, 0x7B, 0x4F));
+                case EnvironmentLevel.Test: return Frozen(Color.FromRgb(0xD9, 0x7A, 0x06));
+                case EnvironmentLevel.Production: return Frozen(Color.FromRgb(0xC2, 0x30, 0x3A));
+                case EnvironmentLevel.Default: return Frozen(Color.FromRgb(0x3F, 0x56, 0xC5));
+                default: return Frozen(Color.FromRgb(0x56, 0x61, 0x7A));
             }
         }
 

@@ -27,10 +27,9 @@ namespace DataTool.App.ViewModels
         private bool _isLoading;
         private string _error;
 
-        public GiamSatViewModel(string title, UserSettingsStore settingsStore)
+        public GiamSatViewModel(UserSettingsStore settingsStore)
         {
             _settingsStore = settingsStore;
-            Title = title;
 
             var settings = settingsStore.Load();
             var defaults = new CauHinhGiamSat
@@ -60,7 +59,6 @@ namespace DataTool.App.ViewModels
             ReloadAllCommand.Execute(null);
         }
 
-        public string Title { get; }
         public bool IsSample => GiamSatVnlisHangNgay.LaDuLieuGiaLap;
 
         public string RuleText =>

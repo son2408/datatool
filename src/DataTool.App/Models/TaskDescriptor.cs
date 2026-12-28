@@ -41,15 +41,6 @@ namespace DataTool.App.Models
                 return index >= 0 ? MenuPath.Substring(index + 1) : MenuPath;
             }
         }
-
-        public string Group
-        {
-            get
-            {
-                int index = MenuPath?.LastIndexOf('/') ?? -1;
-                return index > 0 ? MenuPath.Substring(0, index).Replace("/", " › ") : string.Empty;
-            }
-        }
     }
 
     /// <summary>Ngữ cảnh truyền cho tác vụ giả lập: tỉnh, báo tiến trình, ghi log, huỷ.</summary>

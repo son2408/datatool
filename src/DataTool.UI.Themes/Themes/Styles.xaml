@@ -57,6 +57,7 @@
 
     <!-- Nút -->
     <Style x:Key="DT.Button.Primary" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+        <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Height" Value="36" />
         <Setter Property="Padding" Value="18,0" />
@@ -68,6 +69,9 @@
         <Setter Property="Foreground" Value="White" />
     </Style>
     <Style x:Key="DT.Button.Secondary" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+        <Setter Property="Background" Value="{StaticResource DT.Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.ButtonBorder}" />
+        <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextPrimary}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Height" Value="36" />
         <Setter Property="Padding" Value="18,0" />
@@ -79,6 +83,7 @@
         <Setter Property="Padding" Value="10,0" />
     </Style>
     <Style x:Key="DT.Button.Icon" TargetType="Button" BasedOn="{StaticResource MaterialDesignIconButton}">
+        <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextSecondary}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Width" Value="32" />
         <Setter Property="Height" Value="32" />
@@ -107,6 +112,20 @@
     <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
         <Setter Property="Cursor" Value="Hand" />
     </Style>
+    <!-- Dòng trong danh sách: chọn thì nền xanh nhạt, cùng kiểu với bảng giám sát -->
+    <Style x:Key="DT.ListItem" TargetType="ListBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="materialDesign:ListBoxItemAssist.HoverBackground" Value="{StaticResource DT.Brush.Background}" />
+        <Setter Property="materialDesign:ListBoxItemAssist.SelectedFocusedBackground" Value="{StaticResource DT.Brush.PrimaryLight}" />
+        <Setter Property="materialDesign:ListBoxItemAssist.SelectedUnfocusedBackground" Value="{StaticResource DT.Brush.PrimaryLight}" />
+    </Style>
+    <!-- Phần chưa chạy của thanh tiến trình phải nhạt, để 0% không trông như đã đầy -->
+    <Style TargetType="ProgressBar" BasedOn="{StaticResource MaterialDesignLinearProgressBar}">
+        <Setter Property="Background" Value="{StaticResource DT.Brush.PrimaryLight}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{StaticResource DT.Brush.Primary}" />
+    </Style>
+
     <Style x:Key="DT.Switch.Small" TargetType="ToggleButton" BasedOn="{StaticResource MaterialDesignSwitchToggleButton}">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="LayoutTransform">
@@ -143,7 +162,7 @@
 
     <!-- Thanh cuộn mảnh cho nền sáng -->
     <Style x:Key="DT.SlimScrollBar" TargetType="ScrollBar" BasedOn="{StaticResource DT.NavScrollBar}">
-        <Setter Property="Foreground" Value="#C3CAD6" />
+        <Setter Property="Foreground" Value="{StaticResource DT.Brush.ButtonBorder}" />
     </Style>
 
     <!-- Ô tìm kiếm trên nền tối: chỉ phần chữ, khung và icon do nơi dùng bọc ngoài -->

@@ -46,14 +46,14 @@ namespace DataTool.UI.Controls
             switch (State)
             {
                 case ConnectionTestState.Succeeded:
-                    SetIcon(PackIconKind.CheckCircle, EnvironmentBrushes.GetResource("DT.Brush.Success", Color.FromRgb(0x2E, 0x7D, 0x32)));
+                    SetIcon(PackIconKind.CheckCircle, EnvironmentBrushes.GetResource("DT.Brush.Success", Color.FromRgb(0x1E, 0x7B, 0x4F)));
                     break;
                 case ConnectionTestState.Failed:
-                    SetIcon(PackIconKind.CloseCircle, EnvironmentBrushes.GetResource("DT.Brush.Danger", Color.FromRgb(0xC6, 0x28, 0x28)));
+                    SetIcon(PackIconKind.CloseCircle, EnvironmentBrushes.GetResource("DT.Brush.Danger", Color.FromRgb(0xC2, 0x30, 0x3A)));
                     break;
                 default:
                     StateIcon.Visibility = Visibility.Collapsed;
-                    MessageText.Foreground = EnvironmentBrushes.GetResource("DT.Brush.TextSecondary", Color.FromRgb(0x5F, 0x6B, 0x7A));
+                    MessageText.Foreground = EnvironmentBrushes.GetResource("DT.Brush.TextSecondary", Color.FromRgb(0x56, 0x61, 0x7A));
                     break;
             }
         }

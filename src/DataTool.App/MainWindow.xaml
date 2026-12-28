@@ -61,8 +61,8 @@
 
                 <!-- Menu tác vụ -->
                 <Border Grid.Column="0" Background="{StaticResource DT.Brush.NavBackground}">
-                    <DockPanel Margin="12,12,12,12">
-                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,16">
+                    <DockPanel Margin="12,8,12,12">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,14">
                             <Border Width="36" Height="36" CornerRadius="8" Background="{StaticResource DT.Brush.NavSelected}">
                                 <materialDesign:PackIcon Kind="DatabaseCogOutline" Width="22" Height="22"
                                                          Foreground="White"
@@ -176,14 +176,14 @@
                             Background="{StaticResource DT.Brush.Surface}"
                             BorderBrush="{StaticResource DT.Brush.Border}"
                             BorderThickness="0,0,0,1"
-                            Padding="20,10">
+                            Padding="24,8">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right"
                                         Orientation="Horizontal"
                                         HorizontalAlignment="Right"
                                         VerticalAlignment="Center">
                                 <controls:SearchPicker x:Name="ProvincePicker"
-                                                       Label="TỈNH ĐANG DÙNG"
+                                                       Label="Tỉnh đang dùng"
                                                        Icon="MapMarkerOutline"
                                                        Placeholder="Chọn tỉnh"
                                                        SearchHint="Tìm tỉnh..."
@@ -204,7 +204,30 @@
                                 </Button>
                             </StackPanel>
 
-                            <Grid />
+                            <!-- Tên màn hình đang mở -->
+                            <DockPanel Margin="0,0,20,0" HorizontalAlignment="Left"
+                                       Visibility="{Binding CurrentScreen, Converter={StaticResource NullToVisibility}}">
+                                <materialDesign:PackIcon DockPanel.Dock="Left" Kind="{Binding SelectedNode.Icon}"
+                                                         Width="22" Height="22" Margin="0,0,10,0"
+                                                         VerticalAlignment="Center"
+                                                         Foreground="{StaticResource DT.Brush.Primary}" />
+                                <Border DockPanel.Dock="Right" Margin="12,0,0,0" Padding="8,3" CornerRadius="10"
+                                        VerticalAlignment="Center"
+                                        Background="{StaticResource DT.Brush.DangerLight}"
+                                        Visibility="{Binding SelectedNode.Task.IsDangerous, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="AlertOutline" Width="14" Height="14"
+                                                                 VerticalAlignment="Center"
+                                                                 Foreground="{StaticResource DT.Brush.Danger}" />
+                                        <TextBlock Margin="4,0,0,0" Text="Thay đổi dữ liệu"
+                                                   FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource DT.Brush.Danger}" />
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Text="{Binding SelectedNode.Title}" ToolTip="{Binding SelectedNode.Title}"
+                                           Style="{StaticResource DT.Text.SectionTitle}" FontSize="18"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
                         </DockPanel>
                     </Border>
 

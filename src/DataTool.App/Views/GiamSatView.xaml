@@ -283,10 +283,16 @@
         </DataTemplate>
     </UserControl.Resources>
 
-    <DockPanel Margin="24,22,24,14">
-        <!-- Tiêu đề -->
-        <DockPanel DockPanel.Dock="Top">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+    <DockPanel Margin="24,16,24,14">
+        <!-- Lọc theo trạng thái, nút thao tác (tên màn hình nằm ở thanh trên của cửa sổ) -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <Border Padding="9,3" CornerRadius="10" VerticalAlignment="Center"
+                        Background="{StaticResource DT.Brush.PrimaryLight}"
+                        Visibility="{Binding IsSample, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="Dữ liệu giả lập" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{StaticResource DT.Brush.PrimaryDark}" />
+                </Border>
                 <Button VerticalAlignment="Center" Margin="12,0,12,0"
                         Command="{Binding CauHinh.ToggleCommand}" Style="{StaticResource DT.Button.Secondary}"
                         ToolTip="Ngưỡng dừng, ngưỡng cảnh báo, thời gian tải lại">
@@ -307,19 +313,23 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
-            <WrapPanel VerticalAlignment="Center">
-                <TextBlock Margin="0,0,12,0" Text="{Binding Title}" Style="{StaticResource DT.Text.PageTitle}" />
-                <Border Padding="9,3" CornerRadius="10" VerticalAlignment="Center"
-                        Background="{StaticResource DT.Brush.PrimaryLight}"
-                        Visibility="{Binding IsSample, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock Text="Dữ liệu giả lập" FontSize="11" FontWeight="SemiBold"
-                               Foreground="{StaticResource DT.Brush.PrimaryDark}" />
-                </Border>
-            </WrapPanel>
+            <ItemsControl VerticalAlignment="Center" Focusable="False" ItemsSource="{Binding Filters}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <RadioButton IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                     Style="{StaticResource FilterButton}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </DockPanel>
 
         <!-- Cấu hình -->
-        <Border DockPanel.Dock="Top" Margin="0,16,0,0" Padding="18,14" Style="{StaticResource DT.Card}"
+        <Border DockPanel.Dock="Top" Margin="0,0,0,16" Padding="18,14" Style="{StaticResource DT.Card}"
                 DataContext="{Binding CauHinh}"
                 Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisibility}}">
             <Border.InputBindings>
@@ -362,21 +372,6 @@
                            Visibility="{Binding Error, Converter={StaticResource NullToVisibility}}" />
             </StackPanel>
         </Border>
-
-        <!-- Lọc theo trạng thái -->
-        <ItemsControl DockPanel.Dock="Top" Margin="0,16,0,8" Focusable="False" ItemsSource="{Binding Filters}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <WrapPanel />
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <RadioButton IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                 Style="{StaticResource FilterButton}" />
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
 
         <Border DockPanel.Dock="Top" Margin="0,0,0,12" Padding="12,9" CornerRadius="6"
                 Background="{StaticResource DT.Brush.DangerLight}"
@@ -455,7 +450,7 @@
                                         <TextBlock Grid.Column="4" Text="{Binding TongChoXoaText}" FontWeight="SemiBold"
                                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
                                         <Button Grid.Column="5" HorizontalAlignment="Right" Command="{Binding ReloadCommand}"
-                                                ToolTip="Tải lại service này" Foreground="{StaticResource DT.Brush.Primary}"
+                                                ToolTip="Tải lại service này"
                                                 AutomationProperties.Name="{Binding Key, StringFormat='Tải lại {0}'}"
                                                 Style="{StaticResource DT.Button.Icon}">
                                             <materialDesign:PackIcon Style="{StaticResource ReloadIcon}">

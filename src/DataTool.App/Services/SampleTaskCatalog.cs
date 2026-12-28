@@ -52,7 +52,7 @@ namespace DataTool.App.Services
             {
                 MenuPath = "VBDLIS/Giám sát đồng bộ vnlis hằng ngày",
                 Icon = PackIconKind.MonitorDashboard,
-                CreateScreen = task => new GiamSatViewModel(task.Title, new UserSettingsStore(AppPaths.SettingsFile))
+                CreateScreen = task => new GiamSatViewModel(new UserSettingsStore(AppPaths.SettingsFile))
             }
         };
 

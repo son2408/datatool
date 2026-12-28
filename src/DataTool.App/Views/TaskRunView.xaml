@@ -20,7 +20,7 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                     <TextBlock Text="{Binding Label}" FontSize="12"
                                FontFamily="{StaticResource DT.Font.Mono}"
-                               Foreground="{StaticResource DT.Brush.Primary}" />
+                               Foreground="{StaticResource DT.Brush.TextPrimary}" />
                     <TextBlock Text="{Binding Hint}" Margin="8,0,0,0" FontSize="12"
                                Foreground="{StaticResource DT.Brush.TextSecondary}" />
                 </StackPanel>
@@ -31,7 +31,7 @@
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
-    <Grid Margin="28,24,28,20">
+    <Grid Margin="24,18,24,20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -39,38 +39,16 @@
             <RowDefinition Height="*" MinHeight="140" />
         </Grid.RowDefinitions>
 
-        <!-- Tiêu đề tác vụ -->
-        <StackPanel Grid.Row="0">
-            <TextBlock Text="{Binding Group}" Style="{StaticResource DT.Text.Overline}" />
-            <StackPanel Margin="0,4,0,0" Orientation="Horizontal">
-                <TextBlock Text="{Binding Title}" Style="{StaticResource DT.Text.PageTitle}" VerticalAlignment="Center" />
-                <Border Margin="12,0,0,0"
-                        Padding="8,3"
-                        CornerRadius="10"
-                        VerticalAlignment="Center"
-                        Background="{StaticResource DT.Brush.DangerLight}"
-                        Visibility="{Binding IsDangerous, Converter={StaticResource BoolToVisibility}}">
-                    <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="AlertOutline" Width="14" Height="14"
-                                                 Foreground="{StaticResource DT.Brush.Danger}"
-                                                 VerticalAlignment="Center" />
-                        <TextBlock Margin="4,0,0,0" Text="Thay đổi dữ liệu"
-                                   FontSize="11" FontWeight="SemiBold"
-                                   Foreground="{StaticResource DT.Brush.Danger}"
-                                   VerticalAlignment="Center" />
-                    </StackPanel>
-                </Border>
-            </StackPanel>
-            <TextBlock Margin="0,8,0,0"
-                       MaxWidth="820"
-                       HorizontalAlignment="Left"
-                       Text="{Binding Description}"
-                       Style="{StaticResource DT.Text.Body}"
-                       Foreground="{StaticResource DT.Brush.TextSecondary}" />
-        </StackPanel>
+        <!-- Mô tả tác vụ (tên tác vụ nằm ở thanh trên của cửa sổ) -->
+        <TextBlock Grid.Row="0"
+                   MaxWidth="820"
+                   HorizontalAlignment="Left"
+                   Text="{Binding Description}"
+                   Style="{StaticResource DT.Text.Body}"
+                   Foreground="{StaticResource DT.Brush.TextSecondary}" />
 
         <!-- Tham số đầu vào (tự sinh theo khai báo của tác vụ) -->
-        <controls:SectionCard Grid.Row="1" Margin="0,20,0,0"
+        <controls:SectionCard Grid.Row="1" Margin="0,16,0,0"
                               Header="Thông tin đầu vào" Icon="TextBoxEditOutline"
                               IsEnabled="{Binding IsIdle}"
                               Visibility="{Binding HasParameters, Converter={StaticResource BoolToVisibility}}">

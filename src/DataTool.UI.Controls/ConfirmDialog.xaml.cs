@@ -92,21 +92,21 @@ namespace DataTool.UI.Controls
             switch (kind)
             {
                 case DialogKind.Information:
-                    SetHeader(PackIconKind.InformationOutline, "DT.Brush.Info", Color.FromRgb(0x15, 0x65, 0xC0));
+                    SetHeader(PackIconKind.InformationOutline, "DT.Brush.Info", Color.FromRgb(0x23, 0x68, 0xB5));
                     break;
                 case DialogKind.Warning:
-                    SetHeader(PackIconKind.AlertOutline, "DT.Brush.Warning", Color.FromRgb(0xEF, 0x6C, 0x00));
+                    SetHeader(PackIconKind.AlertOutline, "DT.Brush.Warning", Color.FromRgb(0xD9, 0x7A, 0x06));
                     break;
                 case DialogKind.Danger:
-                    SetHeader(PackIconKind.AlertOctagonOutline, "DT.Brush.Danger", Color.FromRgb(0xC6, 0x28, 0x28));
+                    SetHeader(PackIconKind.AlertOctagonOutline, "DT.Brush.Danger", Color.FromRgb(0xC2, 0x30, 0x3A));
                     if (TryFindResource("DT.Button.Danger") is Style danger)
                         ConfirmButton.Style = danger;
                     break;
                 case DialogKind.Error:
-                    SetHeader(PackIconKind.CloseCircleOutline, "DT.Brush.Danger", Color.FromRgb(0xC6, 0x28, 0x28));
+                    SetHeader(PackIconKind.CloseCircleOutline, "DT.Brush.Danger", Color.FromRgb(0xC2, 0x30, 0x3A));
                     break;
                 default:
-                    SetHeader(PackIconKind.HelpCircleOutline, "DT.Brush.Primary", Color.FromRgb(0x3F, 0x51, 0xB5));
+                    SetHeader(PackIconKind.HelpCircleOutline, "DT.Brush.Primary", Color.FromRgb(0x3F, 0x56, 0xC5));
                     break;
             }
         }
