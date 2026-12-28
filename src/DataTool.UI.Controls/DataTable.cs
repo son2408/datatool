@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace DataTool.UI.Controls
 {
@@ -43,6 +44,26 @@ namespace DataTool.UI.Controls
         {
             get => (string)GetValue(EmptyTextProperty);
             set => SetValue(EmptyTextProperty, value);
+        }
+
+        public static readonly DependencyProperty HeaderBackgroundProperty =
+            DependencyProperty.Register(nameof(HeaderBackground), typeof(Brush), typeof(DataTable), new PropertyMetadata(null));
+
+        public static readonly DependencyProperty HeaderForegroundProperty =
+            DependencyProperty.Register(nameof(HeaderForeground), typeof(Brush), typeof(DataTable), new PropertyMetadata(null));
+
+        /// <summary>Màu nền dòng tiêu đề. Không đặt thì trùng nền bảng.</summary>
+        public Brush HeaderBackground
+        {
+            get => (Brush)GetValue(HeaderBackgroundProperty);
+            set => SetValue(HeaderBackgroundProperty, value);
+        }
+
+        /// <summary>Màu chữ dòng tiêu đề. Không đặt thì là màu chữ phụ.</summary>
+        public Brush HeaderForeground
+        {
+            get => (Brush)GetValue(HeaderForegroundProperty);
+            set => SetValue(HeaderForegroundProperty, value);
         }
 
         /// <summary>Canh lề của cả tiêu đề và ô trong cột.</summary>

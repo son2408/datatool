@@ -49,7 +49,7 @@ màu ở `DataTool.UI.Themes/Themes/Colors.xaml`, cỡ chữ và nút ở `Style
 | `MasterDetail` | Danh sách và chi tiết, tự xếp dọc khi hẹp | `Detail`, `StackWidth` |
 | `ScrollArea`, `Divider` | Vùng cuộn, đường kẻ | |
 | `SectionCard` | Thẻ | `Header`, `Icon`, `HeaderActions`, `Background` |
-| `DataTable` | Bảng | `EmptyText`; mỗi cột có `DataTable.Align`, `DataTable.IsStrong` |
+| `DataTable` | Bảng | `HeaderBackground`, `HeaderForeground`, `EmptyText`; mỗi cột có `DataTable.Align`, `DataTable.IsStrong` |
 | `ActionButton` | Nút | `Kind` (Primary, Secondary, Success, Danger, Text, Icon), `Icon`, `IsSpinning` |
 | `TextLabel` | Chữ | `Kind` (PageTitle, SectionTitle, Body, Caption, Overline), `Tone` (Muted, Primary, Success, Warning, Danger) |
 | `StatusBadge`, `StatusBanner` | Nhãn, khung thông báo | `Status` (Info, Success, Warning, Danger), `Icon` |
