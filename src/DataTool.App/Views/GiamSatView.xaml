@@ -119,7 +119,8 @@
                 </StackPanel>
             </controls:SectionCard>
 
-            <controls:MasterDetail>
+            <!-- Hẹp hơn 1000 thì bảng không đủ chỗ cho mọi cột, chi tiết chuyển xuống dưới -->
+            <controls:MasterDetail StackWidth="1000">
                 <controls:DataTable ItemsSource="{Binding Services}" SelectedItem="{Binding Selected, Mode=TwoWay}"
                                     IsSynchronizedWithCurrentItem="False" EmptyText="{Binding EmptyText, Mode=OneWay}">
                     <controls:DataTable.Columns>
@@ -135,8 +136,7 @@
                         <DataGridTextColumn Header="Đồng bộ cuối" Width="*" Binding="{Binding DongBoCuoiText}" Visibility="Collapsed" />
                         <DataGridTextColumn Header="Chờ đồng bộ" Width="116" Binding="{Binding TongChoDongBoText}"
                                             controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
-                        <!-- Tạm ẩn cột "Chờ từ": bỏ Visibility để hiện lại, khi đó đặt StackWidth="1000" cho MasterDetail để đủ chỗ -->
-                        <DataGridTextColumn Header="Chờ từ" Width="136" Binding="{Binding ChoTuText}" Visibility="Collapsed"
+                        <DataGridTextColumn Header="Chờ từ" Width="136" Binding="{Binding ChoTuText}"
                                             controls:DataTable.Align="Right"
                                             controls:DataTable.HeaderToolTip="Thời gian của hồ sơ chờ đồng bộ lâu nhất" />
                         <DataGridTextColumn Header="Chờ xoá" Width="80" Binding="{Binding TongChoXoaText}"
