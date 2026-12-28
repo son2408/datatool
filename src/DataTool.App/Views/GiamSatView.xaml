@@ -134,11 +134,11 @@
                         </DataGridTemplateColumn>
                         <!-- Tạm ẩn cột "Đồng bộ cuối": bỏ Visibility để hiện lại -->
                         <DataGridTextColumn Header="Đồng bộ cuối" Width="*" Binding="{Binding DongBoCuoiText}" Visibility="Collapsed" />
-                        <DataGridTextColumn Header="Chờ đồng bộ" Width="116" Binding="{Binding TongChoDongBoText}"
-                                            controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
                         <DataGridTextColumn Header="Chờ từ" Width="136" Binding="{Binding ChoTuText}"
                                             controls:DataTable.Align="Right"
                                             controls:DataTable.HeaderToolTip="Thời gian của hồ sơ chờ đồng bộ lâu nhất" />
+                        <DataGridTextColumn Header="Chờ đồng bộ" Width="116" Binding="{Binding TongChoDongBoText}"
+                                            controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
                         <DataGridTextColumn Header="Chờ xoá" Width="80" Binding="{Binding TongChoXoaText}"
                                             controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
                         <DataGridTemplateColumn Width="48" controls:DataTable.Align="Right">
