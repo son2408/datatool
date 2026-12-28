@@ -59,7 +59,7 @@ namespace DataTool.UI.Controls
             set => SetValue(HeaderBackgroundProperty, value);
         }
 
-        /// <summary>Màu chữ dòng tiêu đề. Không đặt thì là màu chữ phụ.</summary>
+        /// <summary>Màu chữ dòng tiêu đề. Không đặt thì dùng màu chung DT.Brush.TableHeaderText.</summary>
         public Brush HeaderForeground
         {
             get => (Brush)GetValue(HeaderForegroundProperty);

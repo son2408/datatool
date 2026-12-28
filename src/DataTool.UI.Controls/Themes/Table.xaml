@@ -92,7 +92,7 @@
         <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
         <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
         <Setter Property="HeaderBackground" Value="{DynamicResource DT.Brush.TableHeader}" />
-        <Setter Property="HeaderForeground" Value="{DynamicResource DT.Brush.TextSecondary}" />
+        <Setter Property="HeaderForeground" Value="{DynamicResource DT.Brush.TableHeaderText}" />
         <Setter Property="Background" Value="{DynamicResource DT.Brush.Surface}" />
         <Setter Property="Foreground" Value="{DynamicResource DT.Brush.TextPrimary}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DT.Brush.Border}" />
