@@ -75,6 +75,9 @@ namespace DataTool.App.ViewModels
         public string TongChoDongBoText => DinhDang.So(TongChoDongBo);
         public string TongChoXoaText => DinhDang.So(TongChoXoa);
 
+        /// <summary>Thời gian của hồ sơ chờ đồng bộ lâu nhất (cột "Chờ từ").</summary>
+        public string ChoTuText => DinhDang.NgayGioNgan(Local(_data.ThoiGianChoDongBoDauTien));
+
         /// <summary>Thời gian dịch vụ (createdAt), hiện dưới tên service.</summary>
         public string CapNhatText => _data.CreatedAt == null
             ? "Chưa có thời gian dịch vụ"

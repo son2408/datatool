@@ -12,6 +12,7 @@
         <Setter Property="FontSize" Value="{DynamicResource DT.FontSize.Medium}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{Binding HeaderForeground, RelativeSource={RelativeSource AncestorType=local:DataTable}}" />
+        <Setter Property="ToolTip" Value="{Binding Column, RelativeSource={RelativeSource Self}, Converter={StaticResource DT.Internal.ColumnValue}, ConverterParameter={x:Static local:DataTable.HeaderToolTipProperty}}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGridColumnHeader">

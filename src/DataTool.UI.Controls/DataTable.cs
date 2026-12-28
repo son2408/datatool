@@ -8,7 +8,7 @@ namespace DataTool.UI.Controls
     /// <summary>
     /// Bảng dùng chung cho mọi trang. Trang chỉ khai báo ItemsSource và các cột (DataGridTextColumn, DataGridTemplateColumn);
     /// tiêu đề cột, chiều cao dòng, màu dòng chọn, đường kẻ, thanh cuộn nằm ở Themes/Table.xaml.
-    /// Mỗi cột đặt thêm được DataTable.Align (canh trái, phải) và DataTable.IsStrong (chữ đậm).
+    /// Mỗi cột đặt thêm được DataTable.Align (canh trái, phải), DataTable.IsStrong (chữ đậm) và DataTable.HeaderToolTip (chú thích tiêu đề).
     /// </summary>
     public class DataTable : DataGrid
     {
@@ -79,5 +79,12 @@ namespace DataTool.UI.Controls
 
         public static bool GetIsStrong(DependencyObject column) => (bool)column.GetValue(IsStrongProperty);
         public static void SetIsStrong(DependencyObject column, bool value) => column.SetValue(IsStrongProperty, value);
+
+        /// <summary>Chú thích hiện khi rê chuột vào tiêu đề cột.</summary>
+        public static readonly DependencyProperty HeaderToolTipProperty =
+            DependencyProperty.RegisterAttached("HeaderToolTip", typeof(string), typeof(DataTable), new PropertyMetadata(null));
+
+        public static string GetHeaderToolTip(DependencyObject column) => (string)column.GetValue(HeaderToolTipProperty);
+        public static void SetHeaderToolTip(DependencyObject column, string value) => column.SetValue(HeaderToolTipProperty, value);
     }
 }

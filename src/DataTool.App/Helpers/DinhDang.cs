@@ -19,6 +19,10 @@ namespace DataTool.App.Helpers
         public static string NgayGio(DateTime? time) =>
             time?.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture) ?? "Chưa có dữ liệu";
 
+        /// <summary>Ngày giờ không có giây, dùng trong bảng; null → "–".</summary>
+        public static string NgayGioNgan(DateTime? time) =>
+            time?.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture) ?? "–";
+
         /// <summary>"42 giây", "47 phút", "3 giờ 12 phút", "2 ngày"; null → "—".</summary>
         public static string KhoangThoiGian(TimeSpan? value)
         {

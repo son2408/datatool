@@ -37,6 +37,11 @@ namespace DataTool.App.Models
         [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
         public DateTime? ThoiGianHoSoGanNhat { get; set; }
 
+        /// <summary>Thời gian của hồ sơ chờ đồng bộ lâu nhất; null nếu không còn hồ sơ chờ.</summary>
+        [BsonElement("thoiGianChoDongBoDauTien")]
+        [BsonDateTimeOptions(Kind = DateTimeKind.Local)]
+        public DateTime? ThoiGianChoDongBoDauTien { get; set; }
+
         [BsonElement("choDongBoChangelogs")]
         public int? ChoDongBoChangelogs { get; set; }
 
