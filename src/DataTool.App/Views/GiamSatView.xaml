@@ -36,7 +36,7 @@
 
                 <!-- Biểu đồ: chờ đồng bộ + chờ xoá -->
                 <controls:Divider />
-                <controls:ValueRow IsHeading="True" Label="Tổng hồ sơ chờ" Value="{Binding TongChoText}" />
+                <controls:ValueRow IsHeading="True" Label="Biểu đồ chờ đồng bộ" Value="{Binding TongChoText}" />
                 <controls:TextLabel Kind="Caption" Margin="0,2,0,8" Text="Chờ đồng bộ + chờ xoá, 24 giờ qua" />
                 <controls:TimeLineChart DataContext="{Binding LichSu}" Points="{Binding Points}" From="{Binding From}" To="{Binding To}"
                                         MaxGap="{Binding MaxGap}" GapText="Mất tín hiệu" Unit="hồ sơ" EmptyText="{Binding EmptyText}" />
