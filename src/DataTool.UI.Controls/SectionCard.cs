@@ -5,7 +5,8 @@ using MaterialDesignThemes.Wpf;
 namespace DataTool.UI.Controls
 {
     /// <summary>
-    /// Thẻ nhóm nội dung: biểu tượng + tiêu đề (Header) + nội dung (Content).
+    /// Thẻ nhóm nội dung: biểu tượng + tiêu đề (Header) + nội dung (Content). Không đặt Header thì chỉ còn khung.
+    /// Đổi màu bằng Background, BorderBrush.
     /// HeaderActions đặt thêm nút ở góc phải tiêu đề nếu cần.
     /// </summary>
     public class SectionCard : HeaderedContentControl
@@ -16,14 +17,14 @@ namespace DataTool.UI.Controls
         }
 
         public static readonly DependencyProperty IconProperty =
-            DependencyProperty.Register(nameof(Icon), typeof(PackIconKind), typeof(SectionCard), new PropertyMetadata(PackIconKind.CardOutline));
+            DependencyProperty.Register(nameof(Icon), typeof(PackIconKind?), typeof(SectionCard), new PropertyMetadata(null));
 
         public static readonly DependencyProperty HeaderActionsProperty =
             DependencyProperty.Register(nameof(HeaderActions), typeof(object), typeof(SectionCard), new PropertyMetadata(null));
 
-        public PackIconKind Icon
+        public PackIconKind? Icon
         {
-            get => (PackIconKind)GetValue(IconProperty);
+            get => (PackIconKind?)GetValue(IconProperty);
             set => SetValue(IconProperty, value);
         }
 

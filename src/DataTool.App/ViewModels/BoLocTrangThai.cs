@@ -1,6 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using DataTool.App.Models;
+using DataTool.UI.Controls;
 
 namespace DataTool.App.ViewModels
 {
@@ -11,15 +12,15 @@ namespace DataTool.App.ViewModels
         private bool _isSelected;
         private int _count;
 
-        public BoLocTrangThai(string label, TrangThaiService? trangThai, Action<TrangThaiService?> apply, bool isSelected = false)
+        public BoLocTrangThai(TrangThaiService? trangThai, Action<TrangThaiService?> apply, bool isSelected = false)
         {
-            Label = label;
             TrangThai = trangThai;
             _apply = apply;
             _isSelected = isSelected;
         }
 
-        public string Label { get; }
+        public string Label => TrangThai?.ToText() ?? "Tất cả";
+        public StatusKind Status => TrangThai?.ToStatus() ?? StatusKind.Info;
 
         /// <summary>null: tất cả.</summary>
         public TrangThaiService? TrangThai { get; }

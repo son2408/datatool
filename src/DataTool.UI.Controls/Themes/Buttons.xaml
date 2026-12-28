@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:DataTool.UI.Controls">
+
+    <!-- Icon + chữ trong mọi ActionButton. Màu, chiều cao, bo góc từng kiểu nút: DT.Button.* trong Styles.xaml -->
+    <DataTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:ActionButton}, ResourceId=Content}">
+        <StackPanel Orientation="Horizontal">
+            <local:SpinIcon x:Name="ButtonIcon" Margin="0,0,8,0" VerticalAlignment="Center"
+                            Kind="{Binding Icon, RelativeSource={RelativeSource AncestorType=local:ActionButton}}"
+                            Width="{Binding IconSize, RelativeSource={RelativeSource AncestorType=local:ActionButton}}" Height="{Binding IconSize, RelativeSource={RelativeSource AncestorType=local:ActionButton}}"
+                            IsSpinning="{Binding IsSpinning, RelativeSource={RelativeSource AncestorType=local:ActionButton}}" />
+            <TextBlock x:Name="ButtonText" Text="{Binding}" VerticalAlignment="Center" />
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Content, RelativeSource={RelativeSource AncestorType=local:ActionButton}}" Value="{x:Null}">
+                <Setter TargetName="ButtonText" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="ButtonIcon" Property="Margin" Value="0" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Icon, RelativeSource={RelativeSource AncestorType=local:ActionButton}}" Value="{x:Null}">
+                <Setter TargetName="ButtonIcon" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

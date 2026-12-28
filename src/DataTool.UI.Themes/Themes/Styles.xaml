@@ -20,7 +20,7 @@
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
 
-    <!-- Chữ -->
+    <!-- Chữ (TextLabel, Kind) -->
     <Style x:Key="DT.Text.PageTitle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="22" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -46,16 +46,7 @@
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextSecondary}" />
     </Style>
 
-    <!-- Thẻ (card) phẳng có viền mảnh -->
-    <Style x:Key="DT.Card" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource DT.Brush.Surface}" />
-        <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Border}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Padding" Value="20" />
-    </Style>
-
-    <!-- Nút -->
+    <!-- Nút (ActionButton, Kind) -->
     <Style x:Key="DT.Button.Primary" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
         <Setter Property="materialDesign:ElevationAssist.Elevation" Value="Dp0" />
         <Setter Property="Cursor" Value="Hand" />
@@ -66,6 +57,11 @@
     <Style x:Key="DT.Button.Danger" TargetType="Button" BasedOn="{StaticResource DT.Button.Primary}">
         <Setter Property="Background" Value="{StaticResource DT.Brush.Danger}" />
         <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Danger}" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style x:Key="DT.Button.Success" TargetType="Button" BasedOn="{StaticResource DT.Button.Primary}">
+        <Setter Property="Background" Value="{StaticResource DT.Brush.Success}" />
+        <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Success}" />
         <Setter Property="Foreground" Value="White" />
     </Style>
     <Style x:Key="DT.Button.Secondary" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
@@ -126,13 +122,29 @@
         <Setter Property="Foreground" Value="{StaticResource DT.Brush.Primary}" />
     </Style>
 
-    <Style x:Key="DT.Switch.Small" TargetType="ToggleButton" BasedOn="{StaticResource MaterialDesignSwitchToggleButton}">
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="LayoutTransform">
+    <!-- Thanh số liệu bo tròn, dùng trong MetricBar -->
+    <Style x:Key="DT.Bar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Foreground" Value="{StaticResource DT.Brush.Primary}" />
+        <Setter Property="Background" Value="{StaticResource DT.Brush.PrimaryLight}" />
+        <Setter Property="Template">
             <Setter.Value>
-                <ScaleTransform ScaleX="0.75" ScaleY="0.75" />
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid>
+                        <Border x:Name="PART_Track" CornerRadius="4" Background="{TemplateBinding Background}" />
+                        <Border x:Name="PART_Indicator" CornerRadius="4" HorizontalAlignment="Left"
+                                Background="{TemplateBinding Foreground}" />
+                    </Grid>
+                </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- Đường kẻ ngăn các nhóm trong thẻ -->
+    <Style x:Key="DT.Divider" TargetType="Border">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Margin" Value="0,14,0,12" />
+        <Setter Property="Background" Value="{StaticResource DT.Brush.Border}" />
     </Style>
 
     <!-- ===== Thanh điều hướng dạng cây (menu tác vụ) ===== -->
@@ -291,35 +303,14 @@
         </Setter>
     </Style>
 
-    <!-- Ô nhập liệu trong form -->
-    <Style x:Key="DT.Field.TextBox" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
-        <Setter Property="Margin" Value="0,0,0,14" />
-        <Setter Property="Padding" Value="12,10" />
-        <Setter Property="materialDesign:HintAssist.FloatingScale" Value="0.85" />
-    </Style>
-    <Style x:Key="DT.Field.PasswordBox" TargetType="PasswordBox" BasedOn="{StaticResource MaterialDesignOutlinedPasswordBox}">
-        <Setter Property="Margin" Value="0,0,0,14" />
-        <Setter Property="Padding" Value="12,10" />
-        <Setter Property="materialDesign:HintAssist.FloatingScale" Value="0.85" />
-    </Style>
-    <Style x:Key="DT.Field.ComboBox" TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignOutlinedComboBox}">
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Margin" Value="0,0,0,14" />
-        <Setter Property="Padding" Value="12,10" />
-        <Setter Property="materialDesign:HintAssist.FloatingScale" Value="0.85" />
-    </Style>
-
-    <!-- Ô nhập có nhãn đặt phía trên (không dùng nhãn nổi), chữ đơn cách cho chuỗi kết nối -->
-    <Style x:Key="DT.Field.Code" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
-        <Setter Property="FontFamily" Value="{StaticResource DT.Font.Mono}" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Padding" Value="10,7" />
-        <Setter Property="Margin" Value="0,0,0,10" />
+    <!-- Ô tìm kiếm (SearchBox) -->
+    <Style x:Key="DT.Field.Search" TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+        <Setter Property="Cursor" Value="IBeam" />
+        <Setter Property="Padding" Value="8,7" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-    </Style>
-    <Style x:Key="DT.Field.Label" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="Margin" Value="0,0,0,4" />
-        <Setter Property="Foreground" Value="{StaticResource DT.Brush.TextSecondary}" />
+        <Setter Property="materialDesign:HintAssist.IsFloating" Value="False" />
+        <Setter Property="materialDesign:TextFieldAssist.HasLeadingIcon" Value="True" />
+        <Setter Property="materialDesign:TextFieldAssist.LeadingIcon" Value="Magnify" />
+        <Setter Property="materialDesign:TextFieldAssist.HasClearButton" Value="True" />
     </Style>
 </ResourceDictionary>

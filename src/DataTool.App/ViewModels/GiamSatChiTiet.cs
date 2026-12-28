@@ -1,6 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using DataTool.App.Helpers;
+using DataTool.UI.Controls;
 
 namespace DataTool.App.ViewModels
 {
@@ -64,8 +65,7 @@ namespace DataTool.App.ViewModels
         public double Value { get; private set; }
         public string Text { get; private set; }
         public string ProcessText { get; private set; }
-        public bool IsHigh => Value >= 75 && Value < 90;
-        public bool IsCritical => Value >= 90;
+        public StatusKind Status => Value >= 90 ? StatusKind.Danger : Value >= 75 ? StatusKind.Warning : StatusKind.Info;
 
         public void Update(string label, double percent, string processUsage)
         {

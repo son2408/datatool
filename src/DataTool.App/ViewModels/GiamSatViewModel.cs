@@ -48,10 +48,10 @@ namespace DataTool.App.ViewModels
 
             Filters = new[]
             {
-                new BoLocTrangThai("Tất cả", null, ApplyFilter, isSelected: true),
-                new BoLocTrangThai("Đã dừng", TrangThaiService.DaDung, ApplyFilter),
-                new BoLocTrangThai("Cảnh báo", TrangThaiService.Nghen, ApplyFilter),
-                new BoLocTrangThai("Bình thường", TrangThaiService.BinhThuong, ApplyFilter)
+                new BoLocTrangThai(null, ApplyFilter, isSelected: true),
+                new BoLocTrangThai(TrangThaiService.DaDung, ApplyFilter),
+                new BoLocTrangThai(TrangThaiService.Nghen, ApplyFilter),
+                new BoLocTrangThai(TrangThaiService.BinhThuong, ApplyFilter)
             };
 
             ReloadAllCommand = new AsyncRelayCommand(ReloadAllAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);

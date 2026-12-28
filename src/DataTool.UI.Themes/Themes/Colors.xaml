@@ -81,6 +81,20 @@
     <SolidColorBrush x:Key="DT.Brush.NavDanger" Color="{StaticResource DT.Color.NavDanger}" />
     <SolidColorBrush x:Key="DT.Brush.NavSelected" Color="{StaticResource DT.Color.Primary}" />
 
+    <!-- Màu theo mức trạng thái (StatusKind trong UI.Controls): màu đậm, màu chữ, nền nhạt -->
+    <SolidColorBrush x:Key="DT.Brush.Status.Info" Color="{StaticResource DT.Color.Primary}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Info.Text" Color="{StaticResource DT.Color.PrimaryDark}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Info.Light" Color="{StaticResource DT.Color.PrimaryLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Success" Color="{StaticResource DT.Color.Success}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Success.Text" Color="{StaticResource DT.Color.Success}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Success.Light" Color="{StaticResource DT.Color.SuccessLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Warning" Color="{StaticResource DT.Color.Warning}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Warning.Text" Color="{StaticResource DT.Color.WarningDark}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Warning.Light" Color="{StaticResource DT.Color.WarningLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Danger" Color="{StaticResource DT.Color.Danger}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Danger.Text" Color="{StaticResource DT.Color.Danger}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Danger.Light" Color="{StaticResource DT.Color.DangerLight}" />
+
     <!-- Màu theo môi trường: Default màu chính, Dev xanh lá, Test cam, Production đỏ, khác xám -->
     <SolidColorBrush x:Key="DT.Brush.Env.Default" Color="{StaticResource DT.Color.Primary}" />
     <SolidColorBrush x:Key="DT.Brush.Env.Development" Color="{StaticResource DT.Color.Success}" />

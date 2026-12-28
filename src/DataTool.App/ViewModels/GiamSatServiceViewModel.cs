@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DataTool.App.Helpers;
 using DataTool.App.Models;
+using DataTool.UI.Controls;
 
 namespace DataTool.App.ViewModels
 {
@@ -65,8 +66,8 @@ namespace DataTool.App.ViewModels
         public TrangThaiService TrangThai { get; private set; }
         public string LyDo { get; private set; }
 
-        public string TrangThaiText => TrangThai == TrangThaiService.DaDung ? "Đã dừng"
-            : TrangThai == TrangThaiService.Nghen ? "Cảnh báo" : "Bình thường";
+        public string TrangThaiText => TrangThai.ToText();
+        public StatusKind Status => TrangThai.ToStatus();
 
         public int TongChoDongBo => (_data.ChoDongBoChangelogs ?? 0) + (_data.ChoDongBoThdk ?? 0) + (_data.ChoDongBoTheoYeuCau ?? 0);
         public int TongChoXoa => (_data.ChoXoaThdk ?? 0) + (_data.ChoXoaTheoYeuCau ?? 0);

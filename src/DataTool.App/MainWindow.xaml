@@ -30,9 +30,8 @@
                     BorderThickness="0,1,0,0"
                     Padding="16,5">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Right"
-                               Style="{StaticResource DT.Text.Caption}"
-                               Text="{Binding ConfigFolder, StringFormat='Thư mục cấu hình: {0}'}" />
+                    <controls:TextLabel DockPanel.Dock="Right" Kind="Caption"
+                                        Text="{Binding ConfigFolder, StringFormat='Thư mục cấu hình: {0}'}" />
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon Kind="CircleMedium" Width="14" Height="14" VerticalAlignment="Center">
                             <materialDesign:PackIcon.Style>
@@ -46,7 +45,7 @@
                                 </Style>
                             </materialDesign:PackIcon.Style>
                         </materialDesign:PackIcon>
-                        <TextBlock Margin="4,0,0,0" Style="{StaticResource DT.Text.Caption}" Text="{Binding StatusMessage}" />
+                        <controls:TextLabel Margin="4,0,0,0" Kind="Caption" Text="{Binding StatusMessage}" />
                     </StackPanel>
                 </DockPanel>
             </Border>
@@ -69,9 +68,9 @@
                                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="DataTool" FontSize="16" FontWeight="SemiBold" Foreground="White" />
-                                <TextBlock Text="Công cụ xử lý dữ liệu" Style="{StaticResource DT.Text.Caption}"
-                                           Foreground="{StaticResource DT.Brush.NavMuted}" />
+                                <controls:TextLabel Text="DataTool" Kind="SectionTitle" FontSize="16" Foreground="White" />
+                                <controls:TextLabel Text="Công cụ xử lý dữ liệu" Kind="Caption"
+                                                    Foreground="{StaticResource DT.Brush.NavMuted}" />
                             </StackPanel>
                         </StackPanel>
                         <Border DockPanel.Dock="Top"
@@ -98,16 +97,11 @@
                                                          Margin="0,0,8,0"
                                                          VerticalAlignment="Center"
                                                          Foreground="{StaticResource DT.Brush.NavMuted}" />
-                                <Button DockPanel.Dock="Right"
-                                        Width="26" Height="26"
-                                        Padding="0"
-                                        Click="OnClearMenuFilterClick"
-                                        ToolTip="Xoá từ khoá"
-                                        Foreground="{StaticResource DT.Brush.NavMuted}"
-                                        Visibility="{Binding Text, ElementName=MenuSearch, Converter={StaticResource NullToVisibility}}"
-                                        Style="{StaticResource DT.Button.Icon}">
-                                    <materialDesign:PackIcon Kind="Close" Width="14" Height="14" />
-                                </Button>
+                                <controls:ActionButton DockPanel.Dock="Right" Kind="Icon" Icon="Close" IconSize="14"
+                                                       Width="26" Height="26" Padding="0"
+                                                       Click="OnClearMenuFilterClick" ToolTip="Xoá từ khoá"
+                                                       Foreground="{StaticResource DT.Brush.NavMuted}"
+                                                       Visibility="{Binding Text, ElementName=MenuSearch, Converter={StaticResource NullToVisibility}}" />
                                 <TextBox x:Name="MenuSearch"
                                          Style="{StaticResource DT.NavSearchBox}"
                                          Tag="Tìm tác vụ"
@@ -193,15 +187,9 @@
                                                        DisplayMemberPath="DisplayName"
                                                        IsEnabled="{Binding CanChangeProvince}"
                                                        ToolTip="Tỉnh sẽ dùng khi chạy tác vụ" />
-                                <Button Margin="12,0,0,0"
-                                        Command="{Binding OpenConfigurationCommand}"
-                                        Style="{StaticResource DT.Button.Secondary}"
-                                        ToolTip="Xem, sửa cấu hình các tỉnh">
-                                    <StackPanel Orientation="Horizontal">
-                                        <materialDesign:PackIcon Kind="CogOutline" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                        <TextBlock Text="Cấu hình" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                </Button>
+                                <controls:ActionButton Kind="Secondary" Icon="CogOutline" Content="Cấu hình" Margin="12,0,0,0"
+                                                       Command="{Binding OpenConfigurationCommand}"
+                                                       ToolTip="Xem, sửa cấu hình các tỉnh" />
                             </StackPanel>
 
                             <!-- Tên màn hình đang mở -->
@@ -211,22 +199,12 @@
                                                          Width="22" Height="22" Margin="0,0,10,0"
                                                          VerticalAlignment="Center"
                                                          Foreground="{StaticResource DT.Brush.Primary}" />
-                                <Border DockPanel.Dock="Right" Margin="12,0,0,0" Padding="8,3" CornerRadius="10"
-                                        VerticalAlignment="Center"
-                                        Background="{StaticResource DT.Brush.DangerLight}"
-                                        Visibility="{Binding SelectedNode.Task.IsDangerous, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <materialDesign:PackIcon Kind="AlertOutline" Width="14" Height="14"
-                                                                 VerticalAlignment="Center"
-                                                                 Foreground="{StaticResource DT.Brush.Danger}" />
-                                        <TextBlock Margin="4,0,0,0" Text="Thay đổi dữ liệu"
-                                                   FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"
-                                                   Foreground="{StaticResource DT.Brush.Danger}" />
-                                    </StackPanel>
-                                </Border>
-                                <TextBlock Text="{Binding SelectedNode.Title}" ToolTip="{Binding SelectedNode.Title}"
-                                           Style="{StaticResource DT.Text.SectionTitle}" FontSize="18"
-                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <controls:StatusBadge DockPanel.Dock="Right" Margin="12,0,0,0"
+                                                      Status="Danger" Icon="AlertOutline" Text="Thay đổi dữ liệu"
+                                                      Visibility="{Binding SelectedNode.Task.IsDangerous, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}" />
+                                <controls:TextLabel Text="{Binding SelectedNode.Title}" ToolTip="{Binding SelectedNode.Title}"
+                                                    Kind="SectionTitle" FontSize="18"
+                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             </DockPanel>
                         </DockPanel>
                     </Border>
@@ -241,14 +219,10 @@
                             <materialDesign:PackIcon Kind="GestureTapButton" Width="56" Height="56"
                                                      HorizontalAlignment="Center"
                                                      Foreground="{StaticResource DT.Brush.Border}" />
-                            <TextBlock Margin="0,12,0,0"
-                                       HorizontalAlignment="Center"
-                                       Style="{StaticResource DT.Text.SectionTitle}"
-                                       Text="Chọn một tác vụ để bắt đầu" />
-                            <TextBlock Margin="0,6,0,0"
-                                       HorizontalAlignment="Center"
-                                       Style="{StaticResource DT.Text.Caption}"
-                                       Text="Danh sách tác vụ nằm ở menu bên trái." />
+                            <controls:TextLabel Margin="0,12,0,0" HorizontalAlignment="Center" Kind="SectionTitle"
+                                                Text="Chọn một tác vụ để bắt đầu" />
+                            <controls:TextLabel Margin="0,6,0,0" HorizontalAlignment="Center" Kind="Caption"
+                                                Text="Danh sách tác vụ nằm ở menu bên trái." />
                         </StackPanel>
                     </Grid>
                 </DockPanel>

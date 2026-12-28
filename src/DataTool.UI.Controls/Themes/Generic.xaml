@@ -4,6 +4,16 @@
                     xmlns:local="clr-namespace:DataTool.UI.Controls"
                     xmlns:conv="clr-namespace:DataTool.UI.Controls.Converters">
 
+    <!-- Mỗi nhóm control một file -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Buttons.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Status.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Metrics.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Fields.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Layout.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Table.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <conv:InverseBooleanConverter x:Key="DT.Internal.InverseBool" />
     <conv:HasTextConverter x:Key="DT.Internal.HasText" />
 
@@ -15,17 +25,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:FormField}">
                     <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                            <TextBlock Text="{TemplateBinding Label}"
-                                       FontSize="12"
-                                       FontFamily="{DynamicResource DT.Font.Mono}"
-                                       Foreground="{DynamicResource DT.Brush.TextPrimary}" />
-                            <TextBlock x:Name="HintText"
-                                       Margin="8,0,0,0"
-                                       FontSize="12"
-                                       Text="{TemplateBinding Hint}"
-                                       Foreground="{DynamicResource DT.Brush.TextSecondary}" />
-                        </StackPanel>
+                        <local:FieldLabel Label="{TemplateBinding Label}" Hint="{TemplateBinding Hint}" />
                         <TextBox x:Name="PART_TextBox"
                                  Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  IsReadOnly="{TemplateBinding IsReadOnly}"
@@ -64,12 +64,6 @@
                         <Trigger Property="UseMonospace" Value="False">
                             <Setter TargetName="PART_TextBox" Property="FontFamily" Value="{DynamicResource DT.Font.Ui}" />
                         </Trigger>
-                        <Trigger Property="Hint" Value="">
-                            <Setter TargetName="HintText" Property="Visibility" Value="Collapsed" />
-                        </Trigger>
-                        <Trigger Property="Hint" Value="{x:Null}">
-                            <Setter TargetName="HintText" Property="Visibility" Value="Collapsed" />
-                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -79,26 +73,29 @@
     <Style TargetType="{x:Type local:SectionCard}">
         <Setter Property="Margin" Value="0,0,0,14" />
         <Setter Property="Padding" Value="18,14" />
+        <Setter Property="Background" Value="{DynamicResource DT.Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DT.Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:SectionCard}">
-                    <Border Background="{DynamicResource DT.Brush.Surface}"
-                            BorderBrush="{DynamicResource DT.Brush.Border}"
-                            BorderThickness="1"
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="8"
                             Padding="{TemplateBinding Padding}">
                         <DockPanel>
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <DockPanel x:Name="HeaderRow" DockPanel.Dock="Top" Margin="0,0,0,10">
                                 <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding HeaderActions}" VerticalAlignment="Center" />
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <materialDesign:PackIcon Kind="{TemplateBinding Icon}"
-                                                             Width="20" Height="20"
+                                    <materialDesign:PackIcon x:Name="HeaderIcon"
+                                                             Kind="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                                             Width="20" Height="20" Margin="0,0,10,0"
                                                              VerticalAlignment="Center"
                                                              Foreground="{DynamicResource DT.Brush.Primary}" />
-                                    <ContentPresenter Margin="10,0,0,0"
-                                                      ContentSource="Header"
+                                    <ContentPresenter ContentSource="Header"
                                                       VerticalAlignment="Center"
                                                       TextBlock.FontSize="15"
                                                       TextBlock.FontWeight="SemiBold" />
@@ -107,6 +104,18 @@
                             <ContentPresenter />
                         </DockPanel>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Icon" Value="{x:Null}">
+                            <Setter TargetName="HeaderIcon" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="HasHeader" Value="False" />
+                                <Condition Property="HeaderActions" Value="{x:Null}" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="HeaderRow" Property="Visibility" Value="Collapsed" />
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -125,18 +134,11 @@
                             CornerRadius="6"
                             SnapsToDevicePixels="True">
                         <DockPanel>
-                            <Button DockPanel.Dock="Right"
+                            <local:ActionButton Kind="Text" Icon="FolderOpenOutline" IconSize="16" Content="{TemplateBinding BrowseText}" DockPanel.Dock="Right"
                                     Command="{TemplateBinding BrowseCommand}"
-                                    Cursor="Hand"
                                     Padding="14,0"
                                     Height="Auto"
-                                    materialDesign:ButtonAssist.CornerRadius="0,6,6,0"
-                                    Style="{DynamicResource MaterialDesignFlatButton}">
-                                <StackPanel Orientation="Horizontal">
-                                    <materialDesign:PackIcon Kind="FolderOpenOutline" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0" />
-                                    <TextBlock Text="{TemplateBinding BrowseText}" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Button>
+                                    materialDesign:ButtonAssist.CornerRadius="0,6,6,0" />
                             <Rectangle DockPanel.Dock="Right" Width="1" Fill="{DynamicResource DT.Brush.Border}" />
                             <materialDesign:PackIcon DockPanel.Dock="Left" Kind="FolderOutline"
                                                      Width="18" Height="18" Margin="10,0,8,0"
@@ -181,11 +183,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:SwitchField}">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{TemplateBinding Label}"
-                                   VerticalAlignment="Center" Margin="0,0,8,0"
-                                   FontSize="12"
-                                   FontFamily="{DynamicResource DT.Font.Mono}"
-                                   Foreground="{DynamicResource DT.Brush.TextPrimary}" />
+                        <local:FieldLabel Label="{TemplateBinding Label}" VerticalAlignment="Center" Margin="0,0,8,0" />
                         <ToggleButton IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                       Cursor="Hand"
                                       VerticalAlignment="Center"
@@ -298,15 +296,11 @@
                                     <DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.18" Direction="270" />
                                 </Border.Effect>
                                 <DockPanel Margin="8">
-                                    <TextBox x:Name="PART_Search"
+                                    <local:SearchBox x:Name="PART_Search"
                                              DockPanel.Dock="Top"
                                              Margin="2,0,2,8"
-                                             Cursor="IBeam"
                                              Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, UpdateSourceTrigger=PropertyChanged}"
-                                             materialDesign:HintAssist.Hint="{Binding SearchHint, RelativeSource={RelativeSource TemplatedParent}}"
-                                             materialDesign:TextFieldAssist.HasLeadingIcon="True"
-                                             materialDesign:TextFieldAssist.LeadingIcon="Magnify"
-                                             materialDesign:TextFieldAssist.HasClearButton="True" />
+                                             Hint="{Binding SearchHint, RelativeSource={RelativeSource TemplatedParent}}" />
                                     <Grid>
                                         <ListBox x:Name="PART_List"
                                                  MaxHeight="320"

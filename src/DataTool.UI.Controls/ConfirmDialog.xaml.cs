@@ -99,8 +99,7 @@ namespace DataTool.UI.Controls
                     break;
                 case DialogKind.Danger:
                     SetHeader(PackIconKind.AlertOctagonOutline, "DT.Brush.Danger", Color.FromRgb(0xC2, 0x30, 0x3A));
-                    if (TryFindResource("DT.Button.Danger") is Style danger)
-                        ConfirmButton.Style = danger;
+                    ConfirmButton.Kind = ButtonKind.Danger;
                     break;
                 case DialogKind.Error:
                     SetHeader(PackIconKind.CloseCircleOutline, "DT.Brush.Danger", Color.FromRgb(0xC2, 0x30, 0x3A));

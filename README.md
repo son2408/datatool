@@ -7,7 +7,7 @@
 | Project | Vai trò |
 |---|---|
 | `DataTool.UI.Themes` | Theme dùng chung (màu, font, style) dựa trên MaterialDesignInXamlToolkit. Nạp bằng `Themes/Theme.xaml`. |
-| `DataTool.UI.Controls` | Control dùng lại: `LogViewer`, `ProgressPanel`, `EnvironmentBadge`, `ConnectionStatusIndicator`, `ConfirmDialog`, `PasswordBoxHelper`, converter. |
+| `DataTool.UI.Controls` | Bộ component dùng chung cho mọi màn hình, xem mục "Component giao diện". |
 | `DataTool.App` | Ứng dụng WPF (MVVM, CommunityToolkit.Mvvm). |
 | `DataTool.Core` | ITask, TaskBase, TaskRegistry (tự quét tác vụ), TaskRunner (chạy nền, huỷ, ghi log file), `ProvinceProfile` (cấu hình một tỉnh). netstandard2.0, không phụ thuộc giao diện. |
 | `DataTool.Configuration` | Đọc/ghi file cấu hình tỉnh `.yml` (giữ nguyên comment và thứ tự khoá khi lưu), thiết lập người dùng (`settings.yml`). netstandard2.0. |
@@ -37,6 +37,44 @@ Xoá một tỉnh trong app sẽ chuyển file vào thư mục con `_deleted`, k
   Ngưỡng dừng, ngưỡng cảnh báo và thời gian tự tải lại đặt bằng nút "Cấu hình" trên màn hình này, lưu trong `settings.yml`; mặc định ở file trên.
 - Tác vụ: 2 tác vụ VBDLIS **giả lập** (`DataTool.App/Services/SampleTaskCatalog.cs`), sẽ chuyển sang
   project `DataTool.VBDLIS` (class implement `ITask`) ở bước sau.
+
+## Component giao diện
+
+Màn hình chỉ ghép component và truyền thuộc tính, không tự viết style. Sửa giao diện thì sửa một chỗ:
+màu ở `DataTool.UI.Themes/Themes/Colors.xaml`, cỡ chữ và nút ở `Styles.xaml`, từng component ở `DataTool.UI.Controls/Themes`.
+
+| Component | Dùng cho | Thuộc tính chính |
+| --- | --- | --- |
+| `PageLayout` | Khung trang | `Description`, `Toolbar`, `Actions`, `Error`, `Footer` |
+| `MasterDetail` | Danh sách và chi tiết, tự xếp dọc khi hẹp | `Detail`, `StackWidth` |
+| `ScrollArea`, `Divider` | Vùng cuộn, đường kẻ | |
+| `SectionCard` | Thẻ | `Header`, `Icon`, `HeaderActions`, `Background` |
+| `DataTable` | Bảng | `EmptyText`; mỗi cột có `DataTable.Align`, `DataTable.IsStrong` |
+| `ActionButton` | Nút | `Kind` (Primary, Secondary, Success, Danger, Text, Icon), `Icon`, `IsSpinning` |
+| `TextLabel` | Chữ | `Kind` (PageTitle, SectionTitle, Body, Caption, Overline), `Tone` (Muted, Primary, Success, Warning, Danger) |
+| `StatusBadge`, `StatusBanner` | Nhãn, khung thông báo | `Status` (Info, Success, Warning, Danger), `Icon` |
+| `FilterChip` | Nút lọc có số đếm | `Status`, `Count`, `IsChecked` |
+| `MetricBar`, `ValueRow` | Thanh số liệu, dòng nhãn và giá trị | `Label`, `Value` |
+| `FormField`, `SelectField`, `SwitchField`, `UnitField`, `PathBox`, `SearchBox`, `SearchPicker` | Ô nhập | `Label`, `Hint`, `Text` |
+| `LogViewer`, `ProgressPanel`, `ConfirmDialog`, `InputDialog` | Log, tiến trình, hộp thoại | |
+
+Ví dụ một màn hình mới có bảng:
+
+```xml
+<controls:PageLayout Description="Danh sách hồ sơ">
+    <controls:PageLayout.Actions>
+        <controls:ActionButton Kind="Primary" Icon="Refresh" Content="Tải lại" Command="{Binding ReloadCommand}" />
+    </controls:PageLayout.Actions>
+
+    <controls:DataTable ItemsSource="{Binding HoSo}">
+        <controls:DataTable.Columns>
+            <DataGridTextColumn Header="Mã" Width="120" Binding="{Binding Ma}" controls:DataTable.IsStrong="True" />
+            <DataGridTextColumn Header="Tên" Width="*" Binding="{Binding Ten}" />
+            <DataGridTextColumn Header="Số lượng" Width="100" Binding="{Binding SoLuong}" controls:DataTable.Align="Right" />
+        </controls:DataTable.Columns>
+    </controls:DataTable>
+</controls:PageLayout>
+```
 
 ## Build
 

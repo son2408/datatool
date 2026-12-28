@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:controls="clr-namespace:DataTool.UI.Controls;assembly=DataTool.UI.Controls"
+        xmlns:conv="clr-namespace:DataTool.UI.Controls.Converters;assembly=DataTool.UI.Controls"
         Title="DataTool"
         Width="1180" Height="820"
         MinWidth="900" MinHeight="560"
@@ -10,6 +11,10 @@
         ShowInTaskbar="False"
         Closing="OnClosing"
         Style="{StaticResource DT.Window}">
+
+    <Window.Resources>
+        <conv:BoolToValueConverter x:Key="UseText" TrueValue="Đang dùng" FalseValue="Dùng cấu hình này" />
+    </Window.Resources>
 
     <DockPanel>
         <!-- ===== Thư mục cấu hình ===== -->
@@ -19,14 +24,10 @@
                 BorderThickness="0,0,0,1"
                 Padding="20,10">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Left" Text="Thư mục cấu hình" Style="{StaticResource DT.Text.Caption}"
-                           VerticalAlignment="Center" Margin="0,0,12,0" />
-                <Button DockPanel.Dock="Right" Margin="8,0,0,0"
-                        Command="{Binding ReloadCommand}"
-                        ToolTip="Tải lại danh sách tỉnh"
-                        Style="{StaticResource DT.Button.Icon}">
-                    <materialDesign:PackIcon Kind="Refresh" Width="20" Height="20" />
-                </Button>
+                <controls:TextLabel DockPanel.Dock="Left" Text="Thư mục cấu hình" Kind="Caption"
+                                    VerticalAlignment="Center" Margin="0,0,12,0" />
+                <controls:ActionButton DockPanel.Dock="Right" Kind="Icon" Icon="Refresh" IconSize="20" Margin="8,0,0,0"
+                                       Command="{Binding ReloadCommand}" ToolTip="Tải lại danh sách tỉnh" />
                 <controls:PathBox Path="{Binding Folder}"
                                   BrowseText="Đổi thư mục"
                                   BrowseCommand="{Binding ChangeFolderCommand}"
@@ -42,20 +43,14 @@
                 Padding="20,10">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Content="Bỏ thay đổi" MinWidth="110" Margin="0,0,10,0"
-                            Command="{Binding DiscardCommand}"
-                            Style="{StaticResource DT.Button.Secondary}" />
-                    <Button MinWidth="100" Command="{Binding SaveCommand}" Style="{StaticResource DT.Button.Primary}">
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="ContentSaveOutline" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center" />
-                            <TextBlock Text="Lưu" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
+                    <controls:ActionButton Kind="Secondary" Content="Bỏ thay đổi" MinWidth="110" Margin="0,0,10,0"
+                                           Command="{Binding DiscardCommand}" />
+                    <controls:ActionButton Icon="ContentSaveOutline" Content="Lưu" MinWidth="100" Command="{Binding SaveCommand}" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
                             Visibility="{Binding Selected.IsDirty, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}">
                     <Ellipse Width="8" Height="8" Fill="{StaticResource DT.Brush.Warning}" VerticalAlignment="Center" />
-                    <TextBlock Margin="8,0,0,0" Text="Có thay đổi chưa lưu" Foreground="{StaticResource DT.Brush.WarningDark}" VerticalAlignment="Center" />
+                    <controls:TextLabel Margin="8,0,0,0" Text="Có thay đổi chưa lưu" Tone="Warning" VerticalAlignment="Center" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -74,27 +69,15 @@
                 <DockPanel Margin="12,14,12,12">
                     <DockPanel DockPanel.Dock="Top" Margin="6,0,0,6">
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Command="{Binding AddCommand}" ToolTip="Thêm tỉnh (tạo file .yml mới)" Style="{StaticResource DT.Button.Icon}">
-                                <materialDesign:PackIcon Kind="Plus" Width="18" Height="18" />
-                            </Button>
-                            <Button Command="{Binding DuplicateCommand}" ToolTip="Nhân bản tỉnh đang chọn" Style="{StaticResource DT.Button.Icon}">
-                                <materialDesign:PackIcon Kind="ContentDuplicate" Width="18" Height="18" />
-                            </Button>
-                            <Button Command="{Binding DeleteCommand}" ToolTip="Xoá tỉnh đang chọn" Style="{StaticResource DT.Button.Icon}"
-                                    Foreground="{StaticResource DT.Brush.Danger}">
-                                <materialDesign:PackIcon Kind="DeleteOutline" Width="18" Height="18" />
-                            </Button>
+                            <controls:ActionButton Kind="Icon" Icon="Plus" Command="{Binding AddCommand}" ToolTip="Thêm tỉnh (tạo file .yml mới)" />
+                            <controls:ActionButton Kind="Icon" Icon="ContentDuplicate" Command="{Binding DuplicateCommand}" ToolTip="Nhân bản tỉnh đang chọn" />
+                            <controls:ActionButton Kind="Icon" Icon="DeleteOutline" Foreground="{StaticResource DT.Brush.Danger}" Command="{Binding DeleteCommand}" ToolTip="Xoá tỉnh đang chọn" />
                         </StackPanel>
-                        <TextBlock Text="{Binding CountText}" Style="{StaticResource DT.Text.Overline}" VerticalAlignment="Center" />
+                        <controls:TextLabel Text="{Binding CountText}" Kind="Overline" VerticalAlignment="Center" />
                     </DockPanel>
 
-                    <TextBox DockPanel.Dock="Top"
-                             Margin="4,0,4,10"
-                             Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"
-                             materialDesign:HintAssist.Hint="Tìm theo mã tỉnh"
-                             materialDesign:TextFieldAssist.HasClearButton="True"
-                             materialDesign:TextFieldAssist.HasLeadingIcon="True"
-                             materialDesign:TextFieldAssist.LeadingIcon="Magnify" />
+                    <controls:SearchBox DockPanel.Dock="Top" Margin="4,0,4,10" Hint="Tìm theo mã tỉnh"
+                                        Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" />
 
                     <Grid>
                         <ListBox ItemsSource="{Binding ProvincesView}"
@@ -117,16 +100,13 @@
                                             <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{StaticResource DT.Brush.Success}" Visibility="Collapsed" />
                                         </Grid>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="14" />
+                                            <controls:TextLabel Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="14" />
                                             <TextBlock x:Name="DirtyMark" Text=" •" FontWeight="Bold" FontSize="14"
                                                        Foreground="{StaticResource DT.Brush.Warning}" Visibility="Collapsed"
                                                        ToolTip="Có thay đổi chưa lưu" />
                                         </StackPanel>
-                                        <Border x:Name="ActiveChip" Grid.Column="2" CornerRadius="9" Padding="7,1"
-                                                Background="{StaticResource DT.Brush.SuccessLight}" VerticalAlignment="Center"
-                                                Visibility="Collapsed">
-                                            <TextBlock Text="ĐANG DÙNG" FontSize="10" FontWeight="Bold" Foreground="{StaticResource DT.Brush.Success}" />
-                                        </Border>
+                                        <controls:StatusBadge x:Name="ActiveChip" Grid.Column="2" Status="Success" ShowIcon="False"
+                                                              Text="Đang dùng" FontSize="11" Padding="8,1" Visibility="Collapsed" />
                                     </Grid>
                                     <DataTemplate.Triggers>
                                         <DataTrigger Binding="{Binding IsActive}" Value="True">
@@ -142,8 +122,7 @@
                             </ListBox.ItemTemplate>
                         </ListBox>
 
-                        <TextBlock Margin="8,20" TextWrapping="Wrap" TextAlignment="Center"
-                                   Style="{StaticResource DT.Text.Caption}"
+                        <controls:TextLabel Margin="8,20" TextWrapping="Wrap" TextAlignment="Center" Kind="Caption"
                                    Text="Thư mục chưa có file .yml nào. Bấm + để thêm, hoặc Đổi thư mục."
                                    Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
                     </Grid>
@@ -158,45 +137,19 @@
                 <Border DockPanel.Dock="Top" Padding="28,14,28,10">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Command="{Binding DataContext.OpenFileCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    Margin="0,0,10,0" Height="32"
-                                    ToolTip="{Binding FilePath}"
-                                    Style="{StaticResource DT.Button.Secondary}">
-                                <StackPanel Orientation="Horizontal">
-                                    <materialDesign:PackIcon Kind="FileDocumentOutline" Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                    <TextBlock Text="Mở file" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Button>
-                            <Button Command="{Binding DataContext.UseCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    Height="32">
-                                <Button.Style>
-                                    <Style TargetType="Button" BasedOn="{StaticResource DT.Button.Secondary}">
-                                        <Setter Property="Foreground" Value="{StaticResource DT.Brush.Success}" />
-                                        <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Success}" />
-                                    </Style>
-                                </Button.Style>
-                                <StackPanel Orientation="Horizontal">
-                                    <materialDesign:PackIcon Kind="Check" Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" />
-                                    <TextBlock VerticalAlignment="Center">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Text" Value="Dùng cấu hình này" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
-                                                        <Setter Property="Text" Value="Đang dùng" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </StackPanel>
-                            </Button>
+                            <controls:ActionButton Kind="Secondary" Icon="FileDocumentOutline" IconSize="16" Content="Mở file"
+                                                   Margin="0,0,10,0" Height="32" ToolTip="{Binding FilePath}"
+                                                   Command="{Binding DataContext.OpenFileCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            <controls:ActionButton Kind="Secondary" Icon="Check" IconSize="16" Height="32"
+                                                   Content="{Binding IsActive, Converter={StaticResource UseText}}"
+                                                   Foreground="{StaticResource DT.Brush.Success}" BorderBrush="{StaticResource DT.Brush.Success}"
+                                                   Command="{Binding DataContext.UseCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
                         </StackPanel>
-                        <TextBlock Text="{Binding DisplayName}" Style="{StaticResource DT.Text.PageTitle}" VerticalAlignment="Center" />
+                        <controls:TextLabel Text="{Binding DisplayName}" Kind="PageTitle" VerticalAlignment="Center" />
                     </DockPanel>
                 </Border>
 
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <controls:ScrollArea>
                     <StackPanel Margin="28,4,28,20">
                         <controls:SectionCard Header="Chung" Icon="CogOutline">
                             <Grid>
@@ -207,17 +160,9 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:FormField Grid.Column="0" Label="service_key" Hint="Mã tỉnh"
                                                     Text="{Binding ServiceKey}" />
-                                <StackPanel Grid.Column="2">
-                                    <TextBlock Text="repository_backend" Margin="0,0,0,4" FontSize="12"
-                                               FontFamily="{StaticResource DT.Font.Mono}"
-                                               Foreground="{StaticResource DT.Brush.TextPrimary}" />
-                                    <ComboBox IsEditable="True"
-                                              ItemsSource="{Binding RepositoryBackendOptions}"
-                                              Text="{Binding RepositoryBackend, UpdateSourceTrigger=PropertyChanged}"
-                                              FontFamily="{StaticResource DT.Font.Mono}"
-                                              Padding="10,7" Margin="0,0,0,10"
-                                              Style="{StaticResource DT.Field.ComboBox}" />
-                                </StackPanel>
+                                <controls:SelectField Grid.Column="2" Label="repository_backend"
+                                                      ItemsSource="{Binding RepositoryBackendOptions}"
+                                                      Text="{Binding RepositoryBackend}" />
                             </Grid>
                         </controls:SectionCard>
 
@@ -278,7 +223,7 @@
                             </ItemsControl>
                         </controls:SectionCard>
                     </StackPanel>
-                </ScrollViewer>
+                </controls:ScrollArea>
             </DockPanel>
         </Grid>
     </DockPanel>

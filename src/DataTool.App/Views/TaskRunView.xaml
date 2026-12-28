@@ -3,8 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:controls="clr-namespace:DataTool.UI.Controls;assembly=DataTool.UI.Controls"
+             xmlns:conv="clr-namespace:DataTool.UI.Controls.Converters;assembly=DataTool.UI.Controls"
              xmlns:tasks="clr-namespace:DataTool.Core.Tasks;assembly=DataTool.Core">
     <UserControl.Resources>
+        <!-- Tác vụ thay đổi dữ liệu thì nút Chạy màu đỏ -->
+        <conv:BoolToValueConverter x:Key="RunKind" TrueValue="{x:Static controls:ButtonKind.Danger}" FalseValue="{x:Static controls:ButtonKind.Primary}" />
+
         <!-- Mỗi loại tham số một mẫu giao diện; thêm loại mới chỉ cần thêm DataTemplate -->
         <DataTemplate x:Key="Param.Text">
             <controls:FormField Label="{Binding Label}" Hint="{Binding Hint}" Placeholder="{Binding Placeholder}"
@@ -17,141 +21,99 @@
         </DataTemplate>
         <DataTemplate x:Key="Param.Folder">
             <StackPanel Margin="0,0,0,10">
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                    <TextBlock Text="{Binding Label}" FontSize="12"
-                               FontFamily="{StaticResource DT.Font.Mono}"
-                               Foreground="{StaticResource DT.Brush.TextPrimary}" />
-                    <TextBlock Text="{Binding Hint}" Margin="8,0,0,0" FontSize="12"
-                               Foreground="{StaticResource DT.Brush.TextSecondary}" />
-                </StackPanel>
+                <controls:FieldLabel Label="{Binding Label}" Hint="{Binding Hint}" />
                 <controls:PathBox Path="{Binding Value}" BrowseText="Chọn thư mục" BrowseCommand="{Binding BrowseCommand}" />
-                <TextBlock Text="{Binding Error}" Margin="2,4,0,0" FontSize="12"
-                           Foreground="{StaticResource DT.Brush.Danger}"
-                           Visibility="{Binding Error, Converter={StaticResource NullToVisibility}}" />
+                <controls:TextLabel Text="{Binding Error}" Margin="2,4,0,0" Kind="Caption" Tone="Danger"
+                                    Visibility="{Binding Error, Converter={StaticResource NullToVisibility}}" />
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
-    <Grid Margin="24,18,24,20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" MinHeight="140" />
-        </Grid.RowDefinitions>
+    <controls:PageLayout Description="{Binding Description}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" MinHeight="140" />
+            </Grid.RowDefinitions>
 
-        <!-- Mô tả tác vụ (tên tác vụ nằm ở thanh trên của cửa sổ) -->
-        <TextBlock Grid.Row="0"
-                   MaxWidth="820"
-                   HorizontalAlignment="Left"
-                   Text="{Binding Description}"
-                   Style="{StaticResource DT.Text.Body}"
-                   Foreground="{StaticResource DT.Brush.TextSecondary}" />
+            <!-- Tham số đầu vào (tự sinh theo khai báo của tác vụ) -->
+            <controls:SectionCard Grid.Row="0" Margin="0,0,0,16"
+                                  Header="Thông tin đầu vào" Icon="TextBoxEditOutline"
+                                  IsEnabled="{Binding IsIdle}"
+                                  Visibility="{Binding HasParameters, Converter={StaticResource BoolToVisibility}}">
+                <ItemsControl ItemsSource="{Binding Parameters}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ContentControl Content="{Binding}" Focusable="False">
+                                <ContentControl.Style>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="ContentTemplate" Value="{StaticResource Param.Text}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Kind}" Value="{x:Static tasks:TaskParameterKind.CodeList}">
+                                                <Setter Property="ContentTemplate" Value="{StaticResource Param.CodeList}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Kind}" Value="{x:Static tasks:TaskParameterKind.Folder}">
+                                                <Setter Property="ContentTemplate" Value="{StaticResource Param.Folder}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentControl.Style>
+                            </ContentControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </controls:SectionCard>
 
-        <!-- Tham số đầu vào (tự sinh theo khai báo của tác vụ) -->
-        <controls:SectionCard Grid.Row="1" Margin="0,16,0,0"
-                              Header="Thông tin đầu vào" Icon="TextBoxEditOutline"
-                              IsEnabled="{Binding IsIdle}"
-                              Visibility="{Binding HasParameters, Converter={StaticResource BoolToVisibility}}">
-            <ItemsControl ItemsSource="{Binding Parameters}" Focusable="False">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <ContentControl Content="{Binding}" Focusable="False">
-                            <ContentControl.Style>
-                                <Style TargetType="ContentControl">
-                                    <Setter Property="ContentTemplate" Value="{StaticResource Param.Text}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static tasks:TaskParameterKind.CodeList}">
-                                            <Setter Property="ContentTemplate" Value="{StaticResource Param.CodeList}" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static tasks:TaskParameterKind.Folder}">
-                                            <Setter Property="ContentTemplate" Value="{StaticResource Param.Folder}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </ContentControl.Style>
-                        </ContentControl>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </controls:SectionCard>
+            <!-- Khối điều khiển -->
+            <controls:SectionCard Grid.Row="1" Margin="0,0,0,16" Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-        <!-- Khối điều khiển -->
-        <Border Grid.Row="2" Margin="0,16,0,16" Style="{StaticResource DT.Card}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Sẽ chạy trên" Style="{StaticResource DT.Text.Caption}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                    <!-- Tỉnh lấy từ MainViewModel (DataContext của cửa sổ) -->
-                    <controls:EnvironmentBadge
-                        Level="Default"
-                        EnvironmentName="{Binding DataContext.SelectedProvince.DisplayName, RelativeSource={RelativeSource AncestorType=Window}, TargetNullValue='Chưa chọn tỉnh', FallbackValue='Chưa chọn tỉnh'}" />
-                </StackPanel>
-
-                <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
-                            Margin="24,0,0,0"
-                            Orientation="Horizontal"
-                            VerticalAlignment="Center">
-                    <Button Command="{Binding RunCommand}" MinWidth="120">
-                        <Button.Style>
-                            <Style TargetType="Button" BasedOn="{StaticResource DT.Button.Primary}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsDangerous}" Value="True">
-                                        <Setter Property="Background" Value="{StaticResource DT.Brush.Danger}" />
-                                        <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.Danger}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="Play" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center" />
-                            <TextBlock Text="Chạy" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
-                    <Button Margin="10,0,0,0"
-                            MinWidth="100"
-                            Command="{Binding CancelCommand}"
-                            Style="{StaticResource DT.Button.Secondary}">
-                        <StackPanel Orientation="Horizontal">
-                            <materialDesign:PackIcon Kind="Stop" Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center" />
-                            <TextBlock Text="Huỷ" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-
-                <controls:ProgressPanel Grid.Row="1" Grid.Column="0"
-                                        Margin="0,16,0,0"
-                                        Value="{Binding Progress}"
-                                        IsIndeterminate="{Binding IsIndeterminate}"
-                                        StatusText="{Binding StatusText}"
-                                        ElapsedText="{Binding ElapsedText}" />
-            </Grid>
-        </Border>
-
-        <!-- Khung log -->
-        <controls:LogViewer Grid.Row="3"
-                            ItemsSource="{Binding Logs}"
-                            EmptyText="Chưa có log. Nhấn Chạy để bắt đầu.">
-            <controls:LogViewer.HeaderContent>
-                <Button Command="{Binding OpenLogFolderCommand}"
-                        ToolTip="Mở thư mục chứa file log"
-                        Height="28" Padding="8,0" Margin="0,0,4,0"
-                        Foreground="{StaticResource DT.Brush.LogMuted}"
-                        Cursor="Hand"
-                        Style="{StaticResource MaterialDesignFlatButton}">
-                    <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="FolderOpenOutline" Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" />
-                        <TextBlock Text="Thư mục log" FontSize="12" VerticalAlignment="Center" />
+                    <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <controls:TextLabel Text="Sẽ chạy trên" Kind="Caption" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <!-- Tỉnh lấy từ MainViewModel (DataContext của cửa sổ) -->
+                        <controls:EnvironmentBadge
+                            Level="Default"
+                            EnvironmentName="{Binding DataContext.SelectedProvince.DisplayName, RelativeSource={RelativeSource AncestorType=Window}, TargetNullValue='Chưa chọn tỉnh', FallbackValue='Chưa chọn tỉnh'}" />
                     </StackPanel>
-                </Button>
-            </controls:LogViewer.HeaderContent>
-        </controls:LogViewer>
-    </Grid>
+
+                    <StackPanel Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                                Margin="24,0,0,0"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <controls:ActionButton Kind="{Binding IsDangerous, Converter={StaticResource RunKind}}"
+                                               Icon="Play" Content="Chạy" MinWidth="120" Command="{Binding RunCommand}" />
+                        <controls:ActionButton Kind="Secondary" Icon="Stop" Content="Huỷ" MinWidth="100" Margin="10,0,0,0"
+                                               Command="{Binding CancelCommand}" />
+                    </StackPanel>
+
+                    <controls:ProgressPanel Grid.Row="1" Grid.Column="0"
+                                            Margin="0,16,0,0"
+                                            Value="{Binding Progress}"
+                                            IsIndeterminate="{Binding IsIndeterminate}"
+                                            StatusText="{Binding StatusText}"
+                                            ElapsedText="{Binding ElapsedText}" />
+                </Grid>
+            </controls:SectionCard>
+
+            <!-- Khung log -->
+            <controls:LogViewer Grid.Row="2"
+                                ItemsSource="{Binding Logs}"
+                                EmptyText="Chưa có log. Nhấn Chạy để bắt đầu.">
+                <controls:LogViewer.HeaderContent>
+                    <controls:ActionButton Kind="Text" Icon="FolderOpenOutline" IconSize="16" Content="Thư mục log"
+                                           Command="{Binding OpenLogFolderCommand}" ToolTip="Mở thư mục chứa file log"
+                                           FontSize="12" Height="28" Padding="8,0" Margin="0,0,4,0"
+                                           Foreground="{StaticResource DT.Brush.LogMuted}" />
+                </controls:LogViewer.HeaderContent>
+            </controls:LogViewer>
+        </Grid>
+    </controls:PageLayout>
 </UserControl>
