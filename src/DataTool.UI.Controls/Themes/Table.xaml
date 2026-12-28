@@ -91,7 +91,7 @@
         <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
         <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
         <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
-        <Setter Property="HeaderBackground" Value="Transparent" />
+        <Setter Property="HeaderBackground" Value="{DynamicResource DT.Brush.TableHeader}" />
         <Setter Property="HeaderForeground" Value="{DynamicResource DT.Brush.TextSecondary}" />
         <Setter Property="Background" Value="{DynamicResource DT.Brush.Surface}" />
         <Setter Property="Foreground" Value="{DynamicResource DT.Brush.TextPrimary}" />

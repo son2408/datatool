@@ -50,6 +50,8 @@
     <SolidColorBrush x:Key="DT.Brush.Background" Color="{StaticResource DT.Color.Background}" />
     <SolidColorBrush x:Key="DT.Brush.Surface" Color="{StaticResource DT.Color.Surface}" />
     <SolidColorBrush x:Key="DT.Brush.Border" Color="{StaticResource DT.Color.Border}" />
+    <!-- Dòng tiêu đề của mọi bảng: xám xanh, đậm hơn nền trang một bậc -->
+    <SolidColorBrush x:Key="DT.Brush.TableHeader" Color="#E4E9F1" />
     <SolidColorBrush x:Key="DT.Brush.FieldBorder" Color="{StaticResource DT.Color.FieldBorder}" />
     <SolidColorBrush x:Key="DT.Brush.ButtonBorder" Color="{StaticResource DT.Color.ButtonBorder}" />
     <SolidColorBrush x:Key="DT.Brush.TextPrimary" Color="{StaticResource DT.Color.TextPrimary}" />

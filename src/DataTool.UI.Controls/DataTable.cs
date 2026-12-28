@@ -52,7 +52,7 @@ namespace DataTool.UI.Controls
         public static readonly DependencyProperty HeaderForegroundProperty =
             DependencyProperty.Register(nameof(HeaderForeground), typeof(Brush), typeof(DataTable), new PropertyMetadata(null));
 
-        /// <summary>Màu nền dòng tiêu đề. Không đặt thì trùng nền bảng.</summary>
+        /// <summary>Màu nền dòng tiêu đề. Không đặt thì dùng màu chung DT.Brush.TableHeader.</summary>
         public Brush HeaderBackground
         {
             get => (Brush)GetValue(HeaderBackgroundProperty);
