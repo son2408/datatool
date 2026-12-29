@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:DataTool.UI.Controls">
+
+    <Style TargetType="{x:Type local:TimeLineChart}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Height" Value="180" />
+        <Setter Property="FontSize" Value="{DynamicResource DT.FontSize.XSmall}" />
+        <!-- Chữ trên trục -->
+        <Setter Property="Foreground" Value="{DynamicResource DT.Brush.TextSecondary}" />
+        <Setter Property="Background" Value="{DynamicResource DT.Brush.Surface}" />
+        <!-- Đường kẻ ngang -->
+        <Setter Property="BorderBrush" Value="{DynamicResource DT.Brush.Border}" />
+        <Setter Property="Stroke" Value="{DynamicResource DT.Brush.Primary}" />
+        <Setter Property="GapBackground" Value="{DynamicResource DT.Brush.Background}" />
+        <Setter Property="TooltipBackground" Value="{DynamicResource DT.Brush.TextPrimary}" />
+    </Style>
+</ResourceDictionary>

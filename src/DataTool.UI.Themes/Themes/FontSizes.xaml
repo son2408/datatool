@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Cỡ chữ của toàn app. Muốn chữ to hoặc nhỏ hơn thì chỉ sửa ở đây. -->
+    <!-- Tên nhóm menu, nhãn rất nhỏ -->
+    <sys:Double x:Key="DT.FontSize.XSmall">12</sys:Double>
+    <!-- Chú thích, nhãn ô nhập, nhãn trạng thái, log -->
+    <sys:Double x:Key="DT.FontSize.Small">13</sys:Double>
+    <!-- Chữ thường, dữ liệu trong bảng, ô nhập -->
+    <sys:Double x:Key="DT.FontSize.Base">14</sys:Double>
+    <!-- Nút, menu, tiêu đề cột của bảng -->
+    <sys:Double x:Key="DT.FontSize.Medium">15</sys:Double>
+    <!-- Tiêu đề thẻ, tổng số -->
+    <sys:Double x:Key="DT.FontSize.Large">17</sys:Double>
+    <!-- Tên màn hình, tiêu đề hộp thoại -->
+    <sys:Double x:Key="DT.FontSize.Title">20</sys:Double>
+    <sys:Double x:Key="DT.FontSize.PageTitle">24</sys:Double>
+</ResourceDictionary>

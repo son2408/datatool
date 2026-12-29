@@ -1,0 +1,232 @@
+<Window x:Class="DataTool.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:controls="clr-namespace:DataTool.UI.Controls;assembly=DataTool.UI.Controls"
+        xmlns:vm="clr-namespace:DataTool.App.ViewModels"
+        xmlns:views="clr-namespace:DataTool.App.Views"
+        Title="{Binding SelectedProvince.DisplayName, StringFormat='DataTool  ·  {0}', TargetNullValue=DataTool, FallbackValue=DataTool}"
+        Width="1280" Height="800"
+        MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Style="{StaticResource DT.Window}">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:TaskRunViewModel}">
+            <views:TaskRunView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GiamSatViewModel}">
+            <views:GiamSatView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border>
+        <DockPanel>
+            <!-- ===== Thanh trạng thái ===== -->
+            <Border DockPanel.Dock="Bottom"
+                    Background="{StaticResource DT.Brush.Surface}"
+                    BorderBrush="{StaticResource DT.Brush.Border}"
+                    BorderThickness="0,1,0,0"
+                    Padding="16,5">
+                <DockPanel>
+                    <controls:TextLabel DockPanel.Dock="Right" Kind="Caption"
+                                        Text="{Binding ConfigFolder, StringFormat='Thư mục cấu hình: {0}'}" />
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="CircleMedium" Width="14" Height="14" VerticalAlignment="Center">
+                            <materialDesign:PackIcon.Style>
+                                <Style TargetType="materialDesign:PackIcon">
+                                    <Setter Property="Foreground" Value="{StaticResource DT.Brush.Success}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                            <Setter Property="Foreground" Value="{StaticResource DT.Brush.Warning}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </materialDesign:PackIcon.Style>
+                        </materialDesign:PackIcon>
+                        <controls:TextLabel Margin="4,0,0,0" Kind="Caption" Text="{Binding StatusMessage}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ===== Nội dung chính ===== -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320" MinWidth="200" MaxWidth="480" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Menu tác vụ -->
+                <Border Grid.Column="0" Background="{StaticResource DT.Brush.NavBackground}">
+                    <DockPanel Margin="12,8,12,12">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,14">
+                            <Border Width="36" Height="36" CornerRadius="8" Background="{StaticResource DT.Brush.NavSelected}">
+                                <materialDesign:PackIcon Kind="DatabaseCogOutline" Width="22" Height="22"
+                                                         Foreground="White"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <controls:TextLabel Text="DataTool" Kind="SectionTitle" FontSize="{StaticResource DT.FontSize.Large}" Foreground="White" />
+                                <controls:TextLabel Text="Công cụ xử lý dữ liệu" Kind="Caption"
+                                                    Foreground="{StaticResource DT.Brush.NavMuted}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Border DockPanel.Dock="Top"
+                                Height="36"
+                                Margin="0,0,0,10"
+                                Padding="10,0,4,0"
+                                CornerRadius="6"
+                                BorderThickness="1"
+                                Background="{StaticResource DT.Brush.NavField}">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.NavBorder}" />
+                                    <Style.Triggers>
+                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <Setter Property="BorderBrush" Value="{StaticResource DT.Brush.NavMuted}" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <DockPanel>
+                                <materialDesign:PackIcon DockPanel.Dock="Left"
+                                                         Kind="Magnify"
+                                                         Width="18" Height="18"
+                                                         Margin="0,0,8,0"
+                                                         VerticalAlignment="Center"
+                                                         Foreground="{StaticResource DT.Brush.NavMuted}" />
+                                <controls:ActionButton DockPanel.Dock="Right" Kind="Icon" Icon="Close" IconSize="14"
+                                                       Width="26" Height="26" Padding="0"
+                                                       Click="OnClearMenuFilterClick" ToolTip="Xoá từ khoá"
+                                                       Foreground="{StaticResource DT.Brush.NavMuted}"
+                                                       Visibility="{Binding Text, ElementName=MenuSearch, Converter={StaticResource NullToVisibility}}" />
+                                <TextBox x:Name="MenuSearch"
+                                         Style="{StaticResource DT.NavSearchBox}"
+                                         Tag="Tìm tác vụ"
+                                         Text="{Binding MenuFilter, UpdateSourceTrigger=PropertyChanged}" />
+                            </DockPanel>
+                        </Border>
+                        <TreeView x:Name="MenuTree"
+                                  Style="{StaticResource DT.NavTree}"
+                                  ItemsSource="{Binding Menu}"
+                                  SelectedItemChanged="OnMenuSelectedItemChanged">
+                            <TreeView.ItemContainerStyle>
+                                <Style TargetType="TreeViewItem" BasedOn="{StaticResource DT.NavTreeItem}">
+                                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                                    <Setter Property="Visibility" Value="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                                </Style>
+                            </TreeView.ItemContainerStyle>
+                            <TreeView.Resources>
+                                <HierarchicalDataTemplate DataType="{x:Type vm:MenuNodeViewModel}" ItemsSource="{Binding Children}">
+                                    <DockPanel>
+                                        <materialDesign:PackIcon x:Name="NodeIcon"
+                                                                 DockPanel.Dock="Left"
+                                                                 Kind="{Binding Icon}"
+                                                                 Width="18" Height="18"
+                                                                 Margin="0,0,12,0"
+                                                                 VerticalAlignment="Center"
+                                                                 Foreground="{StaticResource DT.Brush.NavMuted}" />
+                                        <TextBlock x:Name="NodeText"
+                                                   VerticalAlignment="Center"
+                                                   FontSize="{StaticResource DT.FontSize.Medium}"
+                                                   TextWrapping="Wrap"
+                                                   ToolTip="{Binding Title}"
+                                                   Text="{Binding Title}" />
+                                    </DockPanel>
+                                    <HierarchicalDataTemplate.Triggers>
+                                        <!-- Nhóm: tiêu đề nhỏ, in đậm, màu phụ (kiểu mục lục) -->
+                                        <DataTrigger Binding="{Binding IsTask}" Value="False">
+                                            <Setter TargetName="NodeIcon" Property="Visibility" Value="Collapsed" />
+                                            <Setter TargetName="NodeText" Property="FontSize" Value="{StaticResource DT.FontSize.XSmall}" />
+                                            <Setter TargetName="NodeText" Property="FontWeight" Value="Bold" />
+                                            <Setter TargetName="NodeText" Property="Foreground" Value="{StaticResource DT.Brush.NavMuted}" />
+                                            <Setter TargetName="NodeText" Property="ToolTip" Value="{x:Null}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Task.IsDangerous}" Value="True">
+                                            <Setter TargetName="NodeIcon" Property="Foreground" Value="{StaticResource DT.Brush.NavDanger}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                            <Setter TargetName="NodeIcon" Property="Foreground" Value="White" />
+                                        </DataTrigger>
+                                    </HierarchicalDataTemplate.Triggers>
+                                </HierarchicalDataTemplate>
+                            </TreeView.Resources>
+                        </TreeView>
+                    </DockPanel>
+                </Border>
+
+                <GridSplitter Grid.Column="1"
+                              Width="1"
+                              HorizontalAlignment="Stretch"
+                              Background="{StaticResource DT.Brush.NavBackground}"
+                              ResizeBehavior="PreviousAndNext" />
+
+                <DockPanel Grid.Column="2">
+                    <!-- ===== Thanh trên cùng ===== -->
+                    <Border DockPanel.Dock="Top"
+                            Background="{StaticResource DT.Brush.Surface}"
+                            BorderBrush="{StaticResource DT.Brush.Border}"
+                            BorderThickness="0,0,0,1"
+                            Padding="24,8">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right"
+                                        Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                <controls:SearchPicker x:Name="ProvincePicker"
+                                                       Label="Tỉnh đang dùng"
+                                                       Icon="MapMarkerOutline"
+                                                       Placeholder="Chọn tỉnh"
+                                                       SearchHint="Tìm tỉnh..."
+                                                       EmptyText="Không có tỉnh nào khớp"
+                                                       ItemsSource="{Binding Provinces}"
+                                                       SelectedItem="{Binding SelectedProvince}"
+                                                       DisplayMemberPath="DisplayName"
+                                                       IsEnabled="{Binding CanChangeProvince}"
+                                                       ToolTip="Tỉnh sẽ dùng khi chạy tác vụ" />
+                                <controls:ActionButton Kind="Secondary" Icon="CogOutline" Content="Cấu hình" Margin="12,0,0,0"
+                                                       Command="{Binding OpenConfigurationCommand}"
+                                                       ToolTip="Xem, sửa cấu hình các tỉnh" />
+                            </StackPanel>
+
+                            <!-- Tên màn hình đang mở -->
+                            <DockPanel Margin="0,0,20,0" HorizontalAlignment="Left"
+                                       Visibility="{Binding CurrentScreen, Converter={StaticResource NullToVisibility}}">
+                                <materialDesign:PackIcon DockPanel.Dock="Left" Kind="{Binding SelectedNode.Icon}"
+                                                         Width="22" Height="22" Margin="0,0,10,0"
+                                                         VerticalAlignment="Center"
+                                                         Foreground="{StaticResource DT.Brush.Primary}" />
+                                <controls:StatusBadge DockPanel.Dock="Right" Margin="12,0,0,0"
+                                                      Status="Danger" Icon="AlertOutline" Text="Thay đổi dữ liệu"
+                                                      Visibility="{Binding SelectedNode.Task.IsDangerous, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}" />
+                                <controls:TextLabel Text="{Binding SelectedNode.Title}" ToolTip="{Binding SelectedNode.Title}"
+                                                    Kind="SectionTitle" FontSize="{StaticResource DT.FontSize.Title}"
+                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Khung bên phải: tác vụ đang chọn -->
+                    <Grid>
+                        <ContentControl Content="{Binding CurrentScreen}" Focusable="False" />
+
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding CurrentScreen, Converter={StaticResource InverseNullToVisibility}}">
+                            <materialDesign:PackIcon Kind="GestureTapButton" Width="56" Height="56"
+                                                     HorizontalAlignment="Center"
+                                                     Foreground="{StaticResource DT.Brush.Border}" />
+                            <controls:TextLabel Margin="0,12,0,0" HorizontalAlignment="Center" Kind="SectionTitle"
+                                                Text="Chọn một tác vụ để bắt đầu" />
+                            <controls:TextLabel Margin="0,6,0,0" HorizontalAlignment="Center" Kind="Caption"
+                                                Text="Danh sách tác vụ nằm ở menu bên trái." />
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
+    </Border>
+</Window>

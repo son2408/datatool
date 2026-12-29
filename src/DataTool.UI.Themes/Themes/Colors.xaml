@@ -1,0 +1,119 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Bảng màu chính: một tông xanh duy nhất, các màu xám pha nhẹ xanh cho hợp menu.
+         Đổi Primary thì đổi cả PrimaryColor trong Theme.xaml. -->
+    <Color x:Key="DT.Color.Primary">#3F56C5</Color>
+    <Color x:Key="DT.Color.PrimaryDark">#3145A3</Color>
+    <Color x:Key="DT.Color.PrimaryLight">#EAEEFB</Color>
+    <Color x:Key="DT.Color.Background">#F3F5F9</Color>
+    <Color x:Key="DT.Color.Surface">#FFFFFF</Color>
+    <Color x:Key="DT.Color.Border">#DFE4EC</Color>
+    <!-- Viền ô nhập đậm nhất để dễ thấy chỗ gõ; viền nút phụ nhạt hơn vì đã có chữ -->
+    <Color x:Key="DT.Color.FieldBorder">#8791A3</Color>
+    <Color x:Key="DT.Color.ButtonBorder">#C3CAD8</Color>
+    <Color x:Key="DT.Color.TextPrimary">#1B2236</Color>
+    <Color x:Key="DT.Color.TextSecondary">#56617A</Color>
+
+    <!-- Màu trạng thái -->
+    <Color x:Key="DT.Color.Success">#1E7B4F</Color>
+    <Color x:Key="DT.Color.SuccessLight">#E6F4EC</Color>
+    <Color x:Key="DT.Color.Warning">#D97A06</Color>
+    <Color x:Key="DT.Color.WarningDark">#8F4A00</Color>
+    <Color x:Key="DT.Color.WarningLight">#FFF3DC</Color>
+    <Color x:Key="DT.Color.Danger">#C2303A</Color>
+    <Color x:Key="DT.Color.DangerLight">#FCEBEC</Color>
+    <Color x:Key="DT.Color.Info">#2368B5</Color>
+
+    <!-- Khung log (nền tối kiểu console) -->
+    <Color x:Key="DT.Color.LogBackground">#161B2D</Color>
+    <Color x:Key="DT.Color.LogHeader">#1E2540</Color>
+    <Color x:Key="DT.Color.LogText">#D6DBEA</Color>
+    <Color x:Key="DT.Color.LogMuted">#8A94B3</Color>
+    <Color x:Key="DT.Color.LogSuccess">#7FCFA0</Color>
+    <Color x:Key="DT.Color.LogWarning">#F2BC66</Color>
+    <Color x:Key="DT.Color.LogError">#FF8A85</Color>
+    <Color x:Key="DT.Color.LogSelection">#303A60</Color>
+
+    <!-- Thanh menu bên trái (nền xanh đêm, cùng tông với màu chính) -->
+    <Color x:Key="DT.Color.NavBackground">#1A2036</Color>
+    <Color x:Key="DT.Color.NavField">#242B47</Color>
+    <Color x:Key="DT.Color.NavHover">#252D4A</Color>
+    <Color x:Key="DT.Color.NavBorder">#38416A</Color>
+    <Color x:Key="DT.Color.NavText">#D8DDED</Color>
+    <Color x:Key="DT.Color.NavMuted">#98A2C3</Color>
+    <Color x:Key="DT.Color.NavDanger">#FF9C96</Color>
+
+    <SolidColorBrush x:Key="DT.Brush.Primary" Color="{StaticResource DT.Color.Primary}" />
+    <SolidColorBrush x:Key="DT.Brush.PrimaryDark" Color="{StaticResource DT.Color.PrimaryDark}" />
+    <SolidColorBrush x:Key="DT.Brush.PrimaryLight" Color="{StaticResource DT.Color.PrimaryLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Background" Color="{StaticResource DT.Color.Background}" />
+    <SolidColorBrush x:Key="DT.Brush.Surface" Color="{StaticResource DT.Color.Surface}" />
+    <SolidColorBrush x:Key="DT.Brush.Border" Color="{StaticResource DT.Color.Border}" />
+    <!-- Dòng tiêu đề của mọi bảng -->
+    <SolidColorBrush x:Key="DT.Brush.TableHeader" Color="{StaticResource DT.Color.Primary}" />
+    <SolidColorBrush x:Key="DT.Brush.TableHeaderText" Color="White" />
+    <SolidColorBrush x:Key="DT.Brush.FieldBorder" Color="{StaticResource DT.Color.FieldBorder}" />
+    <SolidColorBrush x:Key="DT.Brush.ButtonBorder" Color="{StaticResource DT.Color.ButtonBorder}" />
+    <SolidColorBrush x:Key="DT.Brush.TextPrimary" Color="{StaticResource DT.Color.TextPrimary}" />
+    <SolidColorBrush x:Key="DT.Brush.TextSecondary" Color="{StaticResource DT.Color.TextSecondary}" />
+    <SolidColorBrush x:Key="DT.Brush.Success" Color="{StaticResource DT.Color.Success}" />
+    <SolidColorBrush x:Key="DT.Brush.SuccessLight" Color="{StaticResource DT.Color.SuccessLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Warning" Color="{StaticResource DT.Color.Warning}" />
+    <SolidColorBrush x:Key="DT.Brush.WarningDark" Color="{StaticResource DT.Color.WarningDark}" />
+    <SolidColorBrush x:Key="DT.Brush.WarningLight" Color="{StaticResource DT.Color.WarningLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Danger" Color="{StaticResource DT.Color.Danger}" />
+    <SolidColorBrush x:Key="DT.Brush.DangerLight" Color="{StaticResource DT.Color.DangerLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Info" Color="{StaticResource DT.Color.Info}" />
+
+    <SolidColorBrush x:Key="DT.Brush.LogBackground" Color="{StaticResource DT.Color.LogBackground}" />
+    <SolidColorBrush x:Key="DT.Brush.LogHeader" Color="{StaticResource DT.Color.LogHeader}" />
+    <SolidColorBrush x:Key="DT.Brush.LogText" Color="{StaticResource DT.Color.LogText}" />
+    <SolidColorBrush x:Key="DT.Brush.LogMuted" Color="{StaticResource DT.Color.LogMuted}" />
+    <SolidColorBrush x:Key="DT.Brush.LogSuccess" Color="{StaticResource DT.Color.LogSuccess}" />
+    <SolidColorBrush x:Key="DT.Brush.LogWarning" Color="{StaticResource DT.Color.LogWarning}" />
+    <SolidColorBrush x:Key="DT.Brush.LogError" Color="{StaticResource DT.Color.LogError}" />
+    <SolidColorBrush x:Key="DT.Brush.LogSelection" Color="{StaticResource DT.Color.LogSelection}" />
+
+    <SolidColorBrush x:Key="DT.Brush.NavBackground" Color="{StaticResource DT.Color.NavBackground}" />
+    <SolidColorBrush x:Key="DT.Brush.NavField" Color="{StaticResource DT.Color.NavField}" />
+    <SolidColorBrush x:Key="DT.Brush.NavHover" Color="{StaticResource DT.Color.NavHover}" />
+    <SolidColorBrush x:Key="DT.Brush.NavBorder" Color="{StaticResource DT.Color.NavBorder}" />
+    <SolidColorBrush x:Key="DT.Brush.NavText" Color="{StaticResource DT.Color.NavText}" />
+    <SolidColorBrush x:Key="DT.Brush.NavMuted" Color="{StaticResource DT.Color.NavMuted}" />
+    <SolidColorBrush x:Key="DT.Brush.NavDanger" Color="{StaticResource DT.Color.NavDanger}" />
+    <SolidColorBrush x:Key="DT.Brush.NavSelected" Color="{StaticResource DT.Color.Primary}" />
+
+    <!-- Màu theo mức trạng thái (StatusKind trong UI.Controls): màu đậm, màu chữ, nền nhạt -->
+    <SolidColorBrush x:Key="DT.Brush.Status.Info" Color="{StaticResource DT.Color.Primary}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Info.Text" Color="{StaticResource DT.Color.PrimaryDark}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Info.Light" Color="{StaticResource DT.Color.PrimaryLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Success" Color="{StaticResource DT.Color.Success}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Success.Text" Color="{StaticResource DT.Color.Success}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Success.Light" Color="{StaticResource DT.Color.SuccessLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Warning" Color="{StaticResource DT.Color.Warning}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Warning.Text" Color="{StaticResource DT.Color.WarningDark}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Warning.Light" Color="{StaticResource DT.Color.WarningLight}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Danger" Color="{StaticResource DT.Color.Danger}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Danger.Text" Color="{StaticResource DT.Color.Danger}" />
+    <SolidColorBrush x:Key="DT.Brush.Status.Danger.Light" Color="{StaticResource DT.Color.DangerLight}" />
+
+    <!-- Màu theo môi trường: Default màu chính, Dev xanh lá, Test cam, Production đỏ, khác xám -->
+    <SolidColorBrush x:Key="DT.Brush.Env.Default" Color="{StaticResource DT.Color.Primary}" />
+    <SolidColorBrush x:Key="DT.Brush.Env.Development" Color="{StaticResource DT.Color.Success}" />
+    <SolidColorBrush x:Key="DT.Brush.Env.Test" Color="{StaticResource DT.Color.Warning}" />
+    <SolidColorBrush x:Key="DT.Brush.Env.Production" Color="{StaticResource DT.Color.Danger}" />
+    <SolidColorBrush x:Key="DT.Brush.Env.Other" Color="{StaticResource DT.Color.TextSecondary}" />
+
+    <!-- Ghi đè màu mặc định của Material Design (chữ và viền gần đen) cho hợp bảng màu -->
+    <SolidColorBrush x:Key="MaterialDesign.Brush.Foreground" Color="{StaticResource DT.Color.TextPrimary}" />
+    <SolidColorBrush x:Key="MaterialDesign.Brush.TextBox.Border" Color="{StaticResource DT.Color.FieldBorder}" />
+    <SolidColorBrush x:Key="MaterialDesign.Brush.TextBox.OutlineBorder" Color="{StaticResource DT.Color.FieldBorder}" />
+    <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.Border" Color="{StaticResource DT.Color.FieldBorder}" />
+    <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.OutlineBorder" Color="{StaticResource DT.Color.FieldBorder}" />
+    <SolidColorBrush x:Key="MaterialDesign.Brush.TextBox.HoverBorder" Color="{StaticResource DT.Color.Primary}" />
+    <SolidColorBrush x:Key="MaterialDesign.Brush.ComboBox.HoverBorder" Color="{StaticResource DT.Color.Primary}" />
+
+    <FontFamily x:Key="DT.Font.Ui">Segoe UI</FontFamily>
+    <FontFamily x:Key="DT.Font.Mono">Consolas, Courier New</FontFamily>
+</ResourceDictionary>

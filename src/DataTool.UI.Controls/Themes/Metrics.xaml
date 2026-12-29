@@ -1,0 +1,72 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                    xmlns:local="clr-namespace:DataTool.UI.Controls">
+
+    <Style TargetType="{x:Type local:MetricBar}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:MetricBar}">
+                    <!-- Một dòng: nhãn, thanh, số -->
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="60" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{TemplateBinding Label}" Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                        <ProgressBar Grid.Column="1" VerticalAlignment="Center" Style="{DynamicResource DT.Bar}"
+                                     Foreground="{TemplateBinding local:StatusAssist.Solid}"
+                                     Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value}" />
+                        <TextBlock Grid.Column="2" HorizontalAlignment="Right" FontWeight="SemiBold" Text="{TemplateBinding Text}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsStacked" Value="True">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type local:MetricBar}">
+                            <StackPanel Background="Transparent">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" FontWeight="Bold" Text="{TemplateBinding Text}" />
+                                    <TextBlock Text="{TemplateBinding Label}" Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                                </DockPanel>
+                                <ProgressBar Margin="0,5" Style="{DynamicResource DT.Bar}"
+                                             Foreground="{TemplateBinding local:StatusAssist.Solid}"
+                                             Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value}" />
+                                <TextBlock Text="{TemplateBinding Caption}" TextWrapping="Wrap" Style="{DynamicResource DT.Text.Caption}" />
+                            </StackPanel>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type local:ValueRow}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:ValueRow}">
+                    <DockPanel Background="Transparent">
+                        <TextBlock x:Name="ValueText" DockPanel.Dock="Right" Margin="10,0,0,0" FontWeight="SemiBold" Text="{TemplateBinding Value}" />
+                        <TextBlock x:Name="LabelText" TextWrapping="Wrap" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource DT.Brush.TextSecondary}" Text="{TemplateBinding Label}" />
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHeading" Value="True">
+                            <Setter TargetName="ValueText" Property="FontSize" Value="{DynamicResource DT.FontSize.Large}" />
+                            <Setter TargetName="ValueText" Property="FontWeight" Value="Bold" />
+                            <Setter TargetName="LabelText" Property="FontSize" Value="{DynamicResource DT.FontSize.Medium}" />
+                            <Setter TargetName="LabelText" Property="FontWeight" Value="SemiBold" />
+                            <Setter TargetName="LabelText" Property="Foreground" Value="{DynamicResource DT.Brush.TextPrimary}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

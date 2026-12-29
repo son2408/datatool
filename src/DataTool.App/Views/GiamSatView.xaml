@@ -1,0 +1,161 @@
+<UserControl x:Class="DataTool.App.Views.GiamSatView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DataTool.UI.Controls;assembly=DataTool.UI.Controls">
+    <UserControl.Resources>
+        <DataTemplate x:Key="QueueRow">
+            <controls:MetricBar Margin="0,6,0,0" ToolTip="{Binding Field}"
+                                Label="{Binding Label}" Value="{Binding Value}" Maximum="{Binding Max}" Text="{Binding Text}" />
+        </DataTemplate>
+
+        <!-- Chi tiết một service -->
+        <DataTemplate x:Key="ServiceDetail">
+            <StackPanel>
+                <DockPanel>
+                    <controls:ActionButton DockPanel.Dock="Right" Kind="Secondary" Height="34" Padding="13,0" VerticalAlignment="Center"
+                                           Icon="Refresh" IsSpinning="{Binding IsLoading}" Content="Tải lại"
+                                           Command="{Binding ReloadCommand}"
+                                           ToolTip="Lấy số liệu mới nhất của service này" />
+                    <StackPanel>
+                        <controls:TextLabel Kind="PageTitle" Text="{Binding Key}" />
+                        <controls:TextLabel Kind="Caption" Margin="0,0,10,0" Text="{Binding CapNhatText}" TextWrapping="Wrap" ToolTip="createdAt" />
+                    </StackPanel>
+                </DockPanel>
+
+                <controls:StatusBanner Margin="0,14,0,0" Status="{Binding Status}"
+                                       Title="{Binding TrangThaiText}" Message="{Binding LyDo}" />
+
+                <!-- Các mốc thời gian -->
+                <ItemsControl Margin="0,6,0,0" Focusable="False" ItemsSource="{Binding ThoiGian}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <controls:ValueRow Margin="0,8,0,0" Label="{Binding Label}" Value="{Binding Time}" ToolTip="{Binding Field}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <controls:Divider />
+                <controls:ValueRow IsHeading="True" Label="Biểu đồ (chờ đồng bộ + chờ xoá)" Value="{Binding TongChoText}" />
+                <controls:TimeLineChart Margin="0,10,0,0" DataContext="{Binding LichSu}" Points="{Binding Points}" From="{Binding From}" To="{Binding To}"
+                                        MaxGap="{Binding MaxGap}" GapText="Mất tín hiệu" Unit="hồ sơ" EmptyText="{Binding EmptyText}" />
+
+                <controls:Divider />
+                <controls:ValueRow IsHeading="True" Label="Chờ đồng bộ" Value="{Binding TongChoDongBoText}" />
+                <ItemsControl Focusable="False" ItemsSource="{Binding ChoDongBo}" ItemTemplate="{StaticResource QueueRow}" />
+
+                <controls:Divider />
+                <controls:ValueRow IsHeading="True" Label="Chờ xoá" Value="{Binding TongChoXoaText}" />
+                <ItemsControl Focusable="False" ItemsSource="{Binding ChoXoa}" ItemTemplate="{StaticResource QueueRow}" />
+
+                <controls:Divider />
+                <controls:ValueRow IsHeading="True" Label="Tài nguyên máy chủ" />
+                <ItemsControl Margin="0,8,-16,0" Focusable="False" ItemsSource="{Binding TaiNguyen}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="2" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <controls:MetricBar Margin="0,0,16,0" IsStacked="True" Status="{Binding Status}"
+                                                Label="{Binding Label}" Value="{Binding Value}" Text="{Binding Text}"
+                                                Caption="{Binding ProcessText}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <controls:PageLayout Error="{Binding Error}" Footer="{Binding RuleText}">
+        <controls:PageLayout.Toolbar>
+            <ItemsControl Focusable="False" ItemsSource="{Binding Filters}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:FilterChip Content="{Binding Label}" Count="{Binding Count}" Status="{Binding Status}"
+                                             IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </controls:PageLayout.Toolbar>
+
+        <controls:PageLayout.Actions>
+            <StackPanel Orientation="Horizontal">
+                <controls:StatusBadge Margin="0,0,12,0" ShowIcon="False" Text="Dữ liệu giả lập"
+                                      Visibility="{Binding IsSample, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                <controls:ActionButton Kind="Secondary" Margin="0,0,12,0" Icon="CogOutline" Content="Cấu hình"
+                                       Command="{Binding CauHinh.ToggleCommand}"
+                                       ToolTip="Ngưỡng dừng, ngưỡng cảnh báo, thời gian tải lại" />
+                <controls:ActionButton Icon="Refresh" IsSpinning="{Binding IsLoading}" Content="Tải lại tất cả"
+                                       Command="{Binding ReloadAllCommand}" />
+            </StackPanel>
+        </controls:PageLayout.Actions>
+
+        <DockPanel>
+            <!-- Cấu hình -->
+            <controls:SectionCard DockPanel.Dock="Top" Margin="0,0,0,16"
+                    DataContext="{Binding CauHinh}"
+                    Visibility="{Binding IsOpen, Converter={StaticResource BoolToVisibility}}">
+                <controls:SectionCard.InputBindings>
+                    <KeyBinding Key="Enter" Command="{Binding SaveCommand}" />
+                    <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+                </controls:SectionCard.InputBindings>
+                <StackPanel>
+                    <WrapPanel>
+                        <controls:UnitField Label="Ngưỡng dừng" Unit="phút" Text="{Binding Dung}" />
+                        <controls:UnitField Label="Ngưỡng cảnh báo" Unit="hồ sơ" Text="{Binding Nghen}" />
+                        <controls:UnitField Label="Tự tải lại (0 là tắt)" Unit="phút" Text="{Binding TaiLai}" />
+                        <StackPanel Margin="0,10,0,0" Orientation="Horizontal" VerticalAlignment="Bottom">
+                            <controls:ActionButton Content="Lưu" Command="{Binding SaveCommand}" />
+                            <controls:ActionButton Kind="Secondary" Margin="8,0,0,0" Content="Huỷ" Command="{Binding CloseCommand}" />
+                            <controls:ActionButton Kind="Text" Margin="8,0,0,0" Content="Về mặc định" Command="{Binding DefaultCommand}" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <controls:TextLabel Tone="Danger" Margin="0,10,0,0" Text="{Binding Error}"
+                                        Visibility="{Binding Error, Converter={StaticResource NullToVisibility}}" />
+                </StackPanel>
+            </controls:SectionCard>
+
+            <!-- Hẹp hơn 960 thì bảng không đủ chỗ cho mọi cột, chi tiết chuyển xuống dưới -->
+            <controls:MasterDetail StackWidth="960">
+                <controls:DataTable ItemsSource="{Binding Services}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                                    IsSynchronizedWithCurrentItem="False" EmptyText="{Binding EmptyText, Mode=OneWay}">
+                    <controls:DataTable.Columns>
+                        <DataGridTextColumn Header="Tỉnh" Width="60" Binding="{Binding Key}" controls:DataTable.IsStrong="True" />
+                        <DataGridTemplateColumn Header="Trạng thái" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <controls:StatusBadge Status="{Binding Status}" Text="{Binding TrangThaiText}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <!-- Tạm ẩn cột "Đồng bộ cuối": bỏ Visibility để hiện lại -->
+                        <DataGridTextColumn Header="Đồng bộ cuối" Width="*" Binding="{Binding DongBoCuoiText}" Visibility="Collapsed" />
+                        <DataGridTextColumn Header="Chờ từ" Width="140" Binding="{Binding ChoTuText}"
+                                            controls:DataTable.Align="Right"
+                                            controls:DataTable.HeaderToolTip="Thời gian của hồ sơ chờ đồng bộ lâu nhất" />
+                        <DataGridTextColumn Header="Chờ đồng bộ" Width="124" Binding="{Binding TongChoDongBoText}"
+                                            controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
+                        <DataGridTextColumn Header="Chờ xoá" Width="90" Binding="{Binding TongChoXoaText}"
+                                            controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
+                    </controls:DataTable.Columns>
+                </controls:DataTable>
+
+                <controls:MasterDetail.Detail>
+                    <controls:SectionCard Margin="0" Padding="0"
+                                          Visibility="{Binding Selected, Converter={StaticResource NullToVisibility}}">
+                        <controls:ScrollArea>
+                            <ContentControl Margin="18,16,18,18" Focusable="False"
+                                            Content="{Binding Selected}" ContentTemplate="{StaticResource ServiceDetail}" />
+                        </controls:ScrollArea>
+                    </controls:SectionCard>
+                </controls:MasterDetail.Detail>
+            </controls:MasterDetail>
+        </DockPanel>
+    </controls:PageLayout>
+</UserControl>

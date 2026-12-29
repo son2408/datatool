@@ -1,0 +1,339 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                    xmlns:local="clr-namespace:DataTool.UI.Controls"
+                    xmlns:conv="clr-namespace:DataTool.UI.Controls.Converters">
+
+    <!-- Mỗi nhóm control một file -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Buttons.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Status.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Metrics.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Chart.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Fields.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Layout.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/DataTool.UI.Controls;component/Themes/Table.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <conv:InverseBooleanConverter x:Key="DT.Internal.InverseBool" />
+    <conv:HasTextConverter x:Key="DT.Internal.HasText" />
+
+    <Style TargetType="{x:Type local:FormField}">
+        <Setter Property="Margin" Value="0,0,0,10" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:FormField}">
+                    <StackPanel>
+                        <local:FieldLabel Label="{TemplateBinding Label}" Hint="{TemplateBinding Hint}" />
+                        <TextBox x:Name="PART_TextBox"
+                                 Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 IsReadOnly="{TemplateBinding IsReadOnly}"
+                                 FontFamily="{DynamicResource DT.Font.Mono}"
+                                 FontSize="{DynamicResource DT.FontSize.Base}"
+                                 Padding="10,7"
+                                 VerticalContentAlignment="Center"
+                                 materialDesign:HintAssist.Hint="{TemplateBinding Placeholder}"
+                                 materialDesign:HintAssist.IsFloating="False"
+                                 Style="{DynamicResource MaterialDesignOutlinedTextBox}" />
+                        <TextBlock x:Name="FooterText"
+                                   Margin="2,4,0,0" FontSize="{DynamicResource DT.FontSize.Small}"
+                                   Text="{TemplateBinding Footer}"
+                                   Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMultiline" Value="True">
+                            <Setter TargetName="PART_TextBox" Property="AcceptsReturn" Value="True" />
+                            <Setter TargetName="PART_TextBox" Property="TextWrapping" Value="Wrap" />
+                            <Setter TargetName="PART_TextBox" Property="VerticalContentAlignment" Value="Top" />
+                            <Setter TargetName="PART_TextBox" Property="Height" Value="96" />
+                            <Setter TargetName="PART_TextBox" Property="VerticalScrollBarVisibility" Value="Auto" />
+                        </Trigger>
+                        <Trigger Property="Footer" Value="{x:Null}">
+                            <Setter TargetName="FooterText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="Footer" Value="">
+                            <Setter TargetName="FooterText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="HasError" Value="True">
+                            <Setter TargetName="FooterText" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FooterText" Property="Text" Value="{Binding Error, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="FooterText" Property="Foreground" Value="{DynamicResource DT.Brush.Danger}" />
+                            <Setter TargetName="PART_TextBox" Property="BorderBrush" Value="{DynamicResource DT.Brush.Danger}" />
+                        </Trigger>
+                        <Trigger Property="UseMonospace" Value="False">
+                            <Setter TargetName="PART_TextBox" Property="FontFamily" Value="{DynamicResource DT.Font.Ui}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type local:SectionCard}">
+        <Setter Property="Margin" Value="0,0,0,14" />
+        <Setter Property="Padding" Value="18,14" />
+        <Setter Property="Background" Value="{DynamicResource DT.Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DT.Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:SectionCard}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <DockPanel>
+                            <DockPanel x:Name="HeaderRow" DockPanel.Dock="Top" Margin="0,0,0,10">
+                                <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding HeaderActions}" VerticalAlignment="Center" />
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <materialDesign:PackIcon x:Name="HeaderIcon"
+                                                             Kind="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                                             Width="20" Height="20" Margin="0,0,10,0"
+                                                             VerticalAlignment="Center"
+                                                             Foreground="{DynamicResource DT.Brush.Primary}" />
+                                    <ContentPresenter ContentSource="Header"
+                                                      VerticalAlignment="Center"
+                                                      TextBlock.FontSize="{DynamicResource DT.FontSize.Large}"
+                                                      TextBlock.FontWeight="SemiBold" />
+                                </StackPanel>
+                            </DockPanel>
+                            <ContentPresenter />
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Icon" Value="{x:Null}">
+                            <Setter TargetName="HeaderIcon" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="HasHeader" Value="False" />
+                                <Condition Property="HeaderActions" Value="{x:Null}" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="HeaderRow" Property="Visibility" Value="Collapsed" />
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type local:PathBox}">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:PathBox}">
+                    <Border x:Name="Frame"
+                            Background="{DynamicResource DT.Brush.Surface}"
+                            BorderBrush="{DynamicResource DT.Brush.FieldBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            SnapsToDevicePixels="True">
+                        <DockPanel>
+                            <local:ActionButton Kind="Text" Icon="FolderOpenOutline" IconSize="16" Content="{TemplateBinding BrowseText}" DockPanel.Dock="Right"
+                                    Command="{TemplateBinding BrowseCommand}"
+                                    Padding="14,0"
+                                    Height="Auto"
+                                    materialDesign:ButtonAssist.CornerRadius="0,6,6,0" />
+                            <Rectangle DockPanel.Dock="Right" Width="1" Fill="{DynamicResource DT.Brush.Border}" />
+                            <materialDesign:PackIcon DockPanel.Dock="Left" Kind="FolderOutline"
+                                                     Width="18" Height="18" Margin="10,0,8,0"
+                                                     VerticalAlignment="Center"
+                                                     Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                            <Grid VerticalAlignment="Center" Margin="0,0,10,0">
+                                <TextBlock Text="{TemplateBinding Path}"
+                                           ToolTip="{TemplateBinding Path}"
+                                           FontFamily="{DynamicResource DT.Font.Mono}"
+                                           FontSize="{DynamicResource DT.FontSize.Small}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Foreground="{DynamicResource DT.Brush.TextPrimary}" />
+                                <TextBlock x:Name="PlaceholderText"
+                                           Text="{TemplateBinding Placeholder}"
+                                           FontSize="{DynamicResource DT.FontSize.Small}"
+                                           Visibility="Collapsed"
+                                           Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource DT.Brush.Primary}" />
+                        </Trigger>
+                        <Trigger Property="Path" Value="">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Path" Value="{x:Null}">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type local:SwitchField}">
+        <Setter Property="Margin" Value="0,2,0,6" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:SwitchField}">
+                    <StackPanel Orientation="Horizontal">
+                        <local:FieldLabel Label="{TemplateBinding Label}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <ToggleButton IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      Cursor="Hand"
+                                      VerticalAlignment="Center"
+                                      Style="{DynamicResource MaterialDesignSwitchToggleButton}">
+                            <ToggleButton.LayoutTransform>
+                                <ScaleTransform ScaleX="0.72" ScaleY="0.72" />
+                            </ToggleButton.LayoutTransform>
+                        </ToggleButton>
+                        <TextBlock x:Name="ValueText"
+                                   Margin="6,0,0,0" VerticalAlignment="Center"
+                                   FontSize="{DynamicResource DT.FontSize.Small}"
+                                   FontFamily="{DynamicResource DT.Font.Mono}"
+                                   Text="{TemplateBinding OffText}"
+                                   Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="ValueText" Property="Text" Value="{Binding OnText, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type local:SearchPicker}">
+        <Setter Property="Width" Value="256" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:SearchPicker}">
+                    <Grid>
+                        <ToggleButton x:Name="Toggle"
+                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      IsHitTestVisible="{Binding IsOpen, ElementName=PART_Popup, Converter={StaticResource DT.Internal.InverseBool}}"
+                                      Focusable="True">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="Frame"
+                                            Background="{DynamicResource DT.Brush.Surface}"
+                                            BorderBrush="{DynamicResource DT.Brush.ButtonBorder}"
+                                            BorderThickness="1"
+                                            CornerRadius="6"
+                                            Padding="6,0,10,0">
+                                        <ContentPresenter VerticalAlignment="Stretch" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource DT.Brush.Primary}" />
+                                        </Trigger>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource DT.Brush.Primary}" />
+                                            <Setter TargetName="Frame" Property="BorderThickness" Value="2" />
+                                            <Setter TargetName="Frame" Property="Padding" Value="5,0,9,0" />
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter TargetName="Frame" Property="Opacity" Value="0.55" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                            <DockPanel LastChildFill="True">
+                                <Border DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="5"
+                                        VerticalAlignment="Center"
+                                        Background="{DynamicResource DT.Brush.PrimaryLight}">
+                                    <materialDesign:PackIcon Kind="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                                             Width="16" Height="16"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                             Foreground="{DynamicResource DT.Brush.Primary}" />
+                                </Border>
+                                <materialDesign:PackIcon x:Name="Chevron" DockPanel.Dock="Right" Kind="ChevronDown"
+                                                         Width="18" Height="18" VerticalAlignment="Center"
+                                                         Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                                <DockPanel Margin="8,0,6,0" VerticalAlignment="Center">
+                                    <TextBlock DockPanel.Dock="Left" Margin="0,0,8,0" VerticalAlignment="Center"
+                                               Text="{Binding Label, RelativeSource={RelativeSource TemplatedParent}}"
+                                               FontSize="{DynamicResource DT.FontSize.Small}"
+                                               Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                                    <Grid>
+                                        <TextBlock Text="{Binding SelectedText, RelativeSource={RelativeSource TemplatedParent}}"
+                                                   FontSize="{DynamicResource DT.FontSize.Medium}" FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{DynamicResource DT.Brush.TextPrimary}" />
+                                        <TextBlock x:Name="PlaceholderText"
+                                                   Text="{Binding Placeholder, RelativeSource={RelativeSource TemplatedParent}}"
+                                                   FontSize="{DynamicResource DT.FontSize.Base}" Visibility="Collapsed"
+                                                   Foreground="{DynamicResource DT.Brush.TextSecondary}" />
+                                    </Grid>
+                                </DockPanel>
+                            </DockPanel>
+                        </ToggleButton>
+
+                        <Popup x:Name="PART_Popup"
+                               IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                               PlacementTarget="{Binding ElementName=Toggle}"
+                               Placement="Bottom"
+                               VerticalOffset="6"
+                               StaysOpen="False"
+                               AllowsTransparency="True"
+                               PopupAnimation="Fade">
+                            <Border Margin="8,0,8,8"
+                                    Width="{Binding DropDownWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Background="{DynamicResource DT.Brush.Surface}"
+                                    BorderBrush="{DynamicResource DT.Brush.Border}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="14" ShadowDepth="3" Opacity="0.18" Direction="270" />
+                                </Border.Effect>
+                                <DockPanel Margin="8">
+                                    <local:SearchBox x:Name="PART_Search"
+                                             DockPanel.Dock="Top"
+                                             Margin="2,0,2,8"
+                                             Text="{Binding SearchText, RelativeSource={RelativeSource TemplatedParent}, UpdateSourceTrigger=PropertyChanged}"
+                                             Hint="{Binding SearchHint, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    <Grid>
+                                        <ListBox x:Name="PART_List"
+                                                 MaxHeight="320"
+                                                 ItemsSource="{Binding FilteredView, RelativeSource={RelativeSource TemplatedParent}}"
+                                                 DisplayMemberPath="{Binding DisplayMemberPath, RelativeSource={RelativeSource TemplatedParent}}"
+                                                 IsSynchronizedWithCurrentItem="False"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                 ItemContainerStyle="{DynamicResource DT.ListItem}"
+                                                 FontWeight="SemiBold" />
+                                        <TextBlock x:Name="EmptyResult"
+                                                   Margin="8,12" HorizontalAlignment="Center"
+                                                   Text="{Binding EmptyText, RelativeSource={RelativeSource TemplatedParent}}"
+                                                   Foreground="{DynamicResource DT.Brush.TextSecondary}"
+                                                   Visibility="Collapsed" />
+                                    </Grid>
+                                </DockPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="SelectedText" Value="{x:Null}">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="HasResults" Value="False">
+                            <Setter TargetName="EmptyResult" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="Chevron" Property="Kind" Value="ChevronUp" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
