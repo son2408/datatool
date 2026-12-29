@@ -48,8 +48,8 @@ namespace DataTool.App.Vbdlis
         /// </summary>
         public static IReadOnlyList<GiamSatService> LayLichSu(string key, DateTime tu)
         {
-            // TODO: backend đọc từ collection lịch sử
-            return new List<GiamSatService>();
+            var data = __coll.Find(Query.And(Query.EQ("key", key), Query.GTE("createdAt", tu)));
+            return data.Select(d => d.To<GiamSatService>()).ToList();
         }
     }
 }
