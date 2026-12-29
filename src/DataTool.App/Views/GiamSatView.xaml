@@ -121,8 +121,8 @@
                 </StackPanel>
             </controls:SectionCard>
 
-            <!-- Hẹp hơn 1000 thì bảng không đủ chỗ cho mọi cột, chi tiết chuyển xuống dưới -->
-            <controls:MasterDetail StackWidth="1000">
+            <!-- Hẹp hơn 920 thì bảng không đủ chỗ cho mọi cột, chi tiết chuyển xuống dưới -->
+            <controls:MasterDetail StackWidth="920">
                 <controls:DataTable ItemsSource="{Binding Services}" SelectedItem="{Binding Selected, Mode=TwoWay}"
                                     IsSynchronizedWithCurrentItem="False" EmptyText="{Binding EmptyText, Mode=OneWay}">
                     <controls:DataTable.Columns>
@@ -143,15 +143,6 @@
                                             controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
                         <DataGridTextColumn Header="Chờ xoá" Width="80" Binding="{Binding TongChoXoaText}"
                                             controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
-                        <DataGridTemplateColumn Width="48" controls:DataTable.Align="Right">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <controls:ActionButton Kind="Icon" Icon="Refresh" IsSpinning="{Binding IsLoading}"
-                                                           Command="{Binding ReloadCommand}" ToolTip="Tải lại service này"
-                                                           AutomationProperties.Name="{Binding Key, StringFormat='Tải lại {0}'}" />
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
                     </controls:DataTable.Columns>
                 </controls:DataTable>
 
