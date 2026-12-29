@@ -8,7 +8,7 @@
 
     <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:DataTable}, ResourceId=Header}" TargetType="DataGridColumnHeader">
         <Setter Property="Height" Value="44" />
-        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Padding" Value="12,0" />
         <Setter Property="FontSize" Value="{DynamicResource DT.FontSize.Medium}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{Binding HeaderForeground, RelativeSource={RelativeSource AncestorType=local:DataTable}}" />
@@ -26,7 +26,7 @@
     </Style>
 
     <Style x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type local:DataTable}, ResourceId=Cell}" TargetType="DataGridCell">
-        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Padding" Value="12,0" />
         <!-- Phải đặt màu chữ ở đây: mặc định của Windows đổi chữ dòng đang chọn thành trắng -->
         <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=local:DataTable}}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -60,7 +60,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGridRow">
-                    <Border Padding="8,0" Background="{TemplateBinding Background}"
+                    <!-- Không đặt Padding ở dòng: DataGrid chia cột theo cả bề rộng, có lề thì cột cuối tràn vào thanh cuộn -->
+                    <Border Background="{TemplateBinding Background}"
                             BorderBrush="{DynamicResource DT.Brush.Border}" BorderThickness="0,0,0,1">
                         <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
                     </Border>
@@ -118,14 +119,14 @@
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <Border Grid.ColumnSpan="2" Padding="8,0" CornerRadius="7,7,0,0"
+                                            <Border Grid.ColumnSpan="2" CornerRadius="7,7,0,0"
                                                     Background="{Binding HeaderBackground, RelativeSource={RelativeSource AncestorType=local:DataTable}}"
                                                     BorderBrush="{DynamicResource DT.Brush.Border}" BorderThickness="0,0,0,1">
                                                 <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter" />
                                             </Border>
                                             <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Grid.Row="1"
                                                                     CanContentScroll="{TemplateBinding CanContentScroll}" />
-                                            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="1" Grid.Column="1" Orientation="Vertical"
+                                            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="1" Grid.Column="1" Margin="8,4,4,4" Orientation="Vertical"
                                                        Style="{DynamicResource DT.SlimScrollBar}"
                                                        Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
                                                        Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"

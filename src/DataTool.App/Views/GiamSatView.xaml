@@ -121,8 +121,8 @@
                 </StackPanel>
             </controls:SectionCard>
 
-            <!-- Hẹp hơn 920 thì bảng không đủ chỗ cho mọi cột, chi tiết chuyển xuống dưới -->
-            <controls:MasterDetail StackWidth="920">
+            <!-- Hẹp hơn 960 thì bảng không đủ chỗ cho mọi cột, chi tiết chuyển xuống dưới -->
+            <controls:MasterDetail StackWidth="960">
                 <controls:DataTable ItemsSource="{Binding Services}" SelectedItem="{Binding Selected, Mode=TwoWay}"
                                     IsSynchronizedWithCurrentItem="False" EmptyText="{Binding EmptyText, Mode=OneWay}">
                     <controls:DataTable.Columns>
@@ -136,12 +136,12 @@
                         </DataGridTemplateColumn>
                         <!-- Tạm ẩn cột "Đồng bộ cuối": bỏ Visibility để hiện lại -->
                         <DataGridTextColumn Header="Đồng bộ cuối" Width="*" Binding="{Binding DongBoCuoiText}" Visibility="Collapsed" />
-                        <DataGridTextColumn Header="Chờ từ" Width="136" Binding="{Binding ChoTuText}"
+                        <DataGridTextColumn Header="Chờ từ" Width="140" Binding="{Binding ChoTuText}"
                                             controls:DataTable.Align="Right"
                                             controls:DataTable.HeaderToolTip="Thời gian của hồ sơ chờ đồng bộ lâu nhất" />
-                        <DataGridTextColumn Header="Chờ đồng bộ" Width="116" Binding="{Binding TongChoDongBoText}"
+                        <DataGridTextColumn Header="Chờ đồng bộ" Width="124" Binding="{Binding TongChoDongBoText}"
                                             controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
-                        <DataGridTextColumn Header="Chờ xoá" Width="80" Binding="{Binding TongChoXoaText}"
+                        <DataGridTextColumn Header="Chờ xoá" Width="90" Binding="{Binding TongChoXoaText}"
                                             controls:DataTable.Align="Right" controls:DataTable.IsStrong="True" />
                     </controls:DataTable.Columns>
                 </controls:DataTable>
